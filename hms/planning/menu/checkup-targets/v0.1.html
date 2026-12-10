@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검진 현황 조회 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="checkup-targets" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#checkup-targets">← 검진 현황 조회 버전 목록</a>
+        <p class="pl-toc-sub">기업관리</p>
+        <p class="pl-toc-tit">검진 현황 조회</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-CO-01 검진 현황 조회
+             =================================================================== -->
+        <section class="pl-screen" id="hms-co-01"  data-name="검진 현황 조회" data-code="HMS-CO-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">검진 현황 조회</td><th>Screen ID</th><td>HMS-CO-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 기업관리 > 검진 현황 조회</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="검진 현황 조회">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row">
+                                    <span class="wf-mk">1</span>
+                                    <span class="wf-sel">기업 선택 (다중)</span><span class="wf-sel">병원 선택 (다중)</span><span class="wf-sel">2026</span><span class="wf-sel">전체</span><span class="wf-sel">진행상태 전체</span><span class="wf-sel">선택</span>
+                                    <span class="wf-input is-search">검색어 입력</span><span class="wf-btn is-primary">검색</span><span class="wf-sel">10</span>
+                                </div>
+                                <div class="wf-box">
+                                    <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">2</span><span class="wf-t is-strong">전체 7명</span> <span class="wf-chip">종검</span><span class="wf-chip">특검</span></span><span class="wf-row"><span class="wf-mk">3</span><span class="wf-btn">⤓ 엑셀 다운로드</span></span></div>
+                                    <div class="wf-table" data-rows="6" style="margin-top:8px">
+                                        <span class="wf-mk">4</span>
+                                        <span class="wf-th">☐</span><span class="wf-th">연도</span><span class="wf-th">기업명</span><span class="wf-th">검진자코드</span><span class="wf-th">구분</span><span class="wf-th">검진자명</span><span class="wf-th">생년월일</span><span class="wf-th">연락처</span><span class="wf-th">부서명</span><span class="wf-th">종합검진상태</span><span class="wf-th">종합검진일정</span><span class="wf-th">특수검진상태</span><span class="wf-th">예약타입</span>
+                                    </div>
+                                    <div class="wf-row" style="justify-content:center;margin-top:8px"><span class="wf-mk">5</span><span class="wf-ico">‹</span><span class="wf-ico">1</span><span class="wf-ico">2</span><span class="wf-ico">›</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터 줄</b> 기업·병원 다중선택(다중선택 On 시 칩 표시), 연도, 검진 구분(종합/특수), 진행상태, 검색 조건(검진자명, 임직원명, 검진자 코드) + 검색어, 페이지 수(10/30/50/100). 줄바꿈 시 오른쪽 정렬</p></li>
+                        <li><span class="sd-no">2</span><p><b>대상자 요약</b> 조회된 전체 인원과 종검/특검 칩</p></li>
+                        <li><span class="sd-no">3</span><p><b>엑셀 다운로드</b> 현재 조회 조건의 목록을 엑셀로 다운로드</p></li>
+                        <li><span class="sd-no">4</span><p><b>대상자 표</b> 연도, 기업명, 검진자코드, 구분, 가족구분, 검진자명, 생년월일, 사번, 연락처, 부서명, 직원 정보, 공단대상, 지원금, 종합/특수검진 상태, 일정, 센터, 예약타입. 셀 최소 높이 36px, 내용만큼 열이 늘어남</p></li>
+                        <li><span class="sd-no">5</span><p><b>페이지네이션</b> 이전/다음 + 페이지 번호 (버튼 높이 세트 따라감)</p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>검진 대상자별 종합·특수검진 진행 상태와 일정을 조회하고 엑셀로 내려받음</p>
+                        <p>필터 줄 → 요약·엑셀 → 대상자 표 → 페이지네이션 순서. 표는 열이 많아 가로 스크롤.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/checkup_targets.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

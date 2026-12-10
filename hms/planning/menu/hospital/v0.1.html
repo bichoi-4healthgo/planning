@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검진 병원 관리 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="hospital" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#hospital">← 검진 병원 관리 버전 목록</a>
+        <p class="pl-toc-sub">기업관리</p>
+        <p class="pl-toc-tit">검진 병원 관리</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-CO-02 검진 병원 관리
+             =================================================================== -->
+        <section class="pl-screen" id="hms-co-02"  data-name="검진 병원 관리" data-code="HMS-CO-02">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">검진 병원 관리</td><th>Screen ID</th><td>HMS-CO-02</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 기업관리 > 검진 병원 관리</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="검진 병원 관리">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-stretch" style="flex:1">
+                                    <div class="wf-box wf-col" style="flex:0 0 200px">
+                                        <span class="wf-mk">1</span>
+                                        <span class="wf-sel">기업 선택</span><span class="wf-sel">년도선택</span>
+                                        <span class="wf-input is-search">병원명을 검색해 주세요</span>
+                                        <span class="wf-t">검진 병원 98</span>
+                                        <span class="wf-side-item is-active">HS한신메디피아 ›</span><span class="wf-side-item">광주웰니스건강검진센터 ›</span><span class="wf-side-item">구리웰니스건강검진센터 ›</span><span class="wf-line is-mid"></span><span class="wf-line is-mid"></span>
+                                    </div>
+                                    <div class="wf-col wf-grow">
+                                        <span class="wf-h">HS한신메디피아</span>
+                                        <div class="wf-row" style="display:grid;grid-template-columns:repeat(4,1fr)"><span class="wf-mk">2</span><div class="wf-card"><b class="wf-t is-strong">[종합검진 종합형]</b>검진 비용</div><div class="wf-card"><b class="wf-t is-strong">[종합검진 뇌정밀형]</b>검진 비용 · 플랫폼 이용료</div><div class="wf-card"><b class="wf-t is-strong">[직책자검진]</b>검진 비용</div><div class="wf-card"><b class="wf-t is-strong">…</b></div></div>
+                                        <div class="wf-box"><span class="wf-mk">3</span><span class="wf-t">검진기간 2026-03-03 ~ 2026-09-30 · 예약 가능 기간 2026-06-20 ~ 2026-09-30</span></div>
+                                        <div class="wf-box wf-col"><span class="wf-mk">4</span><div class="wf-row is-between"><span class="wf-h is-sm">상품정보</span><span class="wf-input is-search">검사 항목 찾기</span></div><span class="wf-t">ⓘ 상품 수정이 필요한 경우 포헬스 담당자에게 문의해 주세요</span><span class="wf-t is-strong">기본검사 98개</span><div class="wf-row"><span class="wf-chip">검사항목</span><span class="wf-chip">검사항목</span><span class="wf-chip">검사항목</span><span class="wf-chip">…</span></div><span class="wf-t is-strong">선택1 · 선택2개</span><div class="wf-row"><span class="wf-chip">검사항목 가격</span><span class="wf-chip">…</span></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>병원 목록</b> 기업·연도 선택, 병원명 검색, 병원 수 표시, 병원 목록(선택 시 강조). 검색 결과 없거나 병원 세팅이 없으면 빈 상태 안내</p></li>
+                        <li><span class="sd-no">2</span><p><b>검진 상품 카드</b> 병원의 상품별 카드(상품명, 검진 비용, 플랫폼 이용료). 카드 선택 시 아래 기간·상품정보가 바뀜. 상품이 1개여도 같은 카드 형태</p></li>
+                        <li><span class="sd-no">3</span><p><b>기간</b> 선택 상품의 검진기간과 예약 가능 기간</p></li>
+                        <li><span class="sd-no">4</span><p><b>상품정보</b> 검사 항목 검색, 안내 문구, 기본검사, 추가검사, 선택검사 섹션별 검사 항목 태그(가격 포함). 검색 결과 없으면 안내 문구</p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>연도별 협력 병원 목록에서 병원을 고르면 그 병원의 검진 상품과 검사 항목을 확인</p>
+                        <p>왼쪽 병원 목록 + 오른쪽 병원 상세. 1024px 이하에서는 병원 목록이 접히는 토글로 바뀝니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/providers/packages.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

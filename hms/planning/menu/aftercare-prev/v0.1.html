@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>직전년도 사후관리 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="aftercare-prev" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#aftercare-prev">← 직전년도 사후관리 버전 목록</a>
+        <p class="pl-toc-sub">기업관리</p>
+        <p class="pl-toc-tit">직전년도 사후관리</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-CO-04 직전년도 사후관리
+             =================================================================== -->
+        <section class="pl-screen" id="hms-co-04"  data-name="직전년도 사후관리" data-code="HMS-CO-04">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">직전년도 사후관리</td><th>Screen ID</th><td>HMS-CO-04</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 기업관리 > 직전년도 사후관리</td><th>Related ID</th><td>HMS-CO-05</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="직전년도 사후관리">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row"><span class="wf-mk">1</span><span class="wf-sel">기업 선택</span><span class="wf-sel">2026</span><span class="wf-sel">건강관리구분</span><span class="wf-sel">전체(요관찰자)</span><span class="wf-sel">전체(메모)</span><span class="wf-input is-search">검색어 입력</span><span class="wf-btn is-primary">검색</span><span class="wf-sel">10</span></div>
+                                <div class="wf-box">
+                                    <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">2</span><span class="wf-t is-strong">전체 6명</span> <span class="wf-t">ⓘ 건강관리구분 안내</span></span><span class="wf-btn">⤓ 엑셀 다운로드</span></div>
+                                    <div class="wf-table" data-rows="6" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-th">기업명</span><span class="wf-th">요관찰자 ★</span><span class="wf-th">연도</span><span class="wf-th">검진자명</span><span class="wf-th">생년월일</span><span class="wf-th">건강관리구분</span><span class="wf-th">사후관리대상질환</span><span class="wf-th">메모</span><span class="wf-th">상세 ›</span></div>
+                                    <div class="wf-row" style="justify-content:center;margin-top:8px"><span class="wf-ico">‹</span><span class="wf-ico">1</span><span class="wf-ico">›</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터 줄</b> 기업 선택, 연도, 건강관리구분(A, C, D2 등), 요관찰자 여부, 메모 유무, 검색어, 페이지 수</p></li>
+                        <li><span class="sd-no">2</span><p><b>요약</b> 대상자 수, 건강관리구분 툴팁(A 정상 / C 요관찰자 / D2 유소견자 설명), 엑셀 다운로드</p></li>
+                        <li><span class="sd-no">3</span><p><b>대상자 표</b> 기업명, 요관찰자(별표), 연도, 검진자명, 생년월일, 건강관리구분 배지, 사후관리대상질환, 메모 아이콘, 상세 화살표. 행 클릭 시 사후관리 상세(HMS-CO-05)</p></li>
+                        <li><span class="sd-no">4</span><p></p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>직전년도 검진 결과 기준 사후관리 대상자 목록. 행 선택 시 사후관리 상세로 이동</p>
+                        <p>1366px 이하에서는 표 대신 카드형 목록으로 바뀝니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/aftercare/follow-up.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             HMS-CO-05 사후관리 상세
+             =================================================================== -->
+        <section class="pl-screen" id="hms-co-05"  data-name="사후관리 상세" data-code="HMS-CO-05">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">사후관리 상세</td><th>Screen ID</th><td>HMS-CO-05</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 기업관리 > 직전년도 사후관리 > 상세</td><th>Related ID</th><td>HMS-CO-04</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="직전년도 사후관리">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-stretch" style="flex:1">
+                                    <div class="wf-col" style="flex:1.1">
+                                        <div class="wf-box wf-row is-between"><span class="wf-mk">1</span><span class="wf-row"><span class="wf-ico">‹</span><span class="wf-chip">D2</span><b class="wf-t is-strong">홍길동</b><span class="wf-t">701010-2</span></span><span class="wf-ico">☆</span></div>
+                                        <div class="wf-row is-end"><span class="wf-mk">2</span><span class="wf-btn is-line">⤓ 파일 다운</span><span class="wf-btn is-line">메모</span><span class="wf-btn is-primary">사후 관리 비교</span></div>
+                                        <div class="wf-box"><span class="wf-mk">3</span><span class="wf-chip">최근 메모</span> <span class="wf-t">콜레스테롤 수치 얘기하니까 본인도 알고 있었다고 함…</span></div>
+                                        <div class="wf-box wf-col"><span class="wf-mk">4</span><span class="wf-h">사후 관리</span><span class="wf-t is-strong">이상 소견(사후 관리 대상)</span><div class="wf-card"><span class="wf-chip">D2</span> 고혈압 · 수치</div><div class="wf-card"><span class="wf-chip">C</span> 청력 · 소견</div><span class="wf-t is-strong">정상 소견 ⌄</span></div>
+                                        <div class="wf-box wf-col"><span class="wf-mk">5</span><span class="wf-h">AI 인사이트</span><span class="wf-t is-strong">사후관리소견</span><span class="wf-line"></span><span class="wf-t is-strong">AI가 뽑은 임직원 면담 질문 5개</span><span class="wf-line is-mid"></span><span class="wf-line is-mid"></span></div>
+                                    </div>
+                                    <div class="wf-col wf-grow">
+                                        <div class="wf-box wf-col"><span class="wf-mk">6</span><span class="wf-h">연도별 검진 비교</span><div class="wf-tabline"><span class="is-on">한눈에 보기</span><span>항목별로 보기</span></div><div class="wf-chart" style="min-height:150px">방사형 차트 (2025년 · 2024년)</div></div>
+                                        <div class="wf-box wf-col"><span class="wf-mk">7</span><span class="wf-h">사후 관리</span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line is-mid"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>대상자 정보</b> 뒤로가기, 건강관리구분 배지, 이름, 생년월일, 즐겨찾기</p></li>
+                        <li><span class="sd-no">2</span><p><b>액션 버튼</b> 파일 다운(결과 파일), 메모(오른쪽 메모 드로어: 전체 메모 / AI 면담 질문 메모 탭, 작성, 수정, 삭제), 사후 관리 비교(연도 선택 비교 모달)</p></li>
+                        <li><span class="sd-no">3</span><p><b>최근 메모</b> 가장 최근 메모 한 줄 요약, 클릭 시 메모 드로어</p></li>
+                        <li><span class="sd-no">4</span><p><b>사후 관리 소견</b> 이상 소견(사후 관리 대상) 카드 목록과 정상 소견(접기/펼치기)</p></li>
+                        <li><span class="sd-no">5</span><p><b>AI 인사이트</b> 사후관리소견 요약, AI가 뽑은 임직원 면담 질문 5개(질문별 메모 칩 → 메모 드로어 AI 탭)</p></li>
+                        <li><span class="sd-no">6</span><p><b>연도별 검진 비교</b> 한눈에 보기(방사형 차트) / 항목별로 보기 탭</p></li>
+                        <li><span class="sd-no">7</span><p><b>사후 관리 수치</b> 항목별 측정값과 정상 범위 막대</p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>대상자 1명의 이상 소견, AI 인사이트(면담 질문), 연도별 검진 비교, 메모를 한 화면에서 확인</p>
+                        <p>왼쪽 결과 패널 + 오른쪽 비교 패널. 1024px 이하에서는 위아래로 쌓입니다. 메모는 오른쪽 드로어, 사후 관리 비교는 모달로 열립니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/aftercare/checkup-aftercare-detail.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

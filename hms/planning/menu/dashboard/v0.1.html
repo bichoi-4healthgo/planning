@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대시보드 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="dashboard" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#dashboard">← 대시보드 버전 목록</a>
+        <p class="pl-toc-sub">메인</p>
+        <p class="pl-toc-tit">대시보드</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-MA-01 대시보드
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-01"  data-name="대시보드" data-code="HMS-MA-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">대시보드</td><th>Screen ID</th><td>HMS-MA-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드</td><th>Related ID</th><td>HMS-CO-01, HMS-CO-04</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="대시보드">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-stretch">
+                                    <div class="wf-col" style="flex:2.3">
+                                        <div class="wf-box">
+                                            <span class="wf-mk">1</span>
+                                            <div class="wf-row is-between"><span class="wf-h">검진진행 ›</span><span class="wf-tabs"><span class="is-on">종검</span><span>특검</span></span></div>
+                                            <div class="wf-row is-stretch" style="margin-top:8px">
+                                                <div class="wf-chart" style="flex:0 0 110px">도넛 차트</div>
+                                                <div class="wf-grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+                                                    <div class="wf-stat">예약신청<b>1.3%</b></div><div class="wf-stat">예약확정<b>26.5%</b></div><div class="wf-stat">검진실시<b>65.7%</b></div>
+                                                    <div class="wf-stat">검진미실시<b>0.2%</b></div><div class="wf-stat">검진취소<b>2.4%</b></div><div class="wf-stat">검진실시 미확인<b>3.9%</b></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="wf-box"><span class="wf-mk">2</span><span class="wf-h">센터별검진 추이</span><div class="wf-row" style="margin-top:6px"><div class="wf-chart wf-grow">2026년 센터별 검진 (가로 막대)</div><div class="wf-chart wf-grow">2025년 센터별 검진</div></div></div>
+                                        <div class="wf-box"><span class="wf-mk">3</span><span class="wf-h">2025년 사후관리 ›</span><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 120px">게이지 194명</div><div class="wf-col wf-grow"><div class="wf-row"><span class="wf-stat wf-grow">A 정상</span><span class="wf-stat wf-grow">C 요관찰자</span><span class="wf-stat wf-grow">D2 유소견자</span></div><div class="wf-chart">질환별 비교 (막대)</div></div></div></div>
+                                    </div>
+                                    <div class="wf-col" style="flex:1">
+                                        <div class="wf-box"><span class="wf-mk">4</span><div class="wf-row is-between"><span class="wf-h">현대엘리베이터 서비스 ▾</span><span><span class="wf-ico">⤓</span> <span class="wf-ico">▦</span></span></div><span class="wf-sel" style="margin-top:6px">2026년</span><span class="wf-line is-mid" style="margin-top:8px"></span><span class="wf-line is-mid" style="margin-top:6px"></span><span class="wf-line is-short" style="margin-top:6px"></span></div>
+                                        <div class="wf-box"><span class="wf-mk">5</span><span class="wf-h is-sm">검진실시율 / 미수검현황</span><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span></div>
+                                        <div class="wf-box"><span class="wf-mk">6</span><span class="wf-h is-sm">종합검진 · 특수검진 수검 추이</span><div class="wf-chart" style="margin-top:6px">수검률 게이지 + 연도별 막대</div></div>
+                                        <div class="wf-box"><span class="wf-mk">7</span><span class="wf-h is-sm">비대면 상담 ›</span><span class="wf-line" style="margin-top:6px"></span><div class="wf-row" style="margin-top:6px"><span class="wf-stat wf-grow">상담완료</span><span class="wf-stat wf-grow">상담미실시</span></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>검진진행</b> 종검/특검 토글로 전환. 진행 단계 6개(예약신청, 예약확정, 검진실시, 검진미실시, 검진취소, 검진실시 미확인) 비율과 종합/특수 인원. 1366px 이하는 도넛 대신 가로 막대. 타이틀 클릭 시 검진 현황 조회로 이동</p></li>
+                        <li><span class="sd-no">2</span><p><b>센터별검진 추이</b> 올해·작년 검진센터 상위 5곳 검진 실시 인원 (전체 센터 수 표시)</p></li>
+                        <li><span class="sd-no">3</span><p><b>사후관리</b> 전년도 사후관리 대상 인원 게이지, 건강관리구분(A, C, D2) 비율, 사후관리대상 질환별 비교 차트. 타이틀 클릭 시 사후 관리 화면 이동</p></li>
+                        <li><span class="sd-no">4</span><p><b>기업 정보</b> 기업명 선택(검색 드롭다운), 연도 선택, 다운로드·엑셀 버튼, 예약기간, 검진기간, 검진대상(임직원/가족) 인원</p></li>
+                        <li><span class="sd-no">5</span><p><b>검진실시율 · 미수검</b> 임직원, 가족, 특수검진별 인원과 비율</p></li>
+                        <li><span class="sd-no">6</span><p><b>수검 추이</b> 종합검진·특수검진 올해 수검률 게이지 + 최근 2~4년 등록/수검 인원 막대</p></li>
+                        <li><span class="sd-no">7</span><p><b>비대면 상담</b> 전체 상담 대상, 상담완료·상담미실시 비율 막대와 인원</p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>기업의 올해 검진 진행 현황과 사후관리·상담 지표를 한 화면에서 요약</p>
+                        <p>왼쪽 2단(진행, 추이, 사후관리)과 오른쪽 1단(기업 정보·수검 지표)으로 구성. 1366px 이하에서는 1단으로 쌓입니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/dashboard/dashboard-v2.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

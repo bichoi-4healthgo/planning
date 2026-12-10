@@ -1,0 +1,862 @@
+/* ==========================================================================
+   화면계획서 (와이어프레임) — planning/index.html 전용
+   색·글꼴은 본체 variables.css / reset.css 를 그대로 사용
+   ========================================================================== */
+
+:root {
+    --pl-side-w: 260px;              /* 목차 폭 */
+    --pl-desc-w: 320px;              /* Description 폭 */
+    --wf-bg: var(--bg-01);           /* 와이어프레임 바탕 */
+    --wf-line: #c9c9d4;              /* 와이어프레임 선 */
+    --wf-fill: #e7e7ee;              /* 자리표시 막대 */
+    --wf-text: var(--font-03);       /* 와이어프레임 글자 */
+    --wf-mk: #ff3b30;                /* 번호 마커 (양식처럼 빨간 원) */
+    --sd-line: #25252c;              /* 화면설계서 양식 선 */
+    --wf-dark: #3a3a42;              /* 와이어프레임 강조(표 머리 · 주요 버튼) — 흑백 톤 */
+}
+
+body {
+    background: var(--bg-02);
+    color: var(--font-01);
+    font-size: 1.4rem;
+    line-height: 1.5;
+}
+
+/* ---------- 전체 레이아웃 : 왼쪽 목차 + 오른쪽 본문 ---------- */
+.pl {
+    display: flex;
+    min-height: 100vh;
+}
+.pl-toc {
+    position: sticky;
+    top: 0;
+    flex: 0 0 var(--pl-side-w);
+    height: 100vh;
+    overflow-y: auto;
+    padding: 0 20px 32px;            /* 위 여백은 첫 요소가 가짐 (이전 버튼 sticky용) */
+    background: var(--bg-04);
+    border-right: 1px solid var(--stroke);
+}
+.pl-toc > :first-child:not(.pl-toc-back) { margin-top: 32px; }
+.pl-toc-tit {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.pl-toc-sub {
+    margin-top: 4px;
+    font-size: 1.2rem;
+    color: var(--font-04);
+}
+.pl-toc-group {
+    margin-top: 24px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--font-04);
+}
+.pl-toc-list { margin-top: 8px; }
+.pl-toc-link {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 1.4rem;
+    color: var(--font-02);
+}
+.pl-toc-link:hover { background: var(--bg-01); }
+.pl-toc-link.is-active {
+    background: var(--primary-01-50);
+    color: var(--primary-color-01);
+    font-weight: 600;
+}
+.pl-toc-link small {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--font-05);
+}
+
+.pl-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 40px;
+}
+/* 화면 그리드 : 목차(왼쪽에 붙음) + 본문 = 1920px 기준 → 본문은 최대 1920 - 목차 폭, 넓은 화면에서는 가운데 정렬 */
+.pl-main > * {
+    max-width: calc(1920px - var(--pl-side-w) - 80px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------- 표지 · 화면 목록 ---------- */
+.pl-cover {
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--bg-04);
+}
+.pl-cover-tit {
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+.pl-cover-desc {
+    margin-top: 8px;
+    color: var(--font-03);
+}
+.pl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-top: 20px;
+    font-size: 1.3rem;
+    color: var(--font-02);
+}
+.pl-meta b { color: var(--font-01); }
+
+.pl-tbl {
+    width: 100%;
+    margin-top: 24px;
+    border-collapse: collapse;
+    font-size: 1.3rem;
+    background: var(--bg-04);
+}
+.pl-tbl th,
+.pl-tbl td {
+    padding: 10px 12px;
+    border: 1px solid var(--stroke);
+    text-align: left;
+    vertical-align: top;
+}
+.pl-tbl th {
+    background: var(--bg-02);
+    font-weight: 600;
+    color: var(--font-02);
+    white-space: nowrap;
+}
+.pl-tbl td.is-num {
+    width: 44px;
+    text-align: center;
+}
+.pl-tbl code,
+.pl-code {
+    font-family: Consolas, monospace;
+    font-size: 1.2rem;
+    color: var(--error-default);
+}
+
+/* ---------- 문서 목록 · 링크 ---------- */
+.pl-sec-tit {
+    margin-top: 32px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.pl-link {
+    color: var(--primary-color-01);
+    text-decoration: underline;
+}
+.pl-toc-back {
+    position: sticky;               /* 목차를 스크롤해도 이전 버튼 고정 */
+    top: 0;
+    z-index: 1;
+    display: block;
+    padding: 32px 0 16px;
+    background: var(--bg-04);
+    font-size: 1.3rem;
+    color: var(--font-03);
+}
+.pl-toc-back:hover { color: var(--font-01); }
+
+/* ---------- 버전관리 (문서 맨 앞) ---------- */
+.pl-doc {
+    padding: 32px 40px 40px;
+    border: 1px solid var(--sd-line);
+    background: var(--bg-04);
+    scroll-margin-top: 24px;
+}
+.pl-doc-tit {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--stroke);
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+.pl-doc-info,
+.pl-ver {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+    font-size: 1.4rem;
+}
+.pl-doc-info th,
+.pl-doc-info td,
+.pl-ver th,
+.pl-ver td {
+    height: 34px;
+    padding: 4px 12px;
+    border: 1px solid var(--sd-line);
+    text-align: center;
+    vertical-align: middle;
+}
+.pl-doc-info th { font-weight: 700; }
+.pl-doc-info .is-big {
+    height: 42px;
+    font-size: 1.8rem;
+}
+.pl-ver thead th {
+    background: var(--sd-line);
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.2em;
+}
+.pl-ver td.is-left { text-align: left; }
+
+/* ---------- 메뉴 버전관리 화면 (index) ---------- */
+.pl-doc-path {
+    margin-bottom: 4px;
+    font-size: 1.3rem;
+    color: var(--font-04);
+}
+.pl-doc-desc {
+    margin-top: 12px;
+    color: var(--font-03);
+}
+.pl-doc-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+.pl-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--font-01);
+    font-weight: 600;
+    color: #fff;
+}
+.pl-ver tr.is-latest td { font-weight: 600; }
+
+/* 버전 문서 목차의 버전 표시 */
+.pl-ver-badge {
+    margin-top: 8px;
+    font-size: 1.3rem;
+    color: var(--font-02);
+}
+.pl-ver-badge .is-latest,
+.pl-ver-badge .is-old {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.pl-ver-badge .is-latest { background: var(--primary-01-50); color: var(--primary-color-01); }
+.pl-ver-badge .is-old { background: var(--bg-02); color: var(--font-03); }
+.pl-toc-tit + .pl-ver-badge { margin-bottom: 8px; }
+
+/* ---------- 버전 비교 ---------- */
+.pl-cmp {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--stroke);
+}
+.pl-cmp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.pl-cmp-tit {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.pl-cmp-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.3rem;
+    color: var(--font-03);
+}
+.pl-cmp-pick select {
+    height: 36px;
+    margin-left: 4px;
+    padding: 0 10px;
+    border: 1px solid var(--sd-line);
+    border-radius: 6px;
+    background: var(--bg-04);
+    font-size: 1.3rem;
+    color: var(--font-01);
+}
+.pl-cmp-arrow { font-weight: 700; color: var(--font-01); }
+.pl-cmp-sum {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 20px;
+    font-size: 1.4rem;
+}
+.pl-cmp-links { margin-left: auto; font-size: 1.3rem; }
+.pl-cmp-note {
+    margin-top: 8px;
+    font-size: 1.3rem;
+    color: var(--font-03);
+}
+.pl-cmp-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+.pl-cmp-tag.is-add { background: #e6f6ea; color: #1a7f37; }
+.pl-cmp-tag.is-del { background: #ffebe9; color: #cf222e; }
+.pl-cmp-tag.is-mod { background: #fff4d6; color: #9a6700; }
+.pl-cmp-tbl { margin-top: 16px; font-size: 1.3rem; }
+.pl-cmp-tbl td { height: auto; padding: 8px 12px; }
+.pl-cmp-tbl small { color: var(--font-04); }
+.pl-cmp-before { background: #fff5f5; color: #82071e; }
+.pl-cmp-after { background: #f2fbf4; color: #116329; }
+.pl-cmp-before:empty, .pl-cmp-after:empty { background: transparent; }
+.pl-cmp-empty {
+    margin-top: 16px;
+    padding: 24px;
+    border: 1px dashed var(--wf-line);
+    border-radius: 8px;
+    text-align: center;
+    color: var(--font-03);
+}
+
+/* ---------- 화면 1장 ---------- */
+.pl-screen {
+    margin-top: 40px;
+    scroll-margin-top: 24px;
+}
+/* ---------- 화면설계서 양식 : 정보표 + Description / 와이어프레임 + Check Point ---------- */
+.sd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--pl-desc-w);
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--sd-line);
+    background: var(--bg-04);
+}
+.sd-head {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.3rem;
+}
+.sd-head th,
+.sd-head td {
+    height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--sd-line);
+    text-align: left;
+    vertical-align: middle;
+}
+.sd-head th {
+    width: 110px;
+    background: var(--bg-02);
+    font-weight: 700;
+    white-space: nowrap;
+}
+.sd-head td.is-title { font-weight: 700; }
+.sd-side-tit,
+.sd-cp-tit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--sd-line);
+    background: var(--bg-02);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+.sd-wf {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--sd-line);
+    background: var(--bg-01);
+}
+.sd-side {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--sd-line);
+    border-top: 0;
+    margin-top: -8px;               /* Description 제목과 붙여서 한 덩어리로 */
+}
+/* Figma 디자인 바로가기 (Description 상단) */
+.sd-design {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-bottom: 1px solid var(--sd-line);
+    background: var(--bg-01);
+}
+.sd-design-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 4px 8px;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--primary-color-01);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+}
+.sd-design-btn:hover { background: var(--primary-01-700); }
+@media print { .sd-design { display: none; } }
+.sd-desc { list-style: none; }
+.sd-desc li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    min-height: 28px;
+    border-bottom: 1px solid var(--sd-line);
+}
+.sd-no {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 5px;
+    border-right: 1px solid var(--sd-line);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+.sd-desc p {
+    padding: 5px 8px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--font-02);
+}
+.sd-desc p b {
+    display: block;
+    color: var(--font-01);
+}
+/* 위계 : 항목 제목(첫 b) > 소제목(둘째 b부터) > 본문
+   글자 13 / 12 / 12 · 굵기 700 / 600 / 400 · 색 font-01 / font-01 / font-02 */
+.sd-desc p b:first-child {
+    margin-bottom: 2px;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.sd-desc p b:not(:first-child) {
+    margin-top: 8px;
+    padding-left: 6px;
+    border-left: 2px solid var(--wf-line);   /* 소제목 표시 */
+    font-weight: 600;
+    line-height: 1.3;
+}
+.sd-cp-tit {
+    height: 30px;
+    border-width: 0 0 1px;
+}
+.sd-cp {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--font-02);
+}
+
+/* Check Point 안 정책 결정 박스 (회의록 형식) */
+.sd-cp-box {
+    margin-top: 4px;
+    padding: 10px 12px;
+    border: 1px solid var(--sd-line);
+    background: var(--error-bg);
+}
+.sd-cp-box-tit {
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--error-default);
+}
+.sd-cp-box-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 16px;
+    list-style: decimal;
+}
+.sd-cp-box-list > li {
+    list-style: decimal;
+}
+.sd-cp-box-list > li > p {
+    font-weight: 700;
+}
+.sd-cp-box-sub > li {
+    list-style: none;
+}
+.sd-cp-box-sub > li::before {
+    content: "- ";
+}
+
+.pl-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--care-bg, #fff6e3);
+    font-size: 1.2rem;
+    color: var(--font-02);
+}
+
+/* ==========================================================================
+   와이어프레임 부품
+   ========================================================================== */
+.wf-app {
+    display: flex;
+    min-height: 560px;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-bg);
+    font-size: 1.1rem;
+    color: var(--wf-text);
+}
+.wf-side {
+    flex: 0 0 150px;
+    padding: 12px 10px;
+    border-right: 1px solid var(--wf-line);
+    background: var(--bg-04);
+}
+.wf-side-logo {
+    width: 64px;
+    height: 16px;
+    margin-bottom: 14px;
+    border-radius: 3px;
+    background: var(--wf-fill);
+}
+.wf-side-grp {
+    margin: 10px 0 4px;
+    font-size: 1rem;
+    color: var(--font-05);
+}
+.wf-side-item {
+    padding: 4px 6px;
+    border-radius: 4px;
+}
+.wf-side-item.is-active {
+    background: var(--primary-01-50);
+    color: var(--primary-color-01);
+    font-weight: 600;
+}
+.wf-main {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.wf-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    height: 36px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--wf-line);
+    background: var(--bg-04);
+}
+.wf-body {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+}
+
+/* 상자 · 줄 · 칸 */
+.wf-box {
+    position: relative;
+    padding: 10px;
+    border: 1px solid var(--wf-line);
+    border-radius: 6px;
+    background: var(--bg-04);
+}
+.wf-box.is-dash { border-style: dashed; background: transparent; }
+.wf-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.wf-row.is-top { align-items: flex-start; }
+.wf-row.is-stretch { align-items: stretch; flex-wrap: nowrap; }
+.wf-row.is-end { justify-content: flex-end; }
+.wf-row.is-between { justify-content: space-between; }
+.wf-col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.wf-grow { flex: 1 1 0; min-width: 0; }
+
+/* 글자 */
+.wf-h {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--font-01);
+}
+.wf-h.is-sm { font-size: 1.1rem; }
+.wf-t { color: var(--wf-text); }
+.wf-t.is-strong { color: var(--font-01); font-weight: 600; }
+
+/* 자리표시 */
+.wf-line {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--wf-fill);
+}
+.wf-line.is-short { width: 40%; }
+.wf-line.is-mid { width: 70%; }
+.wf-chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+    border: 1px dashed var(--wf-line);
+    border-radius: 6px;
+    background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(0, 0, 0, 0.03) 8px 16px);
+    color: var(--font-04);
+}
+.wf-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--wf-line);
+    border-radius: 4px;
+    background:
+        linear-gradient(to top right, transparent calc(50% - 0.5px), var(--wf-line) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to top left, transparent calc(50% - 0.5px), var(--wf-line) 50%, transparent calc(50% + 0.5px)),
+        var(--bg-04);
+}
+
+/* 입력 요소 */
+.wf-sel,
+.wf-input,
+.wf-btn,
+.wf-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid var(--wf-line);
+    border-radius: 4px;
+    background: var(--bg-04);
+    white-space: nowrap;
+}
+.wf-sel::after {
+    content: '▾';
+    margin-left: 8px;
+    color: var(--font-05);
+}
+.wf-input { min-width: 110px; color: var(--font-05); }
+.wf-input.is-search::before { content: '⌕'; margin-right: 4px; }
+.wf-btn.is-primary {
+    border-color: var(--primary-color-01);
+    background: var(--primary-color-01);
+    color: var(--font-09);
+}
+.wf-btn.is-line {
+    border-color: var(--primary-color-01);
+    color: var(--primary-color-01);
+}
+.wf-chip {
+    height: 18px;
+    border-radius: 9px;
+    background: var(--bg-02);
+    font-size: 1rem;
+}
+.wf-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--wf-line);
+    border-radius: 4px;
+    background: var(--bg-04);
+}
+.wf-tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 6px;
+    background: var(--bg-02);
+}
+.wf-tabs > span {
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+.wf-tabs > span.is-on {
+    background: var(--primary-color-01);
+    color: var(--font-09);
+}
+.wf-tabline {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid var(--wf-line);
+}
+.wf-tabline > span { padding: 4px 2px; }
+.wf-tabline > span.is-on {
+    border-bottom: 2px solid var(--primary-color-01);
+    color: var(--primary-color-01);
+    font-weight: 600;
+}
+
+/* 표 : 머리 칸만 쓰면 JS가 data-rows 수만큼 빈 행을 채움 */
+.wf-table {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+    border: 1px solid var(--wf-line);
+    border-radius: 4px;
+    background: var(--bg-04);
+    /* overflow: hidden; — 표 모서리 밖(-8px)에 걸치는 번호 마커가 잘려서 해제 */
+}
+.wf-table > * {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--bg-02);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.wf-table > .wf-th {
+    background: var(--bg-02);
+    font-weight: 600;
+    color: var(--font-02);
+}
+
+/* 카드 */
+.wf-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--wf-line);
+    border-radius: 6px;
+    background: var(--bg-04);
+}
+.wf-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 4px;
+    background: var(--bg-01);
+}
+.wf-stat b {
+    font-size: 1.4rem;
+    color: var(--font-01);
+}
+
+/* 모달 · 드로어 */
+.wf-dim {
+    position: relative;
+    padding: 24px;
+    border-radius: 6px;
+    background: rgba(37, 37, 44, 0.35);
+}
+.wf-modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg-04);
+}
+.wf-a4 {
+    position: relative;
+    aspect-ratio: 297 / 210;
+    padding: 14px;
+    border: 1px solid var(--wf-line);
+    background: var(--bg-04);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* 흑백 톤 : 양식처럼 색 없이 (번호 마커만 빨강) */
+.wf-table > .wf-th { background: var(--wf-dark); color: #fff; }
+.wf-btn.is-primary { border-color: var(--wf-dark); background: var(--wf-dark); color: #fff; }
+.wf-btn.is-line { border-color: var(--wf-dark); color: var(--font-01); }
+.wf-tabs > span.is-on { background: var(--wf-dark); color: #fff; }
+.wf-tabline > span.is-on { border-color: var(--wf-dark); color: var(--font-01); }
+.wf-side-item.is-active { background: var(--bg-02); color: var(--font-01); text-decoration: underline; }
+
+/* 번호 마커 : Description 번호와 짝 */
+.wf-mk {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--wf-mk);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    box-shadow: 0 0 0 2px #fff;
+}
+.pl-tbl .wf-mk {
+    position: static;
+    box-shadow: none;
+}
+
+/* 번호 마커가 첫 글자를 가리지 않게 : 마커가 붙은 줄·표 첫 머리 칸에 왼쪽 여백 */
+.wf-row:has(> .wf-mk) { padding-left: 14px; }
+.wf-table > .wf-mk + .wf-th { padding-left: 16px; }
+
+/* 표 안 번호 마커 : 표 셀 공통 스타일(.wf-table > *)의 padding·overflow 등이 걸려 번호가 잘리므로 해제 */
+.wf-table > .wf-mk {
+    min-height: 0;
+    padding: 0;
+    border-bottom: 0;
+    overflow: visible;
+}
+
+/* ---------- 인쇄 : 화면 1장 = 1페이지 ---------- */
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+    body { background: #fff; }
+    .pl-toc { display: none; }
+    .pl-main { padding: 0; }
+    .pl-cover,
+    .pl-doc,
+    .pl-screen {
+        margin: 0;
+        border: 1px solid var(--stroke);
+        break-after: page;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- 좁은 화면 : 디스크립션을 아래로 ---------- */
+@media (max-width: 1440px) {
+    .sd { grid-template-columns: 1fr; }
+    .sd-side { margin-top: 0; border-top: 1px solid var(--sd-line); }
+    .sd-side-tit { order: 3; height: 30px; }
+    .sd-side { order: 4; }
+}
+@media (max-width: 1024px) {
+    .pl-toc { display: none; }
+    .pl-main { padding: 16px; }
+    .sd-head th { width: auto; }
+}

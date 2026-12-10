@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보건상담 대상자 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="consultation" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#consultation">← 보건상담 대상자 버전 목록</a>
+        <p class="pl-toc-sub">보건관리</p>
+        <p class="pl-toc-tit">보건상담 대상자</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-HE-01 보건상담 대상자
+             =================================================================== -->
+        <section class="pl-screen" id="hms-he-01"  data-name="보건상담 대상자" data-code="HMS-HE-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">보건상담 대상자</td><th>Screen ID</th><td>HMS-HE-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 보건관리 > 보건상담 대상자</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="보건상담 대상자">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row"><span class="wf-mk">1</span><span class="wf-sel">기업 선택</span><span class="wf-sel">대상자 등록일</span><span class="wf-input">📅 시작일</span>~<span class="wf-input">📅 종료일</span><span class="wf-sel">전체(상태)</span><span class="wf-sel">전체(검진자명)</span><span class="wf-input is-search">검색어 입력</span><span class="wf-btn is-primary">검색</span><span class="wf-sel">10</span></div>
+                                <div class="wf-box">
+                                    <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">2</span><span class="wf-t is-strong">전체 10명</span></span><span class="wf-btn">⤓ 엑셀 다운로드</span></div>
+                                    <div class="wf-table" data-rows="6" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-th">상담예약코드</span><span class="wf-th">기업명</span><span class="wf-th">검진코드</span><span class="wf-th">검진자명</span><span class="wf-th">상담 예약일</span><span class="wf-th">상담 시간</span><span class="wf-th">상태</span><span class="wf-th">약관 동의일</span><span class="wf-th">신청일</span><span class="wf-th">취소일</span><span class="wf-th">병원명</span><span class="wf-th">보건상담자명</span></div>
+                                    <div class="wf-row" style="justify-content:center;margin-top:8px"><span class="wf-ico">‹</span><span class="wf-ico">1</span><span class="wf-ico">›</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터 줄</b> 기업 선택, 날짜 기준(대상자 등록일, 신청일, 상담예약일, 취소일) + 기간, 상태(예약신청, 취소, 예약 확정, 상담완료, 상담미실시), 검색 조건 + 검색어, 페이지 수</p></li>
+                        <li><span class="sd-no">2</span><p><b>요약 · 엑셀</b> 조회 인원, 엑셀 다운로드</p></li>
+                        <li><span class="sd-no">3</span><p><b>상담 표</b> 상담예약코드, 기업명, 검진코드, 검진자명(마스킹), 상담 예약일, 시간, 상태 배지, 약관 동의일, 신청일, 취소일, 병원명, 보건상담자명</p></li>
+                        <li><span class="sd-no">4</span><p></p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>보건상담 예약 대상자의 상담일, 상태, 담당 상담자를 조회</p>
+                        <p>퍼블 파일 : <code class="pl-code">/health/consultation.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

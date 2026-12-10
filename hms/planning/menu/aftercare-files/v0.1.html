@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사후 관리 자료 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="aftercare-files" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#aftercare-files">← 사후 관리 자료 버전 목록</a>
+        <p class="pl-toc-sub">기업관리</p>
+        <p class="pl-toc-tit">사후 관리 자료</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-CO-03 사후 관리 자료
+             =================================================================== -->
+        <section class="pl-screen" id="hms-co-03"  data-name="사후 관리 자료" data-code="HMS-CO-03">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">사후 관리 자료</td><th>Screen ID</th><td>HMS-CO-03</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 기업관리 > 사후 관리 자료</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="사후 관리 자료">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row"><span class="wf-mk">1</span><span class="wf-sel">기업명을 선택해 주세요</span><span class="wf-sel">연도선택</span></div>
+                                <div class="wf-row" style="display:grid;grid-template-columns:repeat(3,1fr)">
+                                    <span class="wf-mk">2</span>
+                                    <div class="wf-card"><span class="wf-chip">일반</span><b class="wf-t is-strong">일반 건강검진 진단 결과표</b><span class="wf-t">검진실시기간 전체</span><span class="wf-btn" style="align-self:flex-start">⤓ 다운로드</span></div>
+                                    <div class="wf-card"><span class="wf-chip">특수</span><b class="wf-t is-strong">특수 건강검진 진단 결과표</b><span class="wf-t">검진실시기간 전체</span><span class="wf-btn" style="align-self:flex-start">⤓ 다운로드</span></div>
+                                    <div class="wf-card"><span class="wf-chip">기타</span><b class="wf-t is-strong">기타 건강검진 진단 결과표</b><span class="wf-t">검진실시기간 전체</span><span class="wf-btn" style="align-self:flex-start">⤓ 다운로드</span></div>
+                                </div>
+                                <div class="wf-box is-dash" style="text-align:center;padding:30px"><span class="wf-mk">3</span>⚠ 해당 연도에 등록된 파일이 없어요!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>선택</b> 기업명 선택(검색 드롭다운), 연도 선택</p></li>
+                        <li><span class="sd-no">2</span><p><b>결과표 카드</b> 일반, 특수, 기타 3종. 구분 배지, 결과표명, 검진실시기간, 다운로드 버튼. 파일이 없는 종류는 비활성(disabled)</p></li>
+                        <li><span class="sd-no">3</span><p><b>빈 상태</b> 기업·연도 미선택 또는 해당 연도 파일 없음 안내 (아이콘 + 문구)</p></li>
+                        <li><span class="sd-no">4</span><p></p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>기업, 연도를 선택해 일반, 특수, 기타 건강검진 진단 결과표 파일을 다운로드</p>
+                        <p>선택 전·파일 없음은 빈 상태, 파일이 있으면 결과표 카드가 보입니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/aftercare/index.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

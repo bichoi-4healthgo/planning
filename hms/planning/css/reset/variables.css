@@ -1,0 +1,617 @@
+:root {
+  /* 빈 상태 안내 아이콘 공통 크기 */
+  --empty-state-icon-size: 48px;
+
+  /* primaryColor */
+  --primary-color-01: #7064e7;
+  --primary-color-02: #af8eff;
+
+  /* PrimaryColor01-Light & Dark Variants */
+  --primary-01-50: #f1f0fd;
+  --primary-01-100: #d3cff8;
+  --primary-01-200: #bdb8f4;
+  --primary-01-300: #9f97ef;
+  --primary-01-400: #8d83ec;
+  --primary-01-500: #7064e7;
+  /**Primary 01 */
+  --primary-01-600: #665bd2;
+  --primary-01-700: #5047a4;
+  --primary-01-800: #3e377f;
+  --primary-01-900: #2f2a61;
+
+  /* PrimaryColor02-Light & Dark Variants */
+  --primary-02-50: #f7f4ff;
+  --primary-02-100: #e6dcff;
+  --primary-02-200: #dacbff;
+  --primary-02-300: #c9b3ff;
+  --primary-02-400: #bfa5ff;
+  --primary-02-500: #af8eff;
+  /**Primary 02 */
+  --primary-02-600: #9f81e8;
+  --primary-02-700: #7c65b5;
+  --primary-02-800: #604e8c;
+  --primary-02-900: #4a3c6b;
+
+  /* SecondaryColor */
+  --secondary-color-01: #f6bb54;
+
+  /* SecondaryColor-Light & Dark Variants */
+  --secondary-01-50: #fef8ee;
+  --secondary-01-100: #fceaca;
+  --secondary-01-200: #fbe0b0;
+  --secondary-01-300: #f9d18c;
+  --secondary-01-400: #f8c976;
+  --secondary-01-500: #f6bb54;
+  /**Secondary */
+  --secondary-01-600: #e0aa4c;
+  --secondary-01-700: #af853c;
+  --secondary-01-800: #87672e;
+  --secondary-01-900: #674f23;
+
+
+  /* Point Color */
+  --point-01: #59aae2;
+  --point-02: #E46182;
+
+  /* Point Color01-Light & Dark Variants */
+  --point-01-50: #eef7fc;
+  --point-01-100: #cce5f6;
+  --point-01-200: #b3d8f2;
+  --point-01-300: #90c6ec;
+  --point-01-400: #7abbe8;
+  --point-01-500: #59aae2;
+  /**Point 01 */
+  --point-01-600: #519bce;
+  --point-01-700: #3f79a0;
+  --point-01-800: #315e7c;
+  --point-01-900: #25475f;
+
+  /* Point Color02-Light & Dark Variants */
+  --point-02-50: #fceff3;
+  --point-02-100: #f7ced8;
+  --point-02-200: #f3b6c6;
+  --point-02-300: #ed95ab;
+  --point-02-400: #e9819b;
+  --point-02-500: #e46182;
+  /**Point 02 */
+  --point-02-600: #cf5876;
+  --point-02-700: #a2455c;
+  --point-02-800: #7d3548;
+  --point-02-900: #602937;
+
+
+
+
+  /* Font Color */
+  --font-01: #25252c;
+  --font-02: #50505c;
+  --font-03: #76767c;
+  --font-04: #95959c;
+  --font-05: #adafb4;
+  /**PlaceHolder**/
+  --font-06: #e5e5ec;
+  --font-07: #f1f1f5;
+  --font-08: #f7f7fb;
+  --font-09: #fff;
+
+  /* Background-color */
+  --bg-01: #f7f7fb;
+  --bg-02: #f1f1f5;
+  --bg-03: #e5e5ec;
+  /**Disabled */
+  --bg-04: #fff;
+  /**Wh**/
+
+  /**Line Color**/
+  --stroke: #e5e5ec;
+
+
+  /**Status Values**/
+  --error-default: #dc0000;
+  --error-bg: #ffefef;
+
+  --success-default: #04b014;
+  --success-bg: #effff4;
+
+  --care-default: #ffaa00;
+  --care-bg: #FFF6E3;
+
+
+  /**BoxShadow*/
+
+  --shadow-01: rgba(0, 0, 0, 0.04);
+  --shadow-02: rgba(0, 0, 0, 0.08);
+  --shadow-03: rgba(0, 0, 0, 0.12);
+}
+
+
+
+/***line-height***/
+
+
+/****
+
+    font-size : 9px  >> line-height : 14px;
+    font-size : 10px >> line-height : 18px;
+    font-size : 12px >> line-height : 18px;
+    font-size : 14px >> line-height : 20px;
+    font-size : 16px >> line-height : 24px;
+    font-size : 18px >> line-height : 26px;
+    font-size : 20px >> line-height : 28px;
+    font-size : 24px >> line-height : 34px;
+    font-size : 28px >> line-height : 40px;
+    font-size : 36px >> line-height : 48px;
+
+***/
+
+
+:root {
+  --line-height-9: 14px;
+  --line-height-10: 18px;
+  --line-height-12: 18px;
+  --line-height-14: 20px;
+  --line-height-16: 24px;
+  --line-height-18: 26px;
+  --line-height-20: 28px;
+  --line-height-24: 34px;
+  --line-height-28: 40px;
+  --line-height-36: 48px;
+}
+
+
+
+/***Typography***/
+
+
+/****
+
+    html font-size : 10px 기준 (1rem = 10px)
+    line-height : 폰트사이즈별 정수 px (위 line-height 표 기준, 140% 소수점 행간은 쓰지 않음)
+
+    폰트 스케일 3단계 (스케일 이름 = 본문 크기)
+                   12 (작게보기)   14 (기본)   16 (크게보기)
+    display      : 24px            28px        36px   (큰 숫자 지표)
+    title        : 18px            20px        24px
+    subtitle     : 16px            18px        20px
+    subtitle-sm  : 14px            16px        18px
+    body         : 12px            14px        16px
+    caption      : 9px             12px        14px
+    caption-sm   : 9px (= caption) 10px        12px
+
+    현재 적용 : 기본 = 스케일 14 / 브라우저 화면 폭 2560px 이상 = 스케일 16
+    작게·기본·크게 : 아래 "글자 크기 세트"에서 폰트·버튼·입력창을 한 번에 바꿈
+    정리 문서 : common/code-guide.html (폰트 / 버튼 · 입력창)
+
+    font-weight  : 400 >> 본문
+                   500 >> 강조, 미들타이틀
+                   600 >> 타이틀, 미들타이틀
+                   700 >> 메인타이틀
+
+    text icon    : title 28px / subtitle 24px / body 16px
+
+    button : 폰트사이즈 14px (28px 버튼만 12px · 500, 52px 버튼만 16px) / 높이 7단계 28 · 32 · 36 · 40 · 44 · 48 · 52px
+             52px : 단일 텍스트 버튼, 양방향 버튼(취소/확인) 전용
+             브라우저 폭 2560px 미만 40px / 2560px 이상 48px (작게·기본·크게 토글 40 / 40 / 48) — 아래 "글자 크기 세트" 참고
+             아이콘만 있는 단독 버튼 36px / 2560px 이상 40px (토글 32 / 36 / 40)
+    button icon : 높이 48px >> 20px / 44px 이하 >> 16px / 28px >> 12px
+    button icon gap : 높이 48px >> 8px / 44px 이하 >> 4px (아이콘-텍스트 사이)
+    button radius : 높이 52 · 48px >> 12px / 44 · 40px >> 8px / 36px 이하 >> 4px
+    button padding : 높이 52 · 48px >> 좌우 16px / 40px 이하 >> 좌우 12px / 28px >> 좌우 10px
+    input  : 폰트사이즈 14px / 높이 버튼과 같음 (2560px 미만 40px · 2560px 이상 48px) / 좌우 padding · 라운드는 같은 높이 버튼과 동일 (48px 12px / 40px 8px, 크기 수식 클래스 없이 기본 클래스만 사용)
+
+***/
+
+
+:root {
+  /* ---- 폰트 스케일 값 (스케일 이름 = 본문 크기 px) ---- */
+  /* 스케일 12 : 작게보기 */
+  --font-scale-12-display: 2.4rem;
+  --font-scale-12-title: 1.8rem;
+  --font-scale-12-subtitle: 1.6rem;
+  --font-scale-12-subtitle-sm: 1.4rem;
+  --font-scale-12-body: 1.2rem;
+  --font-scale-12-caption: 0.9rem;
+  --font-scale-12-caption-sm: 0.9rem; /* 캡션과 같은 값 */
+  --line-scale-12-display: var(--line-height-24);
+  --line-scale-12-title: var(--line-height-18);
+  --line-scale-12-subtitle: var(--line-height-16);
+  --line-scale-12-subtitle-sm: var(--line-height-14);
+  --line-scale-12-body: var(--line-height-12);
+  --line-scale-12-caption: var(--line-height-9);
+  --line-scale-12-caption-sm: var(--line-height-9);
+
+  /* 스케일 14 : 기본 */
+  --font-scale-14-display: 2.8rem;
+  --font-scale-14-title: 2rem;
+  --font-scale-14-subtitle: 1.8rem;
+  --font-scale-14-subtitle-sm: 1.6rem;
+  --font-scale-14-body: 1.4rem;
+  --font-scale-14-caption: 1.2rem;
+  --font-scale-14-caption-sm: 1rem;
+  --line-scale-14-display: var(--line-height-28);
+  --line-scale-14-title: var(--line-height-20);
+  --line-scale-14-subtitle: var(--line-height-18);
+  --line-scale-14-subtitle-sm: var(--line-height-16);
+  --line-scale-14-body: var(--line-height-14);
+  --line-scale-14-caption: var(--line-height-12);
+  --line-scale-14-caption-sm: var(--line-height-10);
+
+  /* 스케일 16 : 크게보기 */
+  --font-scale-16-display: 3.6rem;
+  --font-scale-16-title: 2.4rem;
+  --font-scale-16-subtitle: 2rem;
+  --font-scale-16-subtitle-sm: 1.8rem;
+  --font-scale-16-body: 1.6rem;
+  --font-scale-16-caption: 1.4rem;
+  --font-scale-16-caption-sm: 1.2rem;
+  --line-scale-16-display: var(--line-height-36);
+  --line-scale-16-title: var(--line-height-24);
+  --line-scale-16-subtitle: var(--line-height-20);
+  --line-scale-16-subtitle-sm: var(--line-height-18);
+  --line-scale-16-body: var(--line-height-16);
+  --line-scale-16-caption: var(--line-height-14);
+  --line-scale-16-caption-sm: var(--line-height-12);
+
+  /* ---- 역할 변수 (페이지 CSS는 이것만 사용) — 현재 스케일 14 ---- */
+  --font-size-display: var(--font-scale-14-display);
+  --font-size-title: var(--font-scale-14-title);
+  --font-size-subtitle: var(--font-scale-14-subtitle);
+  --font-size-subtitle-sm: var(--font-scale-14-subtitle-sm);
+  --font-size-body: var(--font-scale-14-body);
+  --font-size-caption: var(--font-scale-14-caption);
+  --font-size-caption-sm: var(--font-scale-14-caption-sm);
+  --line-height-display: var(--line-scale-14-display);
+  --line-height-title: var(--line-scale-14-title);
+  --line-height-subtitle: var(--line-scale-14-subtitle);
+  --line-height-subtitle-sm: var(--line-scale-14-subtitle-sm);
+  --line-height-body: var(--line-scale-14-body);
+  --line-height-caption: var(--line-scale-14-caption);
+  --line-height-caption-sm: var(--line-scale-14-caption-sm);
+
+  /* 글자 크기 보기(작게·기본·크게)는 :root 아래 [data-font-scale] 규칙 참고 */
+
+  /* font-weight : 400 본문 / 500 강조·미들타이틀 / 600 타이틀·미들타이틀 / 700 메인타이틀 */
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
+  --font-weight-700: 700;
+
+  /* text icon : 텍스트 옆 아이콘 크기 */
+  --icon-size-title: 28px;
+  --icon-size-subtitle: 24px;
+  --icon-size-body: 16px;
+
+  /* button */
+  --btn-font-size: 1.4rem; /* 14px, 버튼 높이와 상관없이 모든 버튼 공통 */
+  --btn-line-height: var(--line-height-14);
+  --btn-font-size-28: 1.2rem; /* 12px, 28px 버튼 전용 */
+  --btn-font-weight-28: var(--font-weight-500);
+  --btn-line-height-28: var(--line-height-12);
+  --btn-height-28: 28px;
+  --btn-height-32: 32px;
+  --btn-height-36: 36px;
+  --btn-height-40: 40px;
+  --btn-height-44: 44px;
+  --btn-height-48: 48px;
+  --btn-height-52: 52px; /* 단일 텍스트 버튼, 양방향 버튼 전용 */
+  --btn-font-size-52: 1.6rem; /* 16px */
+  --btn-line-height-52: var(--line-height-16);
+  --btn-height: var(--btn-height-44); /* 실제 값은 아래 "글자 크기 세트"에서 정함 (2560px 미만 40 / 2560px 이상 48) */
+
+  /* button icon : 버튼 높이 48px >> 20px / 44px 이하 >> 16px / 28px >> 12px */
+  --btn-icon-size-48: 20px;
+  --btn-icon-size-44: 16px;
+  --btn-icon-size-40: 16px;
+  --btn-icon-size-36: 16px;
+  --btn-icon-size-32: 16px;
+  --btn-icon-size-28: 12px;
+  --btn-icon-size: var(--btn-icon-size-44);
+
+  /* button icon gap : 버튼 안 아이콘-텍스트 사이 간격 / 버튼 높이 48px >> 8px / 44px 이하 >> 4px */
+  --btn-icon-gap-48: 8px;
+  --btn-icon-gap-44: 4px;
+  --btn-icon-gap-40: 4px;
+  --btn-icon-gap-36: 4px;
+  --btn-icon-gap-32: 4px;
+  --btn-icon-gap-28: 4px;
+  --btn-icon-gap: var(--btn-icon-gap-44);
+
+  /* button radius : 버튼 높이 48px >> 12px / 44 · 40px >> 8px / 36px 이하 >> 4px */
+  --btn-radius-52: 12px;
+  --btn-radius-48: 12px;
+  --btn-radius-44: 8px;
+  --btn-radius-40: 8px;
+  --btn-radius-36: 4px;
+  --btn-radius-32: 4px;
+  --btn-radius-28: 4px;
+  --btn-radius: var(--btn-radius-44);
+
+  /* button padding : 버튼 높이 48 · 44px >> 좌우 16px / 40px 이하 >> 좌우 12px / 28px >> 좌우 10px */
+  --btn-padding-x-52: 16px;
+  --btn-padding-x-48: 16px;
+  --btn-padding-x-44: 16px;
+  --btn-padding-x-40: 12px;
+  --btn-padding-x-36: 12px;
+  --btn-padding-x-32: 12px;
+  --btn-padding-x-28: 10px;
+  --btn-padding-x: var(--btn-padding-x-44);
+
+  /* icon only button : 아이콘만 있는 단독 버튼 — 작게 32 / 기본 36 / 크게 40 (2560px 이상 40)
+     입력창·텍스트 버튼·텍스트+아이콘 버튼과 같은 줄에 있으면 이 값 대신 그 버튼 규격(--btn-height 등)을 따름
+     (글자 크기 세트에서 --btn-height를 바꾸므로 따로 토큰을 둠) */
+  --btn-icon-only-height-32: 32px;
+  --btn-icon-only-height-36: 36px;
+  --btn-icon-only-height-40: 40px;
+  --btn-icon-only-radius-32: 4px;
+  --btn-icon-only-radius-36: 4px;
+  --btn-icon-only-radius-40: 8px;
+  --btn-icon-only-icon-size-32: 16px;
+  --btn-icon-only-icon-size-36: 16px;
+  --btn-icon-only-icon-size-40: 16px;
+  --btn-icon-only-height: var(--btn-icon-only-height-36);
+  --btn-icon-only-icon-size: var(--btn-icon-only-icon-size-36);
+  --btn-icon-only-radius: var(--btn-icon-only-radius-36);
+
+  /* input */
+  --input-font-size: 1.4rem; /* 14px, 버튼과 같이 화면 폭과 상관없이 고정 */
+  --input-line-height: var(--line-height-14);
+  --input-height: 44px; /* 실제 값은 아래 "글자 크기 세트"에서 정함 */
+  --input-padding-x: var(--btn-padding-x-44); /* 입력창 좌우 padding = 같은 높이 버튼 */
+  --input-radius: var(--btn-radius-44); /* 입력창 라운드 = 같은 높이 버튼 라운드 */
+}
+
+/* ==========================================================================
+   글자 크기 세트 — 폰트 · 버튼 · 입력창 · 아이콘 버튼 · 빈 상태 아이콘을 한 번에 바꿈
+
+                       작게(12)   기본(14)   크게(16)
+   본문                12px       14px       16px
+   버튼·입력창         40px       40px       48px   (40·44px 고정 버튼 포함)
+   52px 특수 버튼      40px       44px       52px   (글자 16px 고정)
+   아이콘만 있는 버튼  32px       36px       40px
+   빈 상태 아이콘      40px       44px       48px
+
+   적용 : 기본 상태(속성 없음) — 브라우저 화면 폭 2560px 미만 = 기본 세트 / 2560px 이상 = 크게 세트
+          html[data-font-scale="12|14|16"] — 작게·기본·크게 토글, 화면 폭보다 우선
+          (:root[속성] 선택자가 :root 미디어쿼리보다 명시도가 높음)
+   ========================================================================== */
+
+/* 기본 상태 : 브라우저 화면 폭 2560px 미만 = 기본 세트 */
+:root {
+  /* 폰트 : 본문 14px 스케일 */
+  --font-size-display: var(--font-scale-14-display);
+  --font-size-title: var(--font-scale-14-title);
+  --font-size-subtitle: var(--font-scale-14-subtitle);
+  --font-size-subtitle-sm: var(--font-scale-14-subtitle-sm);
+  --font-size-body: var(--font-scale-14-body);
+  --font-size-caption: var(--font-scale-14-caption);
+  --font-size-caption-sm: var(--font-scale-14-caption-sm);
+  --line-height-display: var(--line-scale-14-display);
+  --line-height-title: var(--line-scale-14-title);
+  --line-height-subtitle: var(--line-scale-14-subtitle);
+  --line-height-subtitle-sm: var(--line-scale-14-subtitle-sm);
+  --line-height-body: var(--line-scale-14-body);
+  --line-height-caption: var(--line-scale-14-caption);
+  --line-height-caption-sm: var(--line-scale-14-caption-sm);
+
+  /* 버튼·입력창 40px (40·44px로 고정해 쓰던 버튼도 --btn-height를 같이 씀) */
+  --btn-height: 40px;
+  --btn-icon-size: 16px;
+  --btn-icon-gap: 4px;
+  --btn-radius: 8px;
+  --btn-padding-x: 16px;
+  --input-height: 40px;
+  --input-radius: 8px;
+  --input-padding-x: 16px;
+
+  /* 52px 특수 버튼(단일 텍스트·양방향) 44px — 작게 40 / 기본 44 / 크게 52, 글자 16px 고정 */
+  --btn-height-52: 44px;
+  --btn-radius-52: 12px;
+  --btn-padding-x-52: 16px;
+
+  /* 아이콘만 있는 단독 버튼 36px — 작게 32 / 기본 36 / 크게 40 */
+  --btn-icon-only-height: 36px;
+  --btn-icon-only-radius: 4px;
+  --btn-icon-only-icon-size: 16px;
+
+  /* 빈 상태 안내 아이콘 44px — 작게 40 / 기본 44 / 크게 48 */
+  --empty-state-icon-size: 44px;
+}
+
+/* 기본 상태 : 브라우저 화면 폭(innerWidth) 2560px 이상 = 크게 세트
+   창을 줄이면 기본 세트로 내려옴 — js/font-scale.js 의 WIDE_QUERY와 같게 유지 */
+@media (min-width: 2450px) {
+  :root {
+    /* 폰트 : 본문 16px 스케일 */
+    --font-size-display: var(--font-scale-16-display);
+    --font-size-title: var(--font-scale-16-title);
+    --font-size-subtitle: var(--font-scale-16-subtitle);
+    --font-size-subtitle-sm: var(--font-scale-16-subtitle-sm);
+    --font-size-body: var(--font-scale-16-body);
+    --font-size-caption: var(--font-scale-16-caption);
+    --font-size-caption-sm: var(--font-scale-16-caption-sm);
+    --line-height-display: var(--line-scale-16-display);
+    --line-height-title: var(--line-scale-16-title);
+    --line-height-subtitle: var(--line-scale-16-subtitle);
+    --line-height-subtitle-sm: var(--line-scale-16-subtitle-sm);
+    --line-height-body: var(--line-scale-16-body);
+    --line-height-caption: var(--line-scale-16-caption);
+    --line-height-caption-sm: var(--line-scale-16-caption-sm);
+
+    /* 버튼·입력창 48px (40·44px로 고정해 쓰던 버튼도 --btn-height를 같이 씀) */
+    --btn-height: 48px;
+    --btn-icon-size: 20px;
+    --btn-icon-gap: 8px;
+    --btn-radius: 12px;
+    --btn-padding-x: 16px;
+    --input-height: 48px;
+    --input-radius: 12px;
+    --input-padding-x: 16px;
+
+    /* 52px 특수 버튼(단일 텍스트·양방향) 52px — 작게 40 / 기본 44 / 크게 52, 글자 16px 고정 */
+    --btn-height-52: 52px;
+    --btn-radius-52: 12px;
+    --btn-padding-x-52: 16px;
+
+    /* 아이콘만 있는 단독 버튼 40px — 작게 32 / 기본 36 / 크게 40 */
+    --btn-icon-only-height: 40px;
+    --btn-icon-only-radius: 8px;
+    --btn-icon-only-icon-size: 16px;
+
+    /* 빈 상태 안내 아이콘 48px — 작게 40 / 기본 44 / 크게 48 */
+    --empty-state-icon-size: 48px;
+  }
+}
+
+/* 작게·기본·크게 토글 (js/font-scale.js) */
+:root[data-font-scale="12"] {
+  /* 폰트 : 본문 12px 스케일 */
+  --font-size-display: var(--font-scale-12-display);
+  --font-size-title: var(--font-scale-12-title);
+  --font-size-subtitle: var(--font-scale-12-subtitle);
+  --font-size-subtitle-sm: var(--font-scale-12-subtitle-sm);
+  --font-size-body: var(--font-scale-12-body);
+  --font-size-caption: var(--font-scale-12-caption);
+  --font-size-caption-sm: var(--font-scale-12-caption-sm);
+  --line-height-display: var(--line-scale-12-display);
+  --line-height-title: var(--line-scale-12-title);
+  --line-height-subtitle: var(--line-scale-12-subtitle);
+  --line-height-subtitle-sm: var(--line-scale-12-subtitle-sm);
+  --line-height-body: var(--line-scale-12-body);
+  --line-height-caption: var(--line-scale-12-caption);
+  --line-height-caption-sm: var(--line-scale-12-caption-sm);
+
+  /* 버튼·입력창 40px (40·44px로 고정해 쓰던 버튼도 --btn-height를 같이 씀) */
+  --btn-height: 40px;
+  --btn-icon-size: 16px;
+  --btn-icon-gap: 4px;
+  --btn-radius: 8px;
+  --btn-padding-x: 12px;
+  --input-height: 40px;
+  --input-radius: 8px;
+  --input-padding-x: 12px;
+
+  /* 52px 특수 버튼(단일 텍스트·양방향) 40px — 작게 40 / 기본 44 / 크게 52, 글자 16px 고정 */
+  --btn-height-52: 40px;
+  --btn-radius-52: 8px;
+  --btn-padding-x-52: 12px;
+
+  /* 아이콘만 있는 단독 버튼 32px — 작게 32 / 기본 36 / 크게 40 */
+  --btn-icon-only-height: 32px;
+  --btn-icon-only-radius: 4px;
+  --btn-icon-only-icon-size: 16px;
+
+  /* 빈 상태 안내 아이콘 40px — 작게 40 / 기본 44 / 크게 48 */
+  --empty-state-icon-size: 40px;
+}
+
+:root[data-font-scale="14"] {
+  /* 폰트 : 본문 14px 스케일 */
+  --font-size-display: var(--font-scale-14-display);
+  --font-size-title: var(--font-scale-14-title);
+  --font-size-subtitle: var(--font-scale-14-subtitle);
+  --font-size-subtitle-sm: var(--font-scale-14-subtitle-sm);
+  --font-size-body: var(--font-scale-14-body);
+  --font-size-caption: var(--font-scale-14-caption);
+  --font-size-caption-sm: var(--font-scale-14-caption-sm);
+  --line-height-display: var(--line-scale-14-display);
+  --line-height-title: var(--line-scale-14-title);
+  --line-height-subtitle: var(--line-scale-14-subtitle);
+  --line-height-subtitle-sm: var(--line-scale-14-subtitle-sm);
+  --line-height-body: var(--line-scale-14-body);
+  --line-height-caption: var(--line-scale-14-caption);
+  --line-height-caption-sm: var(--line-scale-14-caption-sm);
+
+  /* 버튼·입력창 40px (40·44px로 고정해 쓰던 버튼도 --btn-height를 같이 씀) */
+  --btn-height: 40px;
+  --btn-icon-size: 16px;
+  --btn-icon-gap: 4px;
+  --btn-radius: 8px;
+  --btn-padding-x: 16px;
+  --input-height: 40px;
+  --input-radius: 8px;
+  --input-padding-x: 16px;
+
+  /* 52px 특수 버튼(단일 텍스트·양방향) 44px — 작게 40 / 기본 44 / 크게 52, 글자 16px 고정 */
+  --btn-height-52: 44px;
+  --btn-radius-52: 12px;
+  --btn-padding-x-52: 16px;
+
+  /* 아이콘만 있는 단독 버튼 36px — 작게 32 / 기본 36 / 크게 40 */
+  --btn-icon-only-height: 36px;
+  --btn-icon-only-radius: 4px;
+  --btn-icon-only-icon-size: 16px;
+
+  /* 빈 상태 안내 아이콘 44px — 작게 40 / 기본 44 / 크게 48 */
+  --empty-state-icon-size: 44px;
+}
+
+:root[data-font-scale="16"] {
+  /* 폰트 : 본문 16px 스케일 */
+  --font-size-display: var(--font-scale-16-display);
+  --font-size-title: var(--font-scale-16-title);
+  --font-size-subtitle: var(--font-scale-16-subtitle);
+  --font-size-subtitle-sm: var(--font-scale-16-subtitle-sm);
+  --font-size-body: var(--font-scale-16-body);
+  --font-size-caption: var(--font-scale-16-caption);
+  --font-size-caption-sm: var(--font-scale-16-caption-sm);
+  --line-height-display: var(--line-scale-16-display);
+  --line-height-title: var(--line-scale-16-title);
+  --line-height-subtitle: var(--line-scale-16-subtitle);
+  --line-height-subtitle-sm: var(--line-scale-16-subtitle-sm);
+  --line-height-body: var(--line-scale-16-body);
+  --line-height-caption: var(--line-scale-16-caption);
+  --line-height-caption-sm: var(--line-scale-16-caption-sm);
+
+  /* 버튼·입력창 48px (40·44px로 고정해 쓰던 버튼도 --btn-height를 같이 씀) */
+  --btn-height: 48px;
+  --btn-icon-size: 20px;
+  --btn-icon-gap: 8px;
+  --btn-radius: 12px;
+  --btn-padding-x: 16px;
+  --input-height: 48px;
+  --input-radius: 12px;
+  --input-padding-x: 16px;
+
+  /* 52px 특수 버튼(단일 텍스트·양방향) 52px — 작게 40 / 기본 44 / 크게 52, 글자 16px 고정 */
+  --btn-height-52: 52px;
+  --btn-radius-52: 12px;
+  --btn-padding-x-52: 16px;
+
+  /* 아이콘만 있는 단독 버튼 40px — 작게 32 / 기본 36 / 크게 40 */
+  --btn-icon-only-height: 40px;
+  --btn-icon-only-radius: 8px;
+  --btn-icon-only-icon-size: 16px;
+
+  /* 빈 상태 안내 아이콘 48px — 작게 40 / 기본 44 / 크게 48 */
+  --empty-state-icon-size: 48px;
+}
+
+
+
+
+/***Spacing***/
+
+
+/****
+
+    gap, margin, padding 간격은 아래 단계만 사용
+    4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 52 · 56 · 60 · 80px
+
+
+***/
+
+
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-60: 60px;
+  --space-80: 80px;
+}
