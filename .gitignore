@@ -1,0 +1,59 @@
+# 포헬스 기획 저장소 전체 공통 무시 규칙
+# 원본은 Figma / OneDrive / Notion 에 두고 저장소에는 링크와 가벼운 텍스트 문서만 올린다. (README.md 참고)
+# 예외가 꼭 필요하면 팀에 공유한 뒤 `git add -f <파일>` 로 추가한다.
+
+# 프레젠테이션 / 문서
+*.ppt
+*.pptx
+*.key
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.hwp
+*.hwpx
+
+# 디자인 원본
+*.psd
+*.ai
+*.sketch
+*.fig
+*.xd
+
+# 압축
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+
+# 영상 / 음성
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.m4a
+
+# 오피스 임시 / 잠금 파일
+~$*
+*.tmp
+.~lock.*
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# 에디터 / 도구
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
+
+# 비밀 정보
+.env
+.env.*

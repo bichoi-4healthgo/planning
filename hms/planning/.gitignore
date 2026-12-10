@@ -1,0 +1,35 @@
+# 원본은 Figma / OneDrive / Notion 에 두고 여기에는 링크만 남긴다. (README.md 참고)
+
+# 프레젠테이션 / 문서
+*.ppt
+*.pptx
+*.key
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.hwp
+*.hwpx
+
+# 디자인 원본
+*.psd
+*.ai
+*.sketch
+*.fig
+*.xd
+
+# 압축
+*.zip
+*.7z
+*.rar
+
+# 영상 / 음성
+*.mp4
+*.mov
+*.avi
+*.mp3
+*.wav
+
+# OS
+.DS_Store
