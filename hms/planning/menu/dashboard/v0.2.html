@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대시보드 V0.2 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="dashboard" data-version="V0.2">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#dashboard">← 대시보드 버전 목록</a>
+        <p class="pl-toc-sub">메인</p>
+        <p class="pl-toc-tit">대시보드</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-MA-01 대시보드
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-01"  data-name="대시보드" data-code="HMS-MA-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">대시보드</td><th>Screen ID</th><td>HMS-MA-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드</td><th>Related ID</th><td>HMS-CO-01, HMS-CO-04</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="대시보드">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-stretch">
+                                    <div class="wf-col" style="flex:2.3">
+                                        <div class="wf-box">
+                                            <span class="wf-mk">1</span>
+                                            <div class="wf-row is-between"><span class="wf-h">검진진행 ›</span><span class="wf-tabs"><span class="is-on">종검</span><span>특검</span></span></div>
+                                            <div class="wf-row is-stretch" style="margin-top:8px">
+                                                <div class="wf-chart" style="flex:0 0 110px">도넛 차트</div>
+                                                <div class="wf-grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+                                                    <div class="wf-stat">예약신청<b>1.3%</b></div><div class="wf-stat">예약확정<b>26.5%</b></div><div class="wf-stat">검진실시<b>65.7%</b></div>
+                                                    <div class="wf-stat">검진미실시<b>0.2%</b></div><div class="wf-stat">검진취소<b>2.4%</b></div><div class="wf-stat">검진실시 미확인<b>3.9%</b></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="wf-box"><span class="wf-mk">2</span><span class="wf-h">센터별검진 추이</span><div class="wf-row" style="margin-top:6px"><div class="wf-chart wf-grow">2026년 센터별 검진 (가로 막대)</div><div class="wf-chart wf-grow">2025년 센터별 검진</div></div></div>
+                                        <div class="wf-box"><span class="wf-mk">3</span><span class="wf-h">2025년 사후관리 ›</span><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 120px">게이지 194명</div><div class="wf-col wf-grow"><div class="wf-row"><span class="wf-stat wf-grow">A 정상</span><span class="wf-stat wf-grow">C 요관찰자</span><span class="wf-stat wf-grow">D2 유소견자</span></div><div class="wf-chart">질환별 비교 (막대)</div></div></div></div>
+                                    </div>
+                                    <div class="wf-col" style="flex:1">
+                                        <div class="wf-box"><span class="wf-mk">4</span><div class="wf-row is-between"><span class="wf-h">현대엘리베이터 서비스 ▾</span><span><span class="wf-ico">⤓</span> <span class="wf-ico">▦</span></span></div><span class="wf-sel" style="margin-top:6px">2026년</span><span class="wf-line is-mid" style="margin-top:8px"></span><span class="wf-line is-mid" style="margin-top:6px"></span><span class="wf-line is-short" style="margin-top:6px"></span></div>
+                                        <div class="wf-box"><span class="wf-mk">5</span><span class="wf-h is-sm">검진실시율 / 미수검현황</span><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span></div>
+                                        <div class="wf-box"><span class="wf-mk">6</span><span class="wf-h is-sm">종합검진 · 특수검진 수검 추이</span><div class="wf-chart" style="margin-top:6px">수검률 게이지 + 연도별 막대</div></div>
+                                        <div class="wf-box"><span class="wf-mk">7</span><span class="wf-h is-sm">비대면 상담 ›</span><span class="wf-line" style="margin-top:6px"></span><div class="wf-row" style="margin-top:6px"><span class="wf-stat wf-grow">상담완료</span><span class="wf-stat wf-grow">상담미실시</span></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>검진진행</b> 종검/특검 토글로 전환. 진행 단계 6개(예약신청, 예약확정, 검진실시, 검진미실시, 검진취소, 검진실시 미확인) 비율과 종합/특수 인원. 1366px 이하는 도넛 대신 가로 막대. 타이틀 클릭 시 검진 현황 조회로 이동</p></li>
+                        <li><span class="sd-no">2</span><p><b>센터별검진 추이</b> 올해·작년 검진센터 상위 5곳 검진 실시 인원 (전체 센터 수 표시)</p></li>
+                        <li><span class="sd-no">3</span><p><b>사후관리</b> 전년도 사후관리 대상 인원 게이지, 건강관리구분(A, C, D2) 비율, 사후관리대상 질환별 비교 차트. 타이틀 클릭 시 사후 관리 화면 이동</p></li>
+                        <li><span class="sd-no">4</span><p><b>기업 정보</b> 기업명 선택(검색 드롭다운), 연도 선택, 다운로드·엑셀 버튼, 예약기간, 검진기간, 검진대상(임직원/가족) 인원</p></li>
+                        <li><span class="sd-no">5</span><p><b>검진실시율 · 미수검</b> 임직원, 가족, 특수검진별 인원과 비율</p></li>
+                        <li><span class="sd-no">6</span><p><b>수검 추이</b> 종합검진·특수검진 올해 수검률 게이지 + 최근 2~4년 등록/수검 인원 막대</p></li>
+                        <li><span class="sd-no">7</span><p><b>비대면 상담</b> 전체 상담 대상, 상담완료·상담미실시 비율 막대와 인원</p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>기업의 올해 검진 진행 현황과 사후관리·상담 지표를 한 화면에서 요약</p>
+                        <p>왼쪽 2단(진행, 추이, 사후관리)과 오른쪽 1단(기업 정보·수검 지표)으로 구성. 1366px 이하에서는 1단으로 쌓입니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/dashboard/dashboard-v2.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                <!-- ===================================================================
+             HMS-MA-02 리포트 표지
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-02"  data-name="리포트 표지" data-code="HMS-MA-02">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 표지</td><th>Screen ID</th><td>HMS-MA-02</td><th>Date</th><td>2026-12-10</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드 > 리포트 > 표지</td><th>Related ID</th><td>HMS-MA-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><div class="wf-box" style="border-style:dashed"><p class="wf-t" style="margin-bottom:6px">▣ 표지</p>
+<div class="wf-row is-stretch"><div class="wf-col" style="flex:1.4"><div class="wf-box" style="border-color:transparent;padding:0"><span class="wf-mk">1</span><span class="wf-box" style="display:inline-block;padding:3px 10px">쏙케어 로고</span><p class="wf-t is-strong" style="margin:8px 0 2px;font-size:1.6rem">현대엘리베이터서비스</p></div>
+<div class="wf-box" style="border-color:transparent;padding:0;margin-top:4px"><span class="wf-mk">2</span><span class="wf-t">2026년 10월 26일 데이터 기준</span></div>
+<div class="wf-box" style="margin-top:14px"><span class="wf-mk">3</span><p class="wf-t"><b>예약기간</b> &nbsp; 26년 3월 13일 ~ 26년 12월 4일</p><p class="wf-t"><b>검진기간</b> &nbsp; 26년 3월 14일 ~ 26년 12월 11일</p><p class="wf-t"><b>검진대상</b> &nbsp; 임직원 <b>N명</b> &nbsp; 가족 <b>N명</b> &nbsp; 미지원 <b>N명</b></p></div>
+<div class="wf-box" style="border-color:transparent;padding:0;margin-top:8px"><span class="wf-mk">4</span><p class="wf-t" style="font-size:1rem">· 2026년 10월 26일 14:20 데이터 기준<br>· 본 보고서는 사용자가 자유롭게 사용할 수 있습니다.</p></div></div>
+<div class="wf-col" style="flex:1"><div class="wf-chart" style="height:100%;min-height:150px">일러스트 (인물, 건물, 차트)</div></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <div class="sd-design"><a class="sd-design-btn" href="https://www.figma.com/design/DYvjlxY0s0JeYtPc9YQmHv/AI-Agent---HMS?node-id=3332-52&t=LfgavJQ0qVPPUQEu-11" target="_blank" rel="noopener noreferrer">디자인 보러가기 ↗</a></div>
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>로고 · 기업명</b>
+                            <b>구성</b>- 쏙케어 로고<br>- 기업명 : 그룹기업 소속이면 대표기업명으로 표기</p></li>
+<li><span class="sd-no">2</span><p><b>데이터 기준</b>
+                            <b>구성</b>- 기업명 아래에 "{YYYY년 M월 D일} 데이터 기준" 표기</p></li>
+<li><span class="sd-no">3</span><p><b>기간 · 대상 정보</b>
+                            <b>구성</b>- 예약기간 : {YY년 M월 D일} ~ {YY년 M월 D일}<br>- 검진기간 : {YY년 M월 D일} ~ {YY년 M월 D일}<br>- 검진대상 : 임직원 N명, 가족 N명, 미지원 N명
+                            <b>표기 조건</b>- 가족 검진이 없는 기업은 가족 미표기<br>- 미지원 대상자가 있는 기업만 "미지원 N명" 표기</p></li>
+<li><span class="sd-no">4</span><p><b>안내 문구</b>
+                            <b>구성</b>- "{YYYY년 M월 D일 HH:mm} 데이터 기준"<br>- "본 보고서는 사용자가 자유롭게 사용할 수 있습니다."
+                            <b>고정 문구</b>- 두 번째 문구는 고정</p></li>
+<li><span class="sd-no">5</span><p><b>페이지 구성</b>
+                            <b>표지</b>- 리포트 첫 페이지<br>- 챕터 번호는 표지 다음 섹션부터 부여</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>대시보드(HMS-MA-01)와 같은 데이터를 사용</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             HMS-MA-03 리포트 검진 대상자 · 대상별 실시 현황
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-03"  data-name="리포트 1페이지" data-code="HMS-MA-03">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 1페이지</td><th>Screen ID</th><td>HMS-MA-03</td><th>Date</th><td>2026-12-04</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드 > 리포트 > 검진 대상자 실시 현황 · 대상별 검진 실시 현황</td><th>Related ID</th><td>HMS-MA-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><div class="wf-row is-stretch"><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 검진 대상자 실시 현황</p><div class="wf-box" style="margin-top:8px"><span class="wf-mk">1</span><span class="wf-t">종합검진 진행현황 · 임직원 대상자 총 649명</span><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 70px">도넛</div><div class="wf-grow"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px"><div class="wf-stat">예약신청<b>187 · 1.0%</b></div><div class="wf-stat">예약확정<b>3,099 · 16.8%</b></div><div class="wf-stat">검진실시<b>13,237 · 71.8%</b></div><div class="wf-stat">검진 미실시<b>35 · 0.2%</b></div><div class="wf-stat">예약취소<b>398 · 2.2%</b></div><div class="wf-stat">검진실시미확인<b>1,483 · 8.0%</b></div></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">2</span><span class="wf-t">특수검진 진행현황 (특검 있는 기업만) · 임직원 대상자 총 649명</span><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 70px">도넛</div><div class="wf-grow"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px"><div class="wf-stat">예약신청<b>187 · 1.0%</b></div><div class="wf-stat">예약확정<b>3,099 · 16.8%</b></div><div class="wf-stat">검진실시<b>13,237 · 71.8%</b></div><div class="wf-stat">검진 미실시<b>35 · 0.2%</b></div><div class="wf-stat">예약취소<b>398 · 2.2%</b></div><div class="wf-stat">검진실시미확인<b>1,483 · 8.0%</b></div></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-t">핵심 요약 (특수검진이 없는 기업만) : 전체 검진 대상자 71.8%(13,237명)이 검진을 실시했으며, 예약 확정·신청 인원까지 포함한 진행률은 89.6%입니다. ...</span></div></div><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N+1} 대상별 검진 실시 현황</p><div class="wf-box"><span class="wf-mk">4</span><p class="wf-t" style="text-align:right">(단위 : 명)</p><div class="wf-row" style="margin-top:8px"><span class="wf-box" style="flex:0 0 80px">임직원</span><div class="wf-stat">검진 실시<b>9,849명</b></div><div class="wf-stat">미수검<b>6,051명</b></div></div><div class="wf-row" style="margin-top:8px"><span class="wf-box" style="flex:0 0 80px">가족</span><div class="wf-stat">검진 실시<b>9,849명</b></div><div class="wf-stat">미수검<b>6,051명</b></div></div><div class="wf-row" style="margin-top:8px"><span class="wf-box" style="flex:0 0 80px">특수검진</span><div class="wf-stat">검진 실시<b>9,849명</b></div><div class="wf-stat">미수검<b>6,051명</b></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">5</span><span class="wf-t">핵심 요약 : 임직원은 검진 실시 9,849명 · 미수검 6,051명이며, 가족은 ... 미수검 인원 대상 검진 안내가 필요합니다.</span></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="wf-t is-strong" style="margin:18px 0 6px">임직원만 있는 경우 (특수검진, 가족 없음)</p>
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body">
+<div class="wf-row is-stretch"><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 검진 대상자 실시 현황</p><div class="wf-box" style="margin-top:8px"><span class="wf-mk">1</span><span class="wf-t">종합검진 진행현황 · 임직원 대상자 총 649명</span><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 70px">도넛</div><div class="wf-grow"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px"><div class="wf-stat">예약신청<b>187 · 1.0%</b></div><div class="wf-stat">예약확정<b>3,099 · 16.8%</b></div><div class="wf-stat">검진실시<b>13,237 · 71.8%</b></div><div class="wf-stat">검진 미실시<b>35 · 0.2%</b></div><div class="wf-stat">예약취소<b>398 · 2.2%</b></div><div class="wf-stat">검진실시미확인<b>1,483 · 8.0%</b></div></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-t">핵심 요약 : 전체 검진 대상자 71.8%(13,237명)이 검진을 실시했으며, 예약 확정·신청 인원까지 포함한 진행률은 89.6%입니다. ...</span></div></div><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N+1} 대상별 검진 실시 현황</p><div class="wf-box"><span class="wf-mk">4</span><p class="wf-t" style="text-align:right">(단위 : 명)</p><div style="text-align:center;margin-top:8px"><span class="wf-box" style="display:inline-block;padding:30px 50px">임직원 일러스트</span><p class="wf-t" style="margin:6px 0">임직원</p></div><div class="wf-row" style="margin-top:8px"><div class="wf-stat">검진 실시<b>9,849</b></div><div class="wf-stat">미수검<b>6,051</b></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">5</span><span class="wf-t">핵심 요약 : 임직원 검진 실시 인원은 9,849명, 미수검 인원은 6,051명 입니다. 미수검 인원 대상 검진 안내가 필요합니다.</span></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <div class="sd-design"><a class="sd-design-btn" href="https://www.figma.com/design/DYvjlxY0s0JeYtPc9YQmHv/AI-Agent---HMS?node-id=2793-12582&t=LfgavJQ0qVPPUQEu-11" target="_blank" rel="noopener noreferrer">디자인 보러가기 ↗</a></div>
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>종합검진 진행현황</b>
+                            <b>구성</b>- 임직원 대상자 총 N명<br>- 도넛 차트 + 상태별 인원, 비율 (단위 : 명)
+                            <b>상태 6개</b>- 예약신청, 예약확정, 검진실시<br>- 검진 미실시, 예약취소, 검진실시미확인</p></li>
+                        <li><span class="sd-no">2</span><p><b>특수검진 진행현황</b>
+                            <b>구성</b>- 종합검진 진행현황과 동일 (도넛 + 상태 6개)
+                            <b>표기 조건</b>- 특수검진을 하는 기업만 표기<br>- 특수검진을 하지 않는 기업은 해당 섹션 삭제</p></li>
+                        <li><span class="sd-no">3</span><p><b>검진 대상자 실시 현황 핵심 요약</b>
+                            <b>표기 조건</b>- 특수검진을 하지 않는 기업만 종합검진 진행현황 하단에 표기<br>- 특수검진이 있는 기업은 미표기
+                            <b>문구 구성</b>- 수치가 들어가는 자리는 {N}으로 표기, 나머지는 고정 문구<br>- "전체 검진 대상자 {검진실시율}%({검진실시 인원}명)이 검진을 실시했으며, 예약 확정·신청 인원까지 포함한 진행률은 {진행률}%입니다."<br>- "검진실시미확인 인원은 {비율}%({인원}명)으로, 실시 여부 확인이 필요합니다."<br>- "검진 취소 {비율}%({인원}명), 검진 미실시 {비율}%({인원}명)는 재예약 안내 대상입니다."<br>- 수치와 "실시 여부 확인이 필요합니다"는 굵게 강조</p></li>
+                        <li><span class="sd-no">4</span><p><b>대상별 검진 실시</b>
+                            <b>구성</b>- 임직원, 가족, 특수검진 카드<br>- 카드별 검진 실시 인원, 미수검 인원 (단위 : 명)
+                            <b>표기 조건</b>- 가족, 특수검진 카드는 해당 검진이 있는 기업만 표기
+                            <b>임직원만 있는 경우</b>- 특수검진, 가족 없이 임직원만 있으면 아래 와이어프레임으로 표기<br>- 임직원 일러스트를 크게 중앙에 배치<br>- 그 아래 검진 실시, 미수검 인원을 가로 2칸으로 표기<br>- 핵심 요약은 임직원 기준 문장으로 표기</p></li>
+                        <li><span class="sd-no">5</span><p><b>대상별 검진 실시 핵심 요약</b>
+                            <b>문구 구성</b>- 표기된 구분별 검진 실시, 미수검 인원 문장<br>- 임직원만 있는 경우 : "임직원 검진 실시 인원은 {N}명, 미수검 인원은 {N}명 입니다."<br>- 마지막에 "미수검 인원 대상 검진 안내가 필요합니다." 문구</p></li>
+                        <li><span class="sd-no">6</span><p><b>페이지 구성</b>
+                            <b>1페이지</b>- 검진 대상자 실시 현황(왼쪽)과 대상별 검진 실시 현황(오른쪽)을 한 페이지에 좌우 배치
+                            <b>챕터 번호</b>- 챕터 번호는 고정이 아니라 리포트에 표기되는 섹션 순서대로 1부터 부여<br>- 한 페이지에 섹션 1개 또는 2개가 들어갈 수 있음<br>- 기업에 따라 섹션(페이지)이 빠지면 뒤의 챕터 번호가 앞으로 당겨짐<br>- 예 : 특수검진 수검추이가 없으면 보건상담 대상자가 한 번호 앞당겨짐</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>디자인 시안 : 종검+특검 / 종검+임직원만 (특수검진, 가족 없음)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             HMS-MA-04 리포트 센터별 이용현황 TOP5
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-04"  data-name="리포트 2페이지" data-code="HMS-MA-04">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 2페이지</td><th>Screen ID</th><td>HMS-MA-04</td><th>Date</th><td>2026-12-04</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드 > 리포트 > 센터별 이용현황 TOP5</td><th>Related ID</th><td>HMS-MA-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 검진기간 센터별 이용현황 TOP5</p><div class="wf-row is-stretch"><div class="wf-col" style="flex:1"><div class="wf-row is-between"><span class="wf-mk">1</span><span class="wf-t is-strong">종합검진 2026년 센터 이용현황</span><span class="wf-t">전체 <b>307기관</b></span></div><div class="wf-row" style="margin-top:2px"><span class="wf-mk">2</span><span class="wf-t">전년도 대비 <b>+53기관</b></span></div><div class="wf-row" style="align-items:flex-end;margin-top:8px"><span class="wf-mk">3</span><span class="wf-box" style="flex:1;padding:10px 4px;text-align:center">2위<br>센터명 · 427<br>▲1</span><span class="wf-box" style="flex:1;padding:22px 4px;text-align:center">1위<br>센터명 · 427<br>유지</span><span class="wf-box" style="flex:1;padding:4px 4px;text-align:center">3위<br>센터명 · 372<br>▼1</span></div><div class="wf-row is-between wf-box" style="margin-top:6px"><span class="wf-mk">4</span><span class="wf-t">4 센터명</span><span class="wf-t">▲12 &nbsp; 275</span></div><div class="wf-row is-between wf-box" style="margin-top:4px"><span class="wf-t">5 센터명</span><span class="wf-t">▲8 &nbsp; 252</span></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">5</span><div class="wf-row is-between"><span class="wf-t is-strong">2025년</span><span class="wf-t">전체 <b>254기관</b></span></div><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span></div></div><div class="wf-col" style="flex:1"><div class="wf-row is-between"><span class="wf-t is-strong">특수검진 2026년 센터 이용현황</span><span class="wf-t">전체 <b>307기관</b></span></div><div class="wf-row" style="margin-top:2px"><span class="wf-t">전년도 대비 <b>+53기관</b></span></div><div class="wf-row" style="align-items:flex-end;margin-top:8px"><span class="wf-box" style="flex:1;padding:10px 4px;text-align:center">2위<br>센터명 · 427<br>▲1</span><span class="wf-box" style="flex:1;padding:22px 4px;text-align:center">1위<br>센터명 · 427<br>유지</span><span class="wf-box" style="flex:1;padding:4px 4px;text-align:center">3위<br>센터명 · 372<br>▼1</span></div><div class="wf-row is-between wf-box" style="margin-top:6px"><span class="wf-t">4 센터명</span><span class="wf-t">▲12 &nbsp; 275</span></div><div class="wf-row is-between wf-box" style="margin-top:4px"><span class="wf-t">5 센터명</span><span class="wf-t">▲8 &nbsp; 252</span></div><div class="wf-box" style="margin-top:8px"><div class="wf-row is-between"><span class="wf-t is-strong">2025년</span><span class="wf-t">전체 <b>254기관</b></span></div><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span><span class="wf-line" style="margin-top:6px"></span></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <div class="sd-design"><a class="sd-design-btn" href="https://www.figma.com/design/DYvjlxY0s0JeYtPc9YQmHv/AI-Agent---HMS?node-id=2934-12432&t=LfgavJQ0qVPPUQEu-11" target="_blank" rel="noopener noreferrer">디자인 보러가기 ↗</a></div>
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>영역 제목</b>
+                            <b>구성</b>- 종합검진, 특수검진 영역 구분<br>- "{연도}년 센터 이용현황" 제목<br>- 우측에 전체 이용 기관 수 (전체 N기관)</p></li>
+                        <li><span class="sd-no">2</span><p><b>전년도 대비 기관 수</b>
+                            <b>위치</b>- 영역 제목 아래 줄에 표기 (전년도 대비 +N기관)
+                            <b>표기 3가지</b>- 증가 : "+N기관" (#dc0000)<br>- 감소 : "-N기관" (#59AAE2)<br>- 동일 : "기관수 동일" (#50505C)</p></li>
+                        <li><span class="sd-no">3</span><p><b>1~3위 (시상대)</b>
+                            <b>구성</b>- 시상대 형태, 1위가 가운데<br>- 센터명, 이용 인원(명)<br>- 전년도 대비 순위 변동 배지
+                            <b>순위 변동</b>- 상승 : ▲N (박스 #fceff3, 텍스트 #dc0000)<br>- 하락 : ▼N (박스 #eef7fc, 텍스트 #59AAE2)<br>- 유지 : "유지" (박스 #e5e5ec, 텍스트 #50505C)</p></li>
+                        <li><span class="sd-no">4</span><p><b>4~5위</b>
+                            <b>구성</b>- 리스트 형태 : 순위, 센터명<br>- 순위 변동 배지, 이용 인원(명)<b>노출 순위</b>- 기본 : 4~5위까지 (TOP5)<br>- 전년도 비교 영역이 없는 경우 : 4~10위까지 (TOP10)</p></li>
+                        <li><span class="sd-no">5</span><p><b>전년도 TOP5</b>
+                            <b>구성</b>- "{전년도}년" 전체 N기관<br>- 1~5위 센터명, 이용 인원(명)
+                            <b>표기 조건</b>- 전년도 데이터가 없으면 영역 미표기<br>- 영역이 빠진 자리만큼 4~10위까지 노출</p></li>
+                        <li><span class="sd-no">6</span><p><b>표기 조건</b>
+                            <b>특수검진</b>- 특수검진을 하지 않는 기업은 특수검진 영역 삭제 (종합검진 영역만 표기)<br>- 종합검진 영역은 왼쪽에 고정</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>디자인 시안 : 종검+특검 / 종검+특검(전년도 영역 없음, 10위까지) / 종검만 3종</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             HMS-MA-05 리포트 수검추이 (종합검진 · 특수검진)
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-05"  data-name="리포트 3페이지" data-code="HMS-MA-05">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 3페이지</td><th>Screen ID</th><td>HMS-MA-05</td><th>Date</th><td>2026-12-04</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드 > 리포트 > 종합검진 수검추이 · 특수검진 수검추이</td><th>Related ID</th><td>HMS-MA-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><div class="wf-row is-stretch"><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 종합검진 수검추이</p><div class="wf-box"><span class="wf-mk">1</span><div style="text-align:center"><div class="wf-chart" style="display:inline-block;padding:10px 40px">게이지</div><p class="wf-t" style="margin-top:4px">2026년 수검률 <b>37%</b></p></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">2</span><span class="wf-t">ⓘ 최근 이력 4개년도를 보여드려요.</span><div class="wf-chart" style="margin-top:6px;height:110px">막대 차트 (연도별 등록인원 / 수검인원)</div><p class="wf-t" style="text-align:right;margin-top:4px">(단위 : 명)</p></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-t">표 : 2023 · 2024 · 2025 · 2026 / 등록인원 / 수검인원</span></div></div><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 특수검진 수검추이</p><div class="wf-box"><div style="text-align:center"><div class="wf-chart" style="display:inline-block;padding:10px 40px">게이지</div><p class="wf-t" style="margin-top:4px">2026년 수검률 <b>37%</b></p></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-t">ⓘ 최근 이력 4개년도를 보여드려요.</span><div class="wf-chart" style="margin-top:6px;height:110px">막대 차트 (연도별 등록인원 / 수검인원)</div><p class="wf-t" style="text-align:right;margin-top:4px">(단위 : 명)</p></div><div class="wf-box" style="margin-top:8px"><span class="wf-t">표 : 2023 · 2024 · 2025 · 2026 / 등록인원 / 수검인원</span></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <div class="sd-design"><a class="sd-design-btn" href="https://www.figma.com/design/DYvjlxY0s0JeYtPc9YQmHv/AI-Agent---HMS?node-id=2806-10970&t=LfgavJQ0qVPPUQEu-11" target="_blank" rel="noopener noreferrer">디자인 보러가기 ↗</a></div>
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>올해 수검률</b>
+                            <b>구성</b>- "{연도}년 수검률" 게이지 (%)<br>- 종합검진, 특수검진 각각 표기</p></li>
+<li><span class="sd-no">2</span><p><b>수검 추이 차트</b>
+                            <b>구성</b>- 연도별 막대 : 등록인원, 수검인원<br>- 상단 안내 "최근 이력 4개년도를 보여드려요."<br>- Y축 : 인원 (단위 : 명)
+                            <b>표기 연도</b>- 최근 이력 4개년도 표기<br>- 이력이 4개년 미만이면 있는 연도만 표기</p></li>
+<li><span class="sd-no">3</span><p><b>연도별 인원 표</b>
+                            <b>구성</b>- 연도별 등록인원, 수검인원 (차트 하단)</p></li>
+<li><span class="sd-no">4</span><p><b>페이지 구성</b>
+                            <b>1페이지</b>- 종합검진 수검추이(왼쪽)와 특수검진 수검추이(오른쪽)를 한 페이지에 좌우 배치
+                            <b>표기 조건</b>- 특수검진을 하지 않는 기업은 특수검진 수검추이 섹션 삭제<br>- 종합검진 수검추이만 표기 (전체 너비로 확대)<br>- 특수검진 수검추이가 빠지면 뒤의 챕터 번호는 표기되는 섹션 기준으로 부여</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>디자인 시안 : 종검+특검(좌우 배치) / 종검만(전체 너비) 2종</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             HMS-MA-06 리포트 보건상담 · 사후관리 대상자
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-06"  data-name="리포트 4페이지" data-code="HMS-MA-06">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 4페이지</td><th>Screen ID</th><td>HMS-MA-06</td><th>Date</th><td>2026-12-04</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드 > 리포트 > 보건상담 대상자 · 사후관리 대상자</td><th>Related ID</th><td>HMS-MA-01, HMS-HE-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><div class="wf-row is-stretch"><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 보건상담 대상자</p><div class="wf-box"><span class="wf-mk">1</span><div class="wf-row is-between"><span class="wf-t is-strong">검진 대상자 구성</span><span class="wf-t">임직원 대상자 총 <b>N명</b></span></div><p class="wf-t" style="text-align:right">(단위 : 명)</p><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 90px">도넛</div><div class="wf-grow" style="display:grid;gap:6px"><div class="wf-stat">상담 진행<b>N명 · N%</b></div><div class="wf-stat">상담 완료<b>N명 · N%</b></div><div class="wf-stat">상담 미실시<b>N명 · N%</b></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">2</span><span class="wf-t">핵심 요약 : 보건상담 대상자는 전체 N명이에요. 이 중 상담완료가 N명(N%)으로 가장 많아요. ... 이 분들께는 상담신청 안내가 필요해요.</span></div></div><div class="wf-col" style="flex:1"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N+1} 사후관리 대상자</p><div class="wf-box"><span class="wf-mk">3</span><div class="wf-row is-between"><span class="wf-t is-strong">사후관리 대상자 현황</span><span class="wf-t">총 <b>N명</b> (단위 : 명)</span></div><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 90px">도넛</div><div class="wf-grow" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div class="wf-stat">A 건강한 근로자<b>N명 · N%</b></div><div class="wf-stat">C 요관찰자<b>N명 · N%</b></div><div class="wf-stat" style="grid-column:1 / span 2">D2 사후관리 대상자<b>N명 · N%</b></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">4</span><div class="wf-row is-between"><span class="wf-t is-strong"></span><span class="wf-t">질환 건수 총 <b>N건</b> · ⓘ 1인 복수 질환 포함</span></div><div class="wf-chart" style="margin-top:6px;height:100px">질환별 막대 (C, D2) + 정상 A 막대</div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">5</span><span class="wf-t">핵심 요약 : 고혈압 C(N) D2(N), 간장질환 C(N) D2(N), ...</span></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="wf-t is-strong" style="margin:18px 0 6px">사후관리를 하지 않는 기업 (보건상담만 노출)</p>
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 보건상담 대상자</p><div class="wf-box"><span class="wf-mk">1</span><div class="wf-row is-between"><span class="wf-t is-strong">검진 대상자 구성</span><span class="wf-t">전체 상담 진행자 총 <b>N명</b> (단위 : 명)</span></div><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 110px">도넛</div><div class="wf-grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div class="wf-stat">상담 진행<b>N명 · N%</b></div><div class="wf-stat">상담 미실시<b>N명 · N%</b></div><div class="wf-stat">상담 완료<b>N명 · N%</b></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">2</span><span class="wf-t">핵심 요약 : 보건상담 대상자는 전체 N명이에요. 이 중 상담완료가 N명(N%)으로 가장 많아요. ... 이 분들께는 상담신청 안내가 필요해요.</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="wf-t is-strong" style="margin:18px 0 6px">보건상담을 하지 않는 기업 (사후관리만 노출)</p>
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 사후관리 대상자</p><div class="wf-box"><span class="wf-mk">3</span><div class="wf-row is-between"><span class="wf-t is-strong">사후관리 대상자 현황</span><span class="wf-t">총 <b>N명</b> (단위 : 명)</span></div><div class="wf-row is-stretch" style="margin-top:6px"><div class="wf-chart" style="flex:0 0 90px">도넛</div><div class="wf-grow" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><div class="wf-stat">A 건강한 근로자<b>N명 · N%</b></div><div class="wf-stat">C 요관찰자<b>N명 · N%</b></div><div class="wf-stat">D2 사후관리 대상자<b>N명 · N%</b></div></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">4</span><div class="wf-row is-between"><span></span><span class="wf-t">질환 건수 총 <b>N건</b> · ⓘ 1인 복수 질환 포함 · (단위 : 건)</span></div><div class="wf-chart" style="margin-top:6px;height:90px">질환별 막대 (C, D2) + 정상 A 막대 (전체 너비)</div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">7</span><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"><div class="wf-stat">비만<b>N · N%</b></div><div class="wf-stat">간장질환<b>N · N%</b></div><div class="wf-stat">이상지질혈증<b>N · N%</b></div><div class="wf-stat">고혈압<b>N · N%</b></div><div class="wf-stat">당뇨<b>N · N%</b></div><div class="wf-stat">신장질환<b>N · N%</b></div><div class="wf-stat">흉부질환<b>N · N%</b></div><div class="wf-stat">빈혈<b>N · N%</b></div><div class="wf-stat">청력<b>N · N%</b></div><div class="wf-stat">정상 A<b>N · N%</b></div></div></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">5</span><span class="wf-t">핵심 요약 : 검진 결과를 항목별로 보면, 고혈압이 C N건, D2 N건으로 가장 많았고, ... 정상 판정은 N건이었습니다. 이 중 D2판정이 C판정보다 높은 질환은 ... 입니다.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <div class="sd-design"><a class="sd-design-btn" href="https://www.figma.com/design/DYvjlxY0s0JeYtPc9YQmHv/AI-Agent---HMS?node-id=2807-11345&t=LfgavJQ0qVPPUQEu-11" target="_blank" rel="noopener noreferrer">디자인 보러가기 ↗</a></div>
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>보건상담 대상자 구성</b>
+                            <b>구성</b>- 영역 제목 "검진 대상자 구성"<br>- 우측에 임직원 대상자 총 N명, (단위 : 명)<br>- 도넛 차트 + 구분별 인원, 비율
+                            <b>사후관리를 하지 않는 기업</b>- 사후관리를 하지 않는 기업은 이 섹션만 노출 (아래 와이어프레임)<br>- 전체 너비로 표기, 우측 문구는 "전체 상담 진행자 총 N명"<br>- 구분 카드 3개를 가로 한 줄로 표기 (상담 진행, 상담 미실시, 상담 완료 순)
+                            <b>구분</b>- 상담 진행 : 상담 예약을 했거나 확정된 사람 (상담신청, 상담확정)<br>- 상담 완료 : 상담이 완료된 사람<br>- 상담 미실시 : 상담을 신청하지 않았거나 취소한 사람 (취소, 미신청, 상담미실시)</p></li>
+<li><span class="sd-no">2</span><p><b>보건상담 핵심 요약</b>
+                            <b>문구 구성</b>- 수치가 들어가는 자리는 {N}으로 표기, 나머지는 고정 문구<br>- "보건상담 대상자는 전체 {N}명이에요. 이 중 {구분}가 {N}명({N}%)으로 가장 많아요."<br>- "상담 진행은 상담 예약을 했거나 확정된 사람의 집계예요. 상담신청 {N}명, 상담 확정은 {N}명으로 {구분}이 가장 많아요."<br>- "상담미실시는 상담을 신청하지 않았거나 취소한 사람의 집계예요. 취소 {N}명, 미신청 {N}명, 상담미실시 {N}명 으로 {구분}가 가장 많아요."<br>- "이 분들께는 상담신청 안내가 필요해요."<br>- 가장 많은 구분과 수치는 굵게 강조</p></li>
+<li><span class="sd-no">3</span><p><b>사후관리 대상자 현황</b>
+                            <b>구성</b>- 영역 제목 "사후관리 대상자 현황"<br>- 우측에 총 N명, (단위 : 명)<br>- 도넛 차트 + 건강관리구분별 인원, 비율
+                            <b>건강관리구분</b>- A 건강한 근로자, C 요관찰자 : 가로 2칸<br>- D2 사후관리 대상자 : 아래 줄 전체 너비</p></li>
+<li><span class="sd-no">4</span><p><b>질환 건수 차트</b>
+                            <b>구성</b>- "질환 건수 총 N건" + 안내 "1인 복수 질환 포함"<br>- 질환별 막대 : C, D2 건수 (질환마다 2개 막대)<br>- 정상 A : 막대 1개<br>- Y축 : 인원 (0부터 눈금)
+                            <b>질환</b>- 비만, 간장질환, 이상지질혈증, 고혈압, 당뇨<br>- 신장질환, 흉부질환, 빈혈, 청력, 정상 A</p></li>
+<li><span class="sd-no">5</span><p><b>사후관리 핵심 요약</b>
+                            <b>둘 다 하는 기업</b>- 질환별 C, D2 건수를 나열<br>- "{질환} C({N}) D2({N}), {질환} C({N}) D2({N}), ..."<br>- D2 건수가 많은 질환부터 표기
+                            <b>보건상담을 하지 않는 기업</b>- 문장 형태로 표기 (수치 자리는 {N})<br>- "검진 결과를 항목별로 보면, {질환}이 C {N}건, D2 {N}건으로 가장 많았고, {질환}이 C {N}건, D2 {N}건으로 뒤를 이었습니다."<br>- "{질환}은 C {N}건, D2 {N}건이었으며, ... 입니다."<br>- "정상 판정은 {N}건이었습니다."<br>- "이 중 D2판정이 C판정보다 높은 질환은 {질환}, {질환} 입니다."<br>- 가장 많은 질환과 수치는 굵게 강조</p></li>
+<li><span class="sd-no">6</span><p><b>페이지 구성</b>
+                            <b>1페이지</b>- 보건상담 대상자(왼쪽)와 사후관리 대상자(오른쪽)를 한 페이지에 좌우 배치 (둘 다 하는 기업)
+                            <b>표기 조건</b>- 사후관리를 하지 않는 기업은 사후관리 섹션 삭제, 보건상담 대상자만 전체 너비로 표기<br>- 보건상담을 하지 않는 기업은 보건상담 섹션 삭제, 사후관리 대상자만 전체 너비로 표기<br>- 삭제된 섹션이 있으면 뒤의 챕터 번호는 표기되는 섹션 기준으로 부여</p></li>
+                        <li><span class="sd-no">7</span><p><b>보건상담을 하지 않는 기업 (사후관리만 노출)</b>
+                            <b>표기 조건</b>- 보건상담을 하지 않는 기업은 사후관리 대상자 섹션만 노출 (아래 와이어프레임)<br>- 전체 너비로 표기
+                            <b>사후관리 대상자 현황</b>- 우측에 총 N명, (단위 : 명)<br>- 건강관리구분(A, C, D2) 카드 3개를 가로 한 줄로 표기
+                            <b>질환 건수 차트</b>- 전체 너비로 표기<br>- "질환 건수 총 N건", "1인 복수 질환 포함", (단위 : 건)
+                            <b>질환별 건수 카드</b>- 차트 아래 가로 5칸, 2줄로 표기<br>- 카드 : 질환명, 건수, 비율<br>- 나열 순서 : D2 건수가 많은 질환부터 (정상 A는 마지막)<br>- 질환 : 비만, 간장질환, 이상지질혈증, 고혈압, 당뇨, 신장질환, 흉부질환, 빈혈, 청력, 정상 A</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             HMS-MA-07 리포트 대시보드 요약
+             =================================================================== -->
+        <section class="pl-screen" id="hms-ma-07"  data-name="리포트 5페이지" data-code="HMS-MA-07">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 5페이지</td><th>Screen ID</th><td>HMS-MA-07</td><th>Date</th><td>2026-12-04</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 메인 > 대시보드 > 리포트 > 대시보드 요약</td><th>Related ID</th><td>HMS-MA-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app">
+                        <div class="wf-main">
+                            <div class="wf-body"><p class="wf-t is-strong" style="margin-bottom:6px">Chapter{N} 대시보드 요약</p><div class="wf-box" style="margin-top:8px"><span class="wf-mk">1</span><span class="wf-t">Q1. 올해 검진은 얼마나 실시됐나요? · 71.8%</span></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">2</span><span class="wf-t">Q2. 어떤 검진기관을 가장 많이 이용했나요? · 상위 3곳이 전체의 30.1%</span></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-t">Q3. 아직 검진을 안 받은 사람은 몇 명인가요? · 5,202명 · 검진 예약 기간 55일 남음</span></div><div class="wf-box" style="margin-top:8px"><span class="wf-mk">4</span><span class="wf-t">Q4. 직전년도보다 수검률이 얼마나 올랐나요? · +7% (비교 막대)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <div class="sd-design"><a class="sd-design-btn" href="https://www.figma.com/design/DYvjlxY0s0JeYtPc9YQmHv/AI-Agent---HMS?node-id=2821-11329&t=LfgavJQ0qVPPUQEu-11" target="_blank" rel="noopener noreferrer">디자인 보러가기 ↗</a></div>
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>Q1 검진 실시</b>
+                            <b>표기</b>- 전체 대상자 중 검진 실시 인원, 비율<br>- 예약단계 인원(비율), 검진 미실시 인원(비율)</p></li>
+                        <li><span class="sd-no">2</span><p><b>Q2 이용 센터</b>
+                            <b>표기</b>- 올해 이용 검진기관 수<br>- 가장 많이 이용한 센터 (건수), 이어 2~3위<br>- 상위 3곳 비중(%), 합계 인원</p></li>
+                        <li><span class="sd-no">3</span><p><b>Q3 미수검 (종합검진 기준)</b>
+                            <b>표기</b>- 미수검 인원, 구성 비율 (검진 미신청, 예약 취소, 검진미실시)<br>- 검진 현황 조회 미수검 조회 안내
+                            <b>검진 예약 기간</b>- 남은 일수 "D-N" 표기<br>- 예약기간이 끝나면 "예약기간 종료" 표기</p></li>
+                        <li><span class="sd-no">4</span><p><b>Q4 수검률 비교</b>
+                            <b>직전년도 데이터 있음</b>- 직전년도 대비 수검률 증감(%), 작년 대비 증감 인원<br>- 증감은 데이터대로 부호(+, -)와 함께 표기<br>- 올해 수검률, 직전년도 수검률을 함께 표기
+                            <b>직전년도 데이터 없음</b>- Q4 항목을 삭제하고 리포트 생성 (Q1~Q3만 표기)</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>대시보드(HMS-MA-01)와 같은 데이터를 사용</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>
