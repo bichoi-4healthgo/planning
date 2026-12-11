@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수검 현황 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="exam-status" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#exam-status">← 수검 현황 버전 목록</a>
+        <p class="pl-toc-sub">기업관리</p>
+        <p class="pl-toc-tit">수검 현황</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-CO-06 수검 현황
+             =================================================================== -->
+        <section class="pl-screen" id="hms-co-06"  data-name="수검 현황" data-code="HMS-CO-06">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">수검 현황</td><th>Screen ID</th><td>HMS-CO-06</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 기업관리 > 수검 현황</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="수검 현황">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">1</span><span class="wf-sel">기업 선택</span><span class="wf-sel">2026</span></span><span class="wf-tabs"><span class="is-on">종합검진</span><span>특수검진</span></span></div>
+                                <div class="wf-box wf-col">
+                                    <span class="wf-mk">2</span>
+                                    <span class="wf-h">종합검진 진행 현황</span>
+                                    <div class="wf-row" style="display:grid;grid-template-columns:repeat(5,1fr)">
+                                        <div class="wf-stat">등록인원<b>1,959명</b>직원 · 추가지원</div><div class="wf-stat">수검현황<b>1,959명</b></div><div class="wf-stat">예약신청 및 확정<b>504명</b>25.7%</div><div class="wf-stat">미수검<b>1,431명</b>73.0%</div><div class="wf-stat">검진완료<b>24명</b>1.2%</div>
+                                    </div>
+                                </div>
+                                <div class="wf-row is-stretch">
+                                    <div class="wf-box wf-grow"><span class="wf-mk">3</span><span class="wf-h is-sm">전체 수검 현황</span><div class="wf-chart" style="margin-top:6px;min-height:140px">도넛 / 막대 차트</div></div>
+                                    <div class="wf-box wf-grow"><span class="wf-mk">4</span><span class="wf-h is-sm">대상 구분별 수검 현황</span><div class="wf-chart" style="margin-top:6px;min-height:140px">구분별 막대 차트</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>선택 · 탭</b> 기업·연도 선택, 종합검진/특수검진 탭 전환</p></li>
+                        <li><span class="sd-no">2</span><p><b>진행 현황</b> 등록인원, 수검현황, 예약신청 및 확정, 미수검, 검진완료 인원과 비율 (직원/추가지원 구분)</p></li>
+                        <li><span class="sd-no">3</span><p><b>전체 수검 현황</b> 전체 대상 기준 수검 단계 차트</p></li>
+                        <li><span class="sd-no">4</span><p><b>대상 구분별</b> 임직원·가족 등 대상 구분별 수검 현황 차트. 데이터 없으면 빈 상태 안내</p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>종합·특수검진별 등록 인원 대비 수검 진행 단계와 대상 구분별 수검 현황</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/checkup-status.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

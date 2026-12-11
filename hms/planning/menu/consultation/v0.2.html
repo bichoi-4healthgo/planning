@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>보건상담 대상자 V0.2 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="consultation" data-version="V0.2">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#consultation">← 보건상담 대상자 버전 목록</a>
+        <p class="pl-toc-sub">보건관리</p>
+        <p class="pl-toc-tit">보건상담 대상자</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-HE-01 보건상담 대상자
+             =================================================================== -->
+        <section class="pl-screen" id="hms-he-01"  data-name="보건상담 대상자" data-code="HMS-HE-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">보건상담 대상자</td><th>Screen ID</th><td>HMS-HE-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 보건관리 > 보건상담 대상자</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="보건상담 대상자">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row"><span class="wf-mk">1</span><span class="wf-sel">기업 선택</span><span class="wf-sel">대상자 등록일</span><span class="wf-input">📅 시작일</span>~<span class="wf-input">📅 종료일</span><span class="wf-sel">전체(상태)</span><span class="wf-sel">전체(검진자명)</span><span class="wf-input is-search">검색어 입력</span><span class="wf-btn is-primary">검색</span><span class="wf-sel">10</span></div>
+                                <div class="wf-box">
+                                    <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">2</span><span class="wf-t is-strong">전체 10명</span></span><span class="wf-btn">⤓ 엑셀 다운로드</span></div>
+                                    <div class="wf-table" data-rows="6" style="margin-top:8px"><span class="wf-mk">3</span><span class="wf-th">상담예약코드</span><span class="wf-th">기업명</span><span class="wf-th">검진코드</span><span class="wf-th">검진자명</span><span class="wf-th">상담 예약일</span><span class="wf-th">상담 시간</span><span class="wf-th">상태</span><span class="wf-th">약관 동의일</span><span class="wf-th">신청일</span><span class="wf-th">취소일</span><span class="wf-th">병원명</span><span class="wf-th">보건상담자명</span></div>
+                                    <div class="wf-row" style="justify-content:center;margin-top:8px"><span class="wf-ico">‹</span><span class="wf-ico">1</span><span class="wf-ico">›</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터 줄</b> 기업 선택, 날짜 기준(대상자 등록일, 신청일, 상담예약일, 취소일) + 기간, 상태(예약신청, 취소, 예약 확정, 상담완료, 상담미실시), 검색 조건 + 검색어, 페이지 수</p></li>
+                        <li><span class="sd-no">2</span><p><b>요약 · 엑셀</b> 조회 인원, 엑셀 다운로드 (공통 엑셀 다운로드 팝업 → <b>HMS-HE-02 운영현황 보고서 양식</b>으로 생성)</p></li>
+                        <li><span class="sd-no">3</span><p><b>상담 표</b> 상담예약코드, 기업명, 검진코드, 검진자명(마스킹), 상담 예약일, 시간, 상태 배지, 약관 동의일, 신청일, 취소일, 병원명, 보건상담자명</p></li>
+                        <li><span class="sd-no">4</span><p></p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>보건상담 예약 대상자의 상담일, 상태, 담당 상담자를 조회</p>
+                        <p>퍼블 파일 : <code class="pl-code">/health/consultation.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             HMS-HE-02 비대면 보건상담 운영현황 보고서 (엑셀 양식)
+             =================================================================== -->
+        <section class="pl-screen" id="hms-he-02"  data-name="운영현황 보고서 (엑셀 양식)" data-code="HMS-HE-02">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">비대면 보건상담 운영현황 보고서 (엑셀 양식)</td><th>Screen ID</th><td>HMS-HE-02</td><th>Date</th><td>2026-12-04</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 보건관리 > 보건상담 대상자 > 엑셀 다운로드</td><th>Related ID</th><td>HMS-HE-01, HMS-CM-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="보건상담 대상자">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <p class="wf-t is-strong" style="margin-bottom:8px">시트 1 : 운영현황 집계표</p>
+                                <p class="wf-t" style="margin-bottom:4px">1페이지 (표지)</p>
+                                <div class="wf-box" style="padding:40px 16px">
+                                    <div class="wf-row" style="justify-content:center"><span class="wf-mk">1</span><span class="wf-t is-strong">2026 {기업명}</span></div>
+                                    <p class="wf-t is-strong" style="text-align:center;margin:2px 0 18px">비대면 보건상담 운영현황 보고자료</p>
+                                    <div style="text-align:center"><span class="wf-box" style="padding:4px 14px;display:inline-block">쏙케어 로고</span></div>
+                                </div>
+                                <p class="wf-t" style="margin:14px 0 4px">2페이지 (집계표)</p>
+                                <div class="wf-box" style="padding:16px">
+                                    <p class="wf-t" style="text-align:center;margin:0 0 14px">사업장명 : {기업명}</p>
+                                    <div class="wf-row"><span class="wf-mk">2</span><span class="wf-t is-strong">1. 일반사항</span></div>
+                                    <p class="wf-t" style="margin:4px 0 0 24px">1) 평가인원 : 146명 (남자 : 69 명 / 여자 : 77 명)</p>
+                                    <p class="wf-t" style="margin:2px 0 12px 24px">2) 평가기간 : 2026년 4월 1일 ~ 2026년 11월 30일</p>
+                                    <div class="wf-row"><span class="wf-mk">3</span><span class="wf-t is-strong">2. 진행현황</span></div>
+                                    <p class="wf-t" style="margin:4px 0 6px 24px">1) 비대면 보건상담 진행 현황</p>
+                                    <table class="pl-tbl" style="margin-left:24px;width:calc(100% - 24px)">
+                                        <tr><th>구분</th><th>상담완료</th><th>상담미실시</th><th>상담미신청</th><th>총계</th></tr>
+                                        <tr><td>통계(%)</td><td>27.4%</td><td>29.5%</td><td>43.2%</td><td>100%</td></tr>
+                                        <tr><td>인원</td><td>40</td><td>43</td><td>63</td><td>146</td></tr>
+                                    </table>
+                                    <div class="wf-row" style="margin:10px 0 0 24px"><span class="wf-mk">4</span><span class="wf-box" style="flex:1;padding:8px 12px">
+                                        <span class="wf-t">상담완료 &nbsp;▇▇▇▇▇▇▇ 27.4%</span><br>
+                                        <span class="wf-t">상담미실시 ▇▇▇▇▇▇▇▇ 29.5%</span><br>
+                                        <span class="wf-t">상담미신청 ▇▇▇▇▇▇▇▇▇▇▇ 43.2%</span></span></div>
+                                    <div class="wf-row" style="margin-top:12px"><span class="wf-mk">5</span><span class="wf-t is-strong">3. 보건상담 진행현황 안내</span></div>
+                                    <p class="wf-t" style="margin:4px 0 0 24px">1) 상담미신청 : 기간 내 상담 신청을 하지 않은 인원</p>
+                                    <p class="wf-t" style="margin:2px 0 0 24px">2) 상담미실시 : 보건상담 신청 후 실제 보건상담을 진행하지 않은 인원 (예약취소 포함)</p>
+                                    <p class="wf-t" style="margin:2px 0 12px 24px">3) 상담완료 : 해당 유질환으로 보건상담이 진행 완료된 인원</p>
+                                    <div class="wf-row"><span class="wf-mk">6</span><span class="wf-t is-strong">4. 보건상담 미 실시 인원 후속 조치</span></div>
+                                    <p class="wf-t" style="margin:4px 0 0 24px">>> 개인 별 유질환 관련 건강관리 컨텐츠 제공 (이메일 발송)</p>
+                                </div>
+
+                                <p class="wf-t is-strong" style="margin:20px 0 8px">시트 2 : {기업명} (상담 대상자 상세)</p>
+                                <div class="wf-box">
+                                    <div class="wf-table" data-rows="4"><span class="wf-mk">7</span><span class="wf-th">NO</span><span class="wf-th">사번</span><span class="wf-th">상담자명</span><span class="wf-th">생년월일</span><span class="wf-th">부서</span><span class="wf-th">1~N차 희망일</span><span class="wf-th">완료일</span><span class="wf-th">상담 여부</span><span class="wf-th">상담 내역</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>파일 구성 · 표지</b>
+                            <b>다운로드 절차</b>- 공통 엑셀 다운로드 정책(HMS-CM-01) 적용<br>- 다운로드 목적 입력 팝업 확인 후 다운로드
+                            <b>파일</b>- 1개 파일<br>- 파일명 : "YYMMDD_{기업명}_보건상담대상자.xlsx" (YYMMDD는 다운로드한 날짜)<br>- 기업 1곳 : 261113_A기업_보건상담대상자<br>- 기업 여러 곳 : 261113_복합선택기업_보건상담대상자<br>- 기업 선택 없음(전체) : 261113_전체기업_보건상담대상자
+                            <b>{기업명} 표기</b>- 그룹기업 소속이면 대표기업명으로 표기<br>- 표지 제목, 사업장명, 시트2 이름에 동일 적용
+                            <b>기업 다중 선택 시</b>- 기업을 여러 개 선택하거나 선택 없이(전체) 다운로드하면 시트1(운영현황 집계표)은 표기하지 않음<br>- 선택한 기업마다 상세 시트를 1개씩 생성 (선택한 순서대로 1기업, 2기업, ...)<br>- 시트 이름은 각 기업명 (그룹기업은 대표기업명)<br>- 시트 형식(컬럼)은 단일 기업 상세 시트와 동일
+                            <b>시트1 표기 조건</b>- 11월 30일(고정) 이후 예약이 마감된 뒤에만 시트1(운영현황 집계표) 표기<br>- 마감 전 다운로드는 시트1 없이 상세 시트만 다운로드<br>- 기업 다중 선택 시에는 마감 이후에도 시트1 미표기
+                            <b>시트 구성</b>- 시트1 "운영현황 집계표" : 표지 + 집계<br>- 시트2 "{기업명}" : 대상자 상세 (시트 이름은 기업명으로 생성)
+                            <b>1페이지 (표지)</b>- 제목 : "{연도} {기업명}"<br>- 부제 : "비대면 보건상담 운영현황 보고자료"<br>- 쏙케어 로고
+                            <b>{연도} 표기</b>- 평가기간 시작일의 연도로 자동 표기<br>- 2026년 진행 건은 "2026 {기업명}", 2027년 진행 건은 "2027 {기업명}"<br>- 연도를 고정값으로 두지 않음
+                            <b>2페이지부터</b>- 사업장명부터 2페이지 (인쇄 시 페이지 나눔)</p></li>
+                        <li><span class="sd-no">2</span><p><b>일반사항</b>
+                            <b>평가인원</b>- 시트2 대상자 수<br>- 표기 : "146명 (남자 : 69 명 / 여자 : 77 명)"
+                            <b>평가기간</b>- 시작일 : 첫 예약이 있는 날짜 - 7일<br>- 종료일 : 최대 11월 30일 (이 날짜를 넘지 않음)<br>- 표기 : "YYYY년 M월 D일 ~ YYYY년 M월 D일"</p></li>
+                        <li><span class="sd-no">3</span><p><b>진행현황 표</b>
+                            <b>구성</b>- 구분 : 상담완료, 상담미실시, 상담미신청, 총계<br>- 행 : 통계(%), 인원
+                            <b>집계 기준</b>- 인원은 시트2 "상담 여부" 기준 자동 집계<br>- 통계(%) = 인원 ÷ 총계<br>- 상담미실시 = 상담미실시 + 예약취소<br>- 예약취소는 기존에 취소된 데이터도 모두 상담미실시에 포함<br>- 상담미신청 = 미신청자</p></li>
+                        <li><span class="sd-no">4</span><p><b>차트</b>
+                            <b>형태</b>- 가로 막대형<br>- 상담완료, 상담미실시, 상담미신청별 통계(%)
+                            <b>연동</b>- 시트 값이 바뀌면 함께 갱신 (수식/차트 연동)</p></li>
+                        <li><span class="sd-no">5</span><p><b>안내 문구</b>
+                            <b>고정 문구</b>- 상담미신청 : 기간 내 상담 신청을 하지 않은 인원<br>- 상담미실시 : 보건상담 신청 후 실제 보건상담을 진행하지 않은 인원 (예약취소 포함)<br>- 상담완료 : 해당 유질환으로 보건상담이 진행 완료된 인원</p></li>
+                        <li><span class="sd-no">6</span><p><b>후속 조치</b>
+                            <b>고정 문구</b>- 상담 미실시 인원 대상<br>- 개인별 유질환 관련 건강관리 컨텐츠 제공 (이메일 발송)</p></li>
+                        <li><span class="sd-no">7</span><p><b>상세 시트 컬럼</b>
+                            <b>컬럼</b>- NO, 사번, 상담자명<br>- 생년월일 : 주민번호 앞 6자리-성별 1자리 (예: 870514-2)<br>- 부서<br>- 1차~N차 희망일 : YYYY-MM-DD (N은 희망일 입력 최대 차수만큼 생성, 없으면 빈칸)<br>- 완료일<br>- 상담 여부 : 상담완료, 상담미실시, 예약취소, 미신청자<br>- 상담 내역 : 줄바꿈 유지
+                            <b>시트 설정</b>- 헤더 행 고정, 필터 적용</p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>생년월일, 상담 내역은 개인정보(건강정보)이므로 공통 엑셀 다운로드 정책(HMS-CM-01) 적용 후 다운로드</p>
+                        <p>현재 검진 병원이 1개라 우선 위 기준으로 적용, 병원이 늘어나면 평가기간 기준 재검토 예정</p>
+                        <p>양식 원본 : <code class="pl-code">/templet/보건상담템플릿.xlsx</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

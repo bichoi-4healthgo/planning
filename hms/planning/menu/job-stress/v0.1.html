@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>직무스트레스 관리 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="job-stress" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#job-stress">← 직무스트레스 관리 버전 목록</a>
+        <p class="pl-toc-sub">보건관리</p>
+        <p class="pl-toc-tit">직무스트레스 관리</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-RP-01 리포트 미리보기 팝업
+             =================================================================== -->
+        <section class="pl-screen" id="hms-rp-01"  data-name="리포트 미리보기 팝업" data-code="HMS-RP-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">리포트 미리보기 팝업</td><th>Screen ID</th><td>HMS-RP-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 보건관리 > 직무스트레스 관리 > 리포트 미리보기</td><th>Related ID</th><td>HMS-RP-02</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-dim">
+                        <div class="wf-modal" style="max-width:760px;margin:0 auto">
+                            <div class="wf-row is-between" style="border-bottom:1px solid var(--wf-line);padding-bottom:8px">
+                                <span class="wf-row"><span class="wf-mk">1</span><span class="wf-h">리포트 미리보기</span><span class="wf-tabs"><span class="is-on">웹으로 보기</span><span>종이 출력용</span></span></span>
+                                <span class="wf-ico">✕</span>
+                            </div>
+                            <div class="wf-box" style="background:var(--bg-02)"><span class="wf-mk">2</span><div class="wf-a4" style="max-width:520px;margin:0 auto"><span class="wf-h">직무스트레스 요인 평가 보고서</span><div class="wf-chart wf-grow">리포트 HTML (iframe, A4 가로)</div></div></div>
+                            <div class="wf-row is-between" style="border-top:1px solid var(--wf-line);padding-top:8px">
+                                <span class="wf-row"><span class="wf-mk">3</span><span class="wf-btn">50%</span><span class="wf-btn">75%</span><span class="wf-btn is-line">영역 맞춤</span><span class="wf-btn">125%</span><span class="wf-btn">150%</span></span>
+                                <span class="wf-row"><span class="wf-mk">4</span><span class="wf-btn is-primary">PDF 다운로드</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>헤더</b> 제목, 웹으로 보기 / 종이 출력용 탭(리포트에 모드 전달 → 종이용은 흐린 색을 진하게), 닫기</p></li>
+                        <li><span class="sd-no">2</span><p><b>미리보기</b> 리포트 HTML을 iframe으로 표시, 배율에 맞춰 크기 조정</p></li>
+                        <li><span class="sd-no">3</span><p><b>확대 · 축소</b> 50% / 75% / 영역 맞춤 / 125% / 150%</p></li>
+                        <li><span class="sd-no">4</span><p><b>PDF 다운로드</b> 리포트 PDF 저장 (퍼블에서는 인쇄창 → PDF로 저장, 개발 시 서버 PDF 생성)</p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>PDF 리포트를 iframe으로 미리보고, 웹/종이 모드 전환·확대축소 후 PDF로 다운로드 (모든 리포트 공용)</p>
+                        <p>어느 리포트든 iframe 주소(<code class="pl-code">REPORT_URL</code>)만 바꿔 같은 팝업으로 미리봅니다. 1024px 이하에서는 전체 화면.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/pdf-report/report-popup.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             HMS-RP-02 직무스트레스 리포트
+             =================================================================== -->
+        <section class="pl-screen" id="hms-rp-02"  data-name="직무스트레스 리포트" data-code="HMS-RP-02">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">직무스트레스 리포트</td><th>Screen ID</th><td>HMS-RP-02</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 보건관리 > 직무스트레스 관리 > 리포트 (PDF)</td><th>Related ID</th><td>HMS-RP-01</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-row is-top" style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+                        <div class="wf-a4" style="background:var(--primary-01-50);align-items:center;justify-content:center"><span class="wf-mk">1</span><span class="wf-img" style="width:60px;height:18px"></span><span class="wf-h">직무스트레스 요인 평가 보고서</span><span class="wf-t is-strong">포헬스</span><div class="wf-chart" style="width:70%;min-height:50px">표지 그래픽</div><span class="wf-line is-mid"></span></div>
+                        <div class="wf-a4"><span class="wf-mk">2</span><div class="wf-row is-between"><span class="wf-h is-sm">전체 근로자 직무스트레스 성별 평가 통계</span><span class="wf-t">남자(243) / 여자(167)</span></div><div class="wf-table" data-rows="5"><span class="wf-th">항목</span><span class="wf-th">성별</span><span class="wf-th">회사평균</span><span class="wf-th">한국 중앙값</span><span class="wf-th">하위25%</span><span class="wf-th">하위50%</span><span class="wf-th">상위50%</span><span class="wf-th">상위25%</span><span class="wf-th">점수의 의미</span></div></div>
+                        <div class="wf-a4"><span class="wf-mk">3</span><div class="wf-row is-stretch wf-grow"><div class="wf-col wf-grow"><span class="wf-h is-sm">전체 남자 근로자 통계</span><div class="wf-table" data-rows="3"><span class="wf-th">항목</span><span class="wf-th">평균</span><span class="wf-th">한국</span><span class="wf-th">참고치</span><span class="wf-th">의미</span></div></div><div class="wf-chart" style="flex:0 0 30%">방사형</div></div><div class="wf-row is-stretch wf-grow"><div class="wf-col wf-grow"><span class="wf-h is-sm">전체 여자 근로자 통계</span><div class="wf-table" data-rows="3"><span class="wf-th">항목</span><span class="wf-th">평균</span><span class="wf-th">한국</span><span class="wf-th">참고치</span><span class="wf-th">의미</span></div></div><div class="wf-chart" style="flex:0 0 30%">방사형</div></div></div>
+                        <div class="wf-a4"><span class="wf-mk">4</span><span class="wf-t is-strong">✦ AI 인사이트</span><span class="wf-h is-sm">헤드라인 2줄</span><span class="wf-line is-mid"></span><span class="wf-t is-strong">우선순위 권장 조치</span><div class="wf-row"><div class="wf-card wf-grow">1</div><div class="wf-card wf-grow">2</div><div class="wf-card wf-grow">3</div></div><span class="wf-t is-strong">핵심 진단 포인트</span><div class="wf-row wf-grow is-stretch"><div class="wf-card wf-grow" style="border-color:#dc0000">주의</div><div class="wf-card wf-grow" style="border-color:#fbd99f">경계</div><div class="wf-card wf-grow" style="border-color:#c4e6bc">강점</div></div></div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>표지</b> 로고, 보고서명, 회사명, 그래픽, 안내 문구</p></li>
+                        <li><span class="sd-no">2</span><p><b>성별 평가 통계</b> 그룹별 9개 항목(물리적 환경~기본형 총점)의 남/여 평균, 한국 중앙값, 참고치 4구간(평균이 속한 칸 강조: 하위 파랑, 상위 분홍), 점수의 의미. 연령대 페이지는 연령대 평균 + 회사평균 열 추가</p></li>
+                        <li><span class="sd-no">3</span><p><b>남자 / 여자 통계</b> 성별 표 + 방사형 차트(회사·한국 중앙값, 연령대는 연령대 값 추가). 대상자 0명인 성별은 숨김</p></li>
+                        <li><span class="sd-no">4</span><p><b>AI 인사이트</b> 헤드라인 2줄, 요약 2문장, 우선순위 권장 조치 3개, 핵심 진단 포인트(주의, 경계, 강점). 프롬프트 규칙으로 생성한 문구를 넣음(강조 <code class="pl-code">span.point</code>)</p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>직무스트레스 요인 평가 결과를 그룹(전체·연령대)별 통계와 AI 인사이트로 정리한 A4 가로 보고서</p>
+                        <p>페이지 순서 : 표지 → 그룹별 2페이지(전체, 20대, 30대, 40대, 50대, 60~70대) → AI 인사이트. 표 숫자만 채우면 참고치 강조와 방사형 차트가 자동으로 따라갑니다.</p>
+                        <p>출력 : A4 가로 고정(297×210mm). 종이 출력용 모드에서는 흐린 색(표 배경·차트 선 등)을 진하게 바꿉니다.</p>
+                        <p>퍼블 파일 : <code class="pl-code">/pdf-report/stress-report.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기업보고서 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="company-report" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#company-report">← 기업보고서 버전 목록</a>
+        <p class="pl-toc-sub">포헬스</p>
+        <p class="pl-toc-tit">기업보고서</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-FH-01 기업보고서 목록
+             =================================================================== -->
+        <section class="pl-screen" id="hms-fh-01"  data-name="기업보고서 목록" data-code="HMS-FH-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">기업보고서 목록</td><th>Screen ID</th><td>HMS-FH-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 포헬스 > 기업보고서</td><th>Related ID</th><td>HMS-FH-02, HMS-FH-03</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="기업보고서">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row"><span class="wf-mk">1</span><span class="wf-sel">기업 선택</span><span class="wf-sel">년도선택</span><span class="wf-sel">진행 상태</span><span class="wf-sel">전체(확인 필요)</span><span class="wf-sel">10</span></div>
+                                <div class="wf-box">
+                                    <div class="wf-table" data-rows="8"><span class="wf-mk">2</span><span class="wf-th">년도</span><span class="wf-th">기업명</span><span class="wf-th">진행 상태</span><span class="wf-th">최종 작성자</span><span class="wf-th">최종 수정일</span><span class="wf-th">수정</span></div>
+                                    <div class="wf-row" style="justify-content:center;margin-top:8px"><span class="wf-mk">3</span><span class="wf-ico">‹</span><span class="wf-ico">1</span><span class="wf-ico">2</span><span class="wf-ico">›</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터</b> 기업 선택, 년도, 진행 상태(작성중·확정), 확인 필요 여부, 페이지 수</p></li>
+                        <li><span class="sd-no">2</span><p><b>보고서 표</b> 년도, 기업명(확인 필요 배지), 진행 상태, 최종 작성자, 최종 수정일, 수정 버튼(→ 기업보고서 수정). 확정 건은 상세(HMS-FH-03)로 확인</p></li>
+                        <li><span class="sd-no">3</span><p><b>페이지네이션</b> 이전/다음 + 페이지 번호</p></li>
+                        <li><span class="sd-no">4</span><p></p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>연도별 기업보고서 작성 진행 상태를 확인하고 수정 화면으로 이동</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/index.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             HMS-FH-02 기업보고서 수정
+             =================================================================== -->
+        <section class="pl-screen" id="hms-fh-02"  data-name="기업보고서 수정" data-code="HMS-FH-02">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">기업보고서 수정</td><th>Screen ID</th><td>HMS-FH-02</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 포헬스 > 기업보고서 > 수정</td><th>Related ID</th><td>HMS-FH-01, HMS-FH-03</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="기업보고서">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">1</span><span class="wf-ico">‹</span><span class="wf-input is-search">기업명을 검색해 주세요</span><span class="wf-chip">2026</span><span class="wf-chip">2027</span></span><span class="wf-row"><span class="wf-mk">2</span><span class="wf-btn">기업 그룹</span><span class="wf-btn">표시 항목</span><span class="wf-btn is-line">수정 완료</span><span class="wf-btn is-primary">확정</span></span></div>
+                                <div class="wf-box wf-col"><span class="wf-mk">3</span><span class="wf-h is-sm">기본정보</span><div class="wf-row" style="display:grid;grid-template-columns:repeat(4,1fr)"><span class="wf-t">담당자</span><span class="wf-t">연락처</span><span class="wf-t">기업코드</span><span class="wf-t">이메일</span></div></div>
+                                <div class="wf-box wf-col"><span class="wf-mk">4</span><span class="wf-h is-sm">검진 관련</span><div class="wf-row"><span class="wf-t">공단신고 ◉Y ○N</span><span class="wf-t">오픈형태 ○일원화 ○이원화 ○회원사</span><span class="wf-t">항목 구분</span></div><div class="wf-row"><span class="wf-input">📅 예약기간</span><span class="wf-input">📅 검진기간</span><span class="wf-input">대상인원</span><span class="wf-t">검진대상 · 검진유형 · 직무/뇌심/특검 · 사후관리자료</span></div></div>
+                                <div class="wf-row is-stretch"><div class="wf-box wf-grow"><span class="wf-mk">5</span><span class="wf-h is-sm">플랫폼 사용료</span><span class="wf-line" style="margin-top:6px"></span></div><div class="wf-box wf-grow"><span class="wf-mk">6</span><span class="wf-h is-sm">청구</span><span class="wf-line" style="margin-top:6px"></span></div></div>
+                                <div class="wf-row is-stretch"><div class="wf-box wf-grow"><span class="wf-mk">7</span><span class="wf-h is-sm">특이사항</span><span class="wf-input" style="height:36px;margin-top:6px;width:100%">텍스트 입력</span></div><div class="wf-box wf-grow"><span class="wf-mk">8</span><span class="wf-h is-sm">협력병원 총 98개</span><span class="wf-line" style="margin-top:6px"></span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>기업 · 연도</b> 뒤로가기, 기업 검색, 보고서 연도 칩</p></li>
+                        <li><span class="sd-no">2</span><p><b>상단 버튼</b> 기업 그룹, 표시 항목(표시 필드 구성 모달: 노출할 항목 체크), 수정 완료(저장), 확정(확정 후 상세 화면)</p></li>
+                        <li><span class="sd-no">3</span><p><b>기본정보</b> 담당자, 연락처, 기업코드, 이메일, 사업장 주소</p></li>
+                        <li><span class="sd-no">4</span><p><b>검진 관련</b> 공단신고, 오픈형태, 항목 구분, 임직원/가족 예약·검진기간, 정식 오픈일자, 대상인원(필수), 검진대상·검진유형(회사지원), 직무, 뇌심, 특검 진행 여부, 사후관리자료</p></li>
+                        <li><span class="sd-no">5</span><p><b>플랫폼 사용료</b> 검진비 별도/포함, 병원청구식(금액·텍스트), 1인당 금액, 개인수납 플랫폼 이용료</p></li>
+                        <li><span class="sd-no">6</span><p><b>청구</b> 청구 대상(사업장·병원), 청구 년도, 청구 형태, 청구기간</p></li>
+                        <li><span class="sd-no">7</span><p><b>특이사항</b> 자유 입력</p></li>
+                        <li><span class="sd-no">8</span><p><b>협력병원</b> 협력병원 수와 목록</p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>기업의 계약, 검진, 청구 정보를 입력해 저장하고 확정</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/report.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             HMS-FH-03 기업보고서 상세
+             =================================================================== -->
+        <section class="pl-screen" id="hms-fh-03"  data-name="기업보고서 상세" data-code="HMS-FH-03">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">기업보고서 상세</td><th>Screen ID</th><td>HMS-FH-03</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 포헬스 > 기업보고서 > 상세</td><th>Related ID</th><td>HMS-FH-01, HMS-FH-02</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="기업보고서">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">1</span><span class="wf-ico">‹</span><span class="wf-h">현대엘리베이터 기업보고서 2026</span></span><span class="wf-row"><span class="wf-mk">2</span><span class="wf-btn is-line">수정</span><span class="wf-btn is-primary">⤓ 파일 다운</span></span></div>
+                                <div class="wf-box wf-col"><span class="wf-mk">3</span><span class="wf-h is-sm">기본정보 · 검진 관련 · 플랫폼 사용료 · 청구 · 특이사항</span><span class="wf-line"></span><span class="wf-line"></span><span class="wf-line is-mid"></span><span class="wf-line"></span><span class="wf-line is-mid"></span></div>
+                                <div class="wf-box wf-col"><span class="wf-mk">4</span><div class="wf-row is-between"><span class="wf-h is-sm">협력병원 총 98개</span><span class="wf-input is-search">병원명을 검색해 주세요</span></div><div class="wf-row"><span class="wf-chip">병원</span><span class="wf-chip">병원</span><span class="wf-chip">병원</span><span class="wf-chip">…</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>제목</b> 뒤로가기, 기업명, 기업보고서, 연도</p></li>
+                        <li><span class="sd-no">2</span><p><b>버튼</b> 수정(→ 기업보고서 수정), 파일 다운</p></li>
+                        <li><span class="sd-no">3</span><p><b>보고서 내용</b> 수정 화면과 같은 구역(기본정보, 검진 관련, 플랫폼 사용료, 청구, 특이사항)을 읽기 전용 값으로 표시</p></li>
+                        <li><span class="sd-no">4</span><p><b>협력병원</b> 병원 수, 병원명 검색, 병원 목록</p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>확정된 기업보고서를 읽기 전용으로 확인하고 파일로 내려받음</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/report-read.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>

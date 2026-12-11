@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검진관리 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="checkup-manage" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#checkup-manage">← 검진관리 버전 목록</a>
+        <p class="pl-toc-sub">통합관리</p>
+        <p class="pl-toc-tit">검진관리</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-IN-01 검진관리
+             =================================================================== -->
+        <section class="pl-screen" id="hms-in-01"  data-name="검진관리" data-code="HMS-IN-01">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">검진관리</td><th>Screen ID</th><td>HMS-IN-01</td><th>Date</th><td>2026-10-26</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 통합관리 > 검진관리</td><th>Related ID</th><td>-</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="검진관리">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row is-end">
+                                    <span class="wf-mk">1</span>
+                                    <span class="wf-sel">2026</span><span class="wf-sel">건강검진 등록일</span><span class="wf-input">📅 시작일</span>~<span class="wf-input">📅 종료일</span><span class="wf-sel">기업 선택</span><span class="wf-sel">병원 선택</span><span class="wf-sel">진행상태 전체</span><span class="wf-sel">검진자명</span>
+                                    <span class="wf-input is-search">검색어 입력</span><span class="wf-btn is-primary">검색</span>
+                                </div>
+                                <div class="wf-row is-end"><span class="wf-mk">2</span><span class="wf-btn is-line">↻ 초기화</span><span class="wf-t">☐ VIP ☐ 특수검진 대상 ☐ 결제취소 ☐ 개인수납 ☐ 개인수납제외 ☐ 마지막 예약정보 ☐ 취소일기준</span><span class="wf-sel">10</span></div>
+                                <div class="wf-box">
+                                    <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">3</span><span class="wf-t is-strong">전체 8명</span></span><span class="wf-btn">⤓ 엑셀 다운로드</span></div>
+                                    <div class="wf-table" data-rows="6" style="margin-top:8px"><span class="wf-mk">4</span><span class="wf-th">검진 연도</span><span class="wf-th">고객사명</span><span class="wf-th">구분</span><span class="wf-th">임직원명</span><span class="wf-th">검진자명</span><span class="wf-th">사원번호</span><span class="wf-th">검진센터</span><span class="wf-th">검진희망일</span><span class="wf-th">진행상태</span><span class="wf-th">검진유형</span><span class="wf-th">회사지원금</span><span class="wf-th">예약신청일</span></div>
+                                </div>
+                                <div class="wf-dim" style="position:absolute;right:14px;bottom:14px;width:260px;padding:10px"><span class="wf-mk">5</span><div class="wf-modal"><b class="wf-t is-strong">개인정보 다운로드 사유</b><span class="wf-line"></span><span class="wf-input" style="height:40px">사유 입력</span><div class="wf-row is-end"><span class="wf-btn">취소</span><span class="wf-btn is-primary">다운로드</span></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터 줄</b> 연도, 날짜 기준(건강검진 등록일, 예약신청일, 검진예정일) + 기간, 기업·병원 다중선택, 진행상태, 검색 조건(검진자명, 사원번호, 검진자코드, 임직원명, 부서명) + 검색어</p></li>
+                        <li><span class="sd-no">2</span><p><b>상세 조건</b> 초기화(Secondary 버튼), 체크박스 필터(VIP, 특수검진 대상, 결제취소, 개인수납, 개인수납제외, 마지막 예약정보, 취소일기준), 페이지 수</p></li>
+                        <li><span class="sd-no">3</span><p><b>요약 · 엑셀</b> 조회 인원, 엑셀 다운로드(개인정보 포함 시 사유 입력 모달)</p></li>
+                        <li><span class="sd-no">4</span><p><b>예약 표</b> 검진 연도, 고객사, 구분, 가족구분, 임직원명, 지원여부, 검진자명, 생년월일, 사원번호, 부서명, 검진센터, 검진희망일(1·2차, 확정 표시), 진행상태(예약취소는 취소일), 검진유형, 상품, 특수검진, 지원금, 공단대상, 예약신청일, 결과활용 동의</p></li>
+                        <li><span class="sd-no">5</span><p><b>다운로드 사유 모달</b> 개인정보 다운로드 목적 입력 후 다운로드</p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>여러 기업, 병원의 검진 예약을 기간, 상태, 상세 조건으로 조회하고 관리</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/checkup-management.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>
