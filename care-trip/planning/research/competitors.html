@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비슷한 서비스 리서치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../common/doc.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../common/decisions.html">Care Trip<small>외국인 건강검진 의료관광</small></a>
+  <nav>
+    <a href="../common/decisions.html">사업 결정</a>
+    <a href="../common/journey.html">환자 여정, MVP</a>
+    <a href="../common/features.html">기능 정의</a>
+    <a class="on" href="competitors.html">리서치</a>
+    <a href="interview-form.html">인터뷰 폼</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h4>비슷한 서비스</h4>
+    <a href="#summary" class="on">한 줄 결론</a>
+    <a href="#list">서비스 비교</a>
+    <a href="#hospitals">병원이 직접 하는 것</a>
+    <a href="#vs">우리와 비교</a>
+    <a href="#todo">더 확인할 것</a>
+    <a href="#sources">출처</a>
+  </aside>
+
+  <main>
+    <nav class="subtabs" aria-label="리서치 문서">
+      <a class="on" aria-current="page" href="competitors.html">비슷한 서비스</a>
+      <a href="checkup-forms.html">결과지, 문진표</a>
+      <a href="ai-explain-law.html">AI 설명과 법</a>
+      <a href="ai-assistant-apps.html">AI 비서 앱</a>
+      <a href="airport-medical.html">공항 의료시설</a>
+    </nav>
+    <div class="crumb">기획 / 리서치</div>
+    <h1>비슷한 서비스</h1>
+    <p class="lead">해외에 사는 사람이 한국 건강검진을 예약하도록 돕는 서비스를 찾아봤어요. 무엇을 해 주는지, 우리와 무엇이 다른지 정리했어요.</p>
+
+    <h2 id="summary">한 줄 결론</h2>
+    <div class="rec"><div class="k">결론</div><div class="v">예약을 도와주는 곳은 이미 많아요. 하지만 AI가 추천부터 예약, 문진표 미리 쓰기, 결과 설명까지 하는 곳은 없었어요</div></div>
+    <ul>
+      <li>대부분 사람이 카카오톡, 왓츠앱, 전화로 상담하고 예약을 대신 잡아 줘요.</li>
+      <li>공항 픽업, 통역, 숙소처럼 사람이 붙는 서비스를 내세우는 곳이 많아요. 우리는 사람을 두지 않는 앱이라 이건 하지 않아요.</li>
+      <li>큰 검진센터는 영어 결과지를 직접 줘요. 그래서 우리 강점은 "번역"보다 "쉬운 설명과 질문에 답하기"예요. 결과지를 표준 데이터로 바꿔서 병원이 달라도 같은 모양으로 설명해요.</li>
+    </ul>
+
+    <h2 id="list">서비스 비교</h2>
+    <p>예약을 도와주는 중개 서비스예요. 대부분 회사 홍보 자료라 직접 써 보고 확인해야 해요.</p>
+    <div class="tbl">
+    <table style="min-width:980px">
+      <thead><tr><th>서비스</th><th>대상</th><th>하는 일</th><th>예약, 결제</th><th>결과지</th><th>AI</th></tr></thead>
+      <tbody>
+        <tr>
+          <th>크리에이트립<br><small>Creatrip</small></th>
+          <td>한국에 오는 외국인 여행객</td>
+          <td>검진 패키지 소개, 예약. KMI, IMC, 광동병원의 공식 예약 파트너라고 밝혀요. 왓츠앱으로 상담해요</td>
+          <td>예약금(KMI 2만 원 예시)을 먼저 내고 나머지는 병원에서 내요. 확정까지 1~2 영업일</td>
+          <td>영어 결과지를 1~3주 안에 이메일로 받는다고 안내해요</td>
+          <td class="blank">안 나옴</td>
+        </tr>
+        <tr>
+          <th>메디체크 스캔포스트</th>
+          <td>재외동포, 한국에 오는 외국인</td>
+          <td>한국건강관리협회와 협력. 패키지 3종(35만, 55만, 135만 원대). 공항 픽업, 1:1 담당 매니저. 카카오톡 상담. 6개 언어</td>
+          <td>미리 내지 않고 검진 날 병원에서 전부 내요</td>
+          <td class="blank">안 나옴</td>
+          <td class="blank">안 나옴</td>
+        </tr>
+        <tr>
+          <th>K메디칼투어</th>
+          <td>미국에 사는 한인</td>
+          <td>LA에 있는 회사. 협약 병원 20여 곳의 검진, 진료 정보 비교와 예약. 항공, 숙소, 통역 안내. 원격 상담</td>
+          <td>예약 대행 결제 메뉴가 있어요. 검진 예약금은 안 나옴</td>
+          <td class="blank">안 나옴</td>
+          <td class="blank">안 나옴</td>
+        </tr>
+        <tr>
+          <th>MTK<br><small>Medical Travel Korea</small></th>
+          <td>미국, 캐나다에 사는 한인과 외국인</td>
+          <td>검진을 포함한 12개 분야 병원 비교, 예약. 영어, 중국어, 일본어 통역 상담 무료</td>
+          <td class="blank">안 나옴</td>
+          <td class="blank">안 나옴</td>
+          <td class="blank">안 나옴</td>
+        </tr>
+        <tr>
+          <th>트립닥<br><small>TripDoc</small></th>
+          <td>병원(입점), 외국인 의료관광객</td>
+          <td>병원이 상품을 올리는 플랫폼. 구글 검색, 지도에서 바로 예약. 병원은 입점비, 수수료 0원</td>
+          <td>앱 설치 없이 다국어 예약 페이지로 예약</td>
+          <td class="blank">안 나옴</td>
+          <td>상담을 AI가 실시간 통역, 번역</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="matrix">한눈에 비교</h3>
+    <p>위 표를 기능별로 다시 놓아 봤어요.</p>
+    <div class="legend"><span class="mk y">함</span><span class="mk p">일부만</span><span class="mk n">자료에 안 나옴</span><span class="mk x">우리는 안 함</span></div>
+    <div class="tbl matrix">
+    <table>
+      <thead><tr><th></th><th>크리에이트립</th><th>스캔포스트<small>메디체크</small></th><th>K메디칼투어</th><th>MTK</th><th>트립닥</th><th class="us">우리<small>쏙케어</small></th></tr></thead>
+      <tbody>
+        <tr><th>상담하는 쪽</th><td>사람 (왓츠앱)</td><td>사람 (카카오톡)</td><td>사람 (원격 상담)</td><td>사람 (통역 상담)</td><td>AI 통역</td><td class="us">AI</td></tr>
+        <tr><th>병원, 패키지 비교</th><td><span class="mk y">함</span></td><td><span class="mk p">패키지 3종</span></td><td><span class="mk p">병원 20여 곳</span></td><td><span class="mk y">함</span></td><td><span class="mk p">병원별 상품</span></td><td class="us"><span class="mk y">함</span></td></tr>
+        <tr><th>AI가 골라 추천</th><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td class="us"><span class="mk y">함</span></td></tr>
+        <tr><th>예약 잡기</th><td><span class="mk p">사람이 대행</span></td><td><span class="mk p">사람이 대행</span></td><td><span class="mk p">사람이 대행</span></td><td><span class="mk p">사람이 대행</span></td><td><span class="mk p">직접 예약</span></td><td class="us"><span class="mk y">AI가 요청</span></td></tr>
+        <tr><th>문진표 미리 쓰기</th><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td class="us"><span class="mk y">함</span></td></tr>
+        <tr><th>결과지 설명</th><td><span class="mk p">영어 결과지 안내</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td class="us"><span class="mk y">함</span></td></tr>
+        <tr><th>픽업, 통역 같은 사람 지원</th><td><span class="mk n">안 나옴</span></td><td><span class="mk y">함</span></td><td><span class="mk y">함</span></td><td><span class="mk y">함</span></td><td><span class="mk n">안 나옴</span></td><td class="us"><span class="mk x">안 함</span></td></tr>
+        <tr><th>검진비</th><td>예약금 먼저</td><td>병원에서</td><td>대행 결제 메뉴</td><td>안 나옴</td><td>안 나옴</td><td class="us">병원에서</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="services">서비스별로 보기</h3>
+    <div class="svc">
+      <div class="card"><div class="t">크리에이트립</div><div class="who">한국에 오는 외국인 여행객</div>
+        <div class="one">여행 앱 안에서 검진 패키지를 파는 곳</div>
+        <div class="chips"><span>KMI, IMC, 광동병원 파트너</span><span>예약금 2만 원</span><span>확정 1~2 영업일</span><span>영어 결과지 1~3주</span></div></div>
+      <div class="card"><div class="t">메디체크 스캔포스트</div><div class="who">재외동포, 한국에 오는 외국인</div>
+        <div class="one">한국건강관리협회와 손잡은 검진 패키지</div>
+        <div class="chips"><span>35만, 55만, 135만 원대</span><span>공항 픽업</span><span>1:1 매니저</span><span>6개 언어</span></div></div>
+      <div class="card"><div class="t">K메디칼투어</div><div class="who">미국에 사는 한인</div>
+        <div class="one">LA 회사가 병원 비교부터 여행까지 안내</div>
+        <div class="chips"><span>협약 병원 20여 곳</span><span>항공, 숙소, 통역 안내</span><span>원격 상담</span></div></div>
+      <div class="card"><div class="t">MTK</div><div class="who">미국, 캐나다에 사는 한인과 외국인</div>
+        <div class="one">검진 포함 12개 분야 병원 비교, 예약</div>
+        <div class="chips"><span>통역 상담 무료</span><span>영어, 중국어, 일본어</span></div></div>
+      <div class="card"><div class="t">트립닥</div><div class="who">병원(입점), 외국인 의료관광객</div>
+        <div class="one">병원이 상품을 올리고 외국인이 바로 예약</div>
+        <div class="chips"><span>구글 지도에서 예약</span><span>병원 수수료 0원</span><span>AI 실시간 통역</span></div></div>
+    </div>
+
+    <h2 id="hospitals">병원이 직접 하는 것</h2>
+    <p>큰 검진센터는 외국인 창구를 따로 두고 있어요. 지수가 병원에 바로 연락해도 되는 이유가 되기도 해요.</p>
+    <div class="tbl">
+    <table style="min-width:760px">
+      <thead><tr><th>병원</th><th>외국인용 검진</th><th>결과지 언어</th><th>통역</th><th>결제</th></tr></thead>
+      <tbody>
+        <tr>
+          <th>KMI 한국의학연구소</th>
+          <td>외국인 전용 패키지와 재외동포 전용 패키지(Essential, Advanced, Premium, VIP, Elder)가 따로 있어요</td>
+          <td>다국어 결과지 선택지가 있지만, FAQ에는 영어, 중국어, 일본어 결과는 "추후 오픈 예정"이라고 적혀 있어요. 결과는 최소 2주</td>
+          <td>전화 상담 영어, 중국어, 일본어, 몽골어</td>
+          <td class="blank">안 나옴</td>
+        </tr>
+        <tr>
+          <th>삼성서울병원 건강증진센터</th>
+          <td>영어 안내 페이지, 예약 요청 페이지</td>
+          <td>공식 결과지는 한국어와 영어. 다른 언어는 의사 요약을 7~10 영업일 뒤 이메일로 번역해 줘요</td>
+          <td>1주 전에 신청하면 무료</td>
+          <td>검진 날 현금이나 카드(해외 카드 포함)</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="vs">우리와 비교</h2>
+    <div class="cards">
+      <div class="card"><div class="t">이미 다른 곳이 하는 것</div>
+        <ul>
+          <li>패키지 소개와 예약 대행</li>
+          <li>사람이 하는 상담 (카카오톡, 왓츠앱, 전화)</li>
+          <li>공항 픽업, 통역, 숙소 안내</li>
+          <li>영어 결과지 (큰 검진센터)</li>
+          <li>검진비 현장 결제 (스캔포스트, 삼성서울병원)</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">찾은 범위에서 아무도 안 하는 것</div>
+        <ul>
+          <li>문진에 답하면 AI가 패키지, 병원, 날짜를 추천</li>
+          <li>"예약해 줘" 한마디로 AI가 예약까지</li>
+          <li>문진표를 앱에서 미리 쓰고, 병원은 받아서 출력</li>
+          <li>병원마다 다른 결과지를 표준 데이터로 바꿔, 항목별 쉬운 설명과 질문에 답하기</li>
+          <li>300개소 병원 네트워크 안에서 비교</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:12px"><b>생각할 점</b>다른 곳은 사람이 붙어서 "안심"을 팔아요. 우리는 사람 없이 AI로 하니까, 처음 쓰는 사람이 믿을 수 있게 만드는 장치가 필요해요. 예를 들면 병원이 직접 확정 버튼을 누른다는 점, 검진비는 병원에 직접 낸다는 점을 앱에서 잘 보여 줘야 해요.</div>
+
+    <h3 id="map">위치로 보기</h3>
+    <p>두 가지 기준으로 놓아 보면 우리 자리가 비어 있어요. 찾은 자료로 잡은 대략적인 위치예요.</p>
+    <div class="map" role="img" aria-label="가로축은 사람이 해 줌에서 AI가 해 줌, 세로축은 예약까지만에서 결과 설명까지. 중개 서비스는 모두 사람이 해 주고 예약까지만 하는 왼쪽 아래, 큰 병원은 왼쪽 위, 트립닥은 가운데 아래, 우리는 오른쪽 위에 있어요.">
+      <span class="ax l">사람이 해 줌</span><span class="ax r">AI가 해 줌</span>
+      <span class="ax t">결과 설명까지</span><span class="ax b">예약까지만</span>
+      <span class="pt" style="left:16%;top:76%">스캔포스트</span>
+      <span class="pt" style="left:24%;top:66%">MTK</span>
+      <span class="pt" style="left:30%;top:84%">K메디칼투어</span>
+      <span class="pt" style="left:34%;top:58%">크리에이트립</span>
+      <span class="pt" style="left:62%;top:78%">트립닥</span>
+      <span class="pt hp" style="left:22%;top:24%">큰 검진센터 (영어 결과지)</span>
+      <span class="pt us" style="left:78%;top:24%">우리</span>
+    </div>
+
+    <h2 id="todo">더 확인할 것</h2>
+    <ol class="todo">
+      <li><span><b>직접 써 보기:</b> 크리에이트립과 스캔포스트에서 실제로 예약 문의를 해 보고, 답이 오기까지 걸리는 시간과 흐름을 기록해요.</span></li>
+      <li><span><b>가격 비교:</b> 같은 병원 같은 패키지가 중개 서비스와 병원 직접 예약에서 가격이 다른지 봐요.</span></li>
+      <li><span><b>더 볼 곳:</b> 강남언니 글로벌, 하이메디처럼 의료관광 앱이 검진도 하는지 확인해요.</span></li>
+      <li><span><b>후기:</b> 해외 한인 커뮤니티(미국톡 등)에서 한국 검진 후기와 불만을 모아요. 인터뷰 질문을 다듬는 데 써요.</span></li>
+    </ol>
+
+    <h2 id="sources">출처</h2>
+    <ul class="src">
+      <li><a href="https://creatrip.com/en/blog/15083" target="_blank" rel="noopener">크리에이트립, Health Checkup in Korea for Foreigners</a></li>
+      <li><a href="https://creatrip.com/en/spot/15335" target="_blank" rel="noopener">크리에이트립, KMI Gangnam Health Checkup</a></li>
+      <li><a href="https://creatrip.com/en/blog/15021" target="_blank" rel="noopener">크리에이트립, Kwangdong Hospital Checkup Review</a></li>
+      <li><a href="https://travel-stained.com/medical-check-up-in-korea-for-foreigners-kmi-seoul/" target="_blank" rel="noopener">Travel Stained, KMI Seoul 이용 후기</a> (제휴 링크가 있는 글)</li>
+      <li><a href="https://haninpost.com/archives/132892" target="_blank" rel="noopener">한인포스트, 메디체크 스캔포스트 소개 (2026.11.14, 보도자료)</a></li>
+      <li><a href="https://www.kmedicaltours.com/" target="_blank" rel="noopener">K메디칼투어 홈페이지</a></li>
+      <li><a href="https://www.usatalk.net/advertise/?mod=document&amp;uid=3128" target="_blank" rel="noopener">미국톡, MTK 홍보 글 (2026.5.6)</a></li>
+      <li><a href="https://tripdoc.kr/ko" target="_blank" rel="noopener">트립닥 홈페이지</a></li>
+      <li><a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=242" target="_blank" rel="noopener">KMI 글로벌검진 FAQ</a>, <a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=262" target="_blank" rel="noopener">결과지 언어 FAQ</a></li>
+      <li><a href="https://www.samsunghospital.com/en/health-promotion-center/screening-tips-and-info.do" target="_blank" rel="noopener">삼성서울병원 건강증진센터, Screening Tips &amp; Information</a></li>
+    </ul>
+  </main>
+</div>
+<script src="../common/doc.js"></script>
+</body>
+</html>

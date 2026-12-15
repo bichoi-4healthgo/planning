@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 결과 설명과 법 리서치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../common/doc.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../common/decisions.html">Care Trip<small>외국인 건강검진 의료관광</small></a>
+  <nav>
+    <a href="../common/decisions.html">사업 결정</a>
+    <a href="../common/journey.html">환자 여정, MVP</a>
+    <a href="../common/features.html">기능 정의</a>
+    <a class="on" href="competitors.html">리서치</a>
+    <a href="interview-form.html">인터뷰 폼</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h4>AI 설명과 법</h4>
+    <a href="#summary" class="on">한 줄 결론</a>
+    <a href="#rule">나라가 정한 기준</a>
+    <a href="#examples">우리 AI에 대 보면</a>
+    <a href="#news">최근 움직임</a>
+    <a href="#apply">우리 AI 원칙</a>
+    <a href="#privacy">건강 정보 규칙</a>
+    <a href="#global">나라별 법</a>
+    <a href="#sources">출처</a>
+  </aside>
+
+  <main>
+    <nav class="subtabs" aria-label="리서치 문서">
+      <a href="competitors.html">비슷한 서비스</a>
+      <a href="checkup-forms.html">결과지, 문진표</a>
+      <a class="on" aria-current="page" href="ai-explain-law.html">AI 설명과 법</a>
+      <a href="ai-assistant-apps.html">AI 비서 앱</a>
+      <a href="airport-medical.html">공항 의료시설</a>
+    </nav>
+    <div class="crumb">기획 / 리서치</div>
+    <h1>AI 결과 설명, 어디까지 괜찮을까</h1>
+    <p class="lead">병원이 아닌 회사가 AI로 검진 결과를 설명해도 되는지 찾아봤어요.</p>
+
+    <h2 id="summary">한 줄 결론</h2>
+    <div class="rec"><div class="k">결론</div><div class="v">결과지를 옮기고 뜻을 풀어 주는 건 괜찮아요. 병이 있다고 말하거나, 치료를 권하는 건 의사만 할 수 있어요</div></div>
+    <div class="lights" role="group" aria-label="AI가 해도 되는 말, 조심할 말, 하면 안 되는 말">
+      <div class="col ok"><div class="h">해도 돼요</div>
+        <div class="say">"결과지를 영어로 옮겨 드릴게요"</div>
+        <div class="say">"AST는 간을 보는 수치예요"</div>
+        <div class="say">"결과지에 '재검 필요'라고 적혀 있어요"</div>
+        <div class="say">"결과지에 10년 안에 생길 확률이 ○%로 적혀 있어요"</div></div>
+      <div class="col mid"><div class="h">조심해요</div>
+        <div class="say">"걷기, 식단 같은 일반 건강 습관"</div>
+        <div class="say">내 결과에 맞춘 처방처럼 들리면 안 돼요</div></div>
+      <div class="col no"><div class="h">하면 안 돼요</div>
+        <div class="say">"지방간이에요"</div>
+        <div class="say">"당뇨 걸릴 확률 30%예요"</div>
+        <div class="say">"이 확률이면 위험해요"</div>
+        <div class="say">"이 약을 드세요"</div></div>
+    </div>
+
+    <h2 id="rule">나라가 정한 기준</h2>
+    <p>보건복지부가 만든 "병원이 아닌 곳의 건강관리 서비스" 기준이에요. 2022년 9월에 고쳐졌어요.</p>
+    <div class="cards">
+      <div class="card"><div class="t">의사만 할 수 있는 일</div>
+        <ul>
+          <li>의학 전문 지식으로 판단해야 하는 일</li>
+          <li>사람 상태를 보고 병을 진단하고, 약이나 치료를 정하는 일</li>
+          <li>병을 진단하거나, 병명이나 상태를 확인해 주는 일</li>
+          <li>잘못하면 몸에 해가 될 수 있는 일</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">회사도 할 수 있는 일</div>
+        <ul>
+          <li>건강 정보를 확인하고 점검해 주는 일 (예: 검진 결과를 단순히 확인)</li>
+          <li>의학적 판단이 필요 없는 상담과 조언</li>
+          <li>정부나 의사 단체가 인정한 정보를 전해 주는 일</li>
+          <li>의사가 정해 준 범위 안에서 관리를 돕는 일 (2022년에 새로 생김)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:12px"><b>쓰면 안 되는 말</b>"치료", "재활", "병에 걸릴 위험", "사망 위험"</div>
+
+    <h2 id="examples">우리 AI에 대 보면</h2>
+    <p>위 기준에 우리 기능을 대 봤어요.</p>
+    <div class="tbl">
+    <table style="min-width:760px">
+      <thead><tr><th>AI가 하는 말 (예시)</th><th>판단</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><th>결과지와 문진표를 영어로 번역</th><td><span class="tag done">괜찮아 보여요</span></td><td>병원이 쓴 내용을 그대로 옮기는 일이에요</td></tr>
+        <tr><th>"AST는 간 기능을 보는 수치예요. 이 병원 참고 범위는 0~40이에요"</th><td><span class="tag done">괜찮아 보여요</span></td><td>검증된 일반 정보와 결과지에 적힌 내용이에요</td></tr>
+        <tr><th>"결과지에 '재검 필요'라고 적혀 있어요"</th><td><span class="tag done">괜찮아 보여요</span></td><td>병원 판정을 그대로 전달해요</td></tr>
+        <tr><th>"결과지에 10년 안에 생길 확률이 ○%로 적혀 있어요. 건강보험공단이 계산한 값이에요"</th><td><span class="tag done">괜찮아 보여요</span></td><td>공단이 계산해 결과지에 적은 값을 출처와 함께 그대로 옮겨요</td></tr>
+        <tr><th>"이 확률이면 위험해요", "확률을 다시 계산해 봤어요"</th><td><span class="tag no">하면 안 돼요</span></td><td>AI가 위험도를 새로 판단하거나 만드는 일이에요</td></tr>
+        <tr><th>"걷기, 식단 같은 일반 건강 습관"</th><td><span class="tag manual">조심</span></td><td>일반 정보는 되지만, 결과에 맞춰 개인 처방처럼 말하면 안 돼요</td></tr>
+        <tr><th>"이 수치면 지방간이에요"</th><td><span class="tag no">하면 안 돼요</span></td><td>병명을 판단하는 일이에요</td></tr>
+        <tr><th>"5년 안에 당뇨에 걸릴 확률이 30%예요"</th><td><span class="tag no">하면 안 돼요</span></td><td>발병 위험도를 알려 주는 일이에요</td></tr>
+        <tr><th>"이 약을 드세요", "내시경을 다시 받으세요"</th><td><span class="tag no">하면 안 돼요</span></td><td>AI가 새로 치료나 검사를 권하는 일이에요. 병원이 적은 소견을 전달하는 건 괜찮아요</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="news">최근 움직임</h2>
+    <ul>
+      <li><b>정부도 AI 결과 설명을 하려고 해요.</b> 2026~2030년 나라 검진 계획에, 챗GPT 같은 AI가 검진 결과를 설명해 주는 기능을 건강보험 앱에 넣는 내용이 있어요 (뉴시스 2026.7.6).</li>
+      <li><b>의사협회는 반대해요.</b> 결과 설명은 의사가 해야 하는 일이라고 했어요. AI가 틀리면 누가 책임지는지도 아직 안 정해졌어요 (같은 기사).</li>
+      <li><b>비슷한 민간 서비스가 이미 있어요.</b> 테서의 '온톨'은 결과지를 올리면 AI가 AST, ALT 같은 수치를 쉬운 말로 설명해요 (머니투데이 2026.6.25).</li>
+      <li><b>AI 결과는 진단이 아니에요.</b> 삼성서울병원 김형진 교수는 AI 결과가 "한 번 더 확인해 보라는 신호"에 가깝다고 했어요 (국민일보 2026.4.15).</li>
+    </ul>
+
+    <h2 id="apply">우리 AI 원칙 (제안)</h2>
+    <ol class="steps story">
+      <li><b>결과지에 있는 것만 말해요</b><span>병원이 적은 수치, 판정, 소견을 표준 데이터로 정리한 뒤 번역하고 풀어서 설명해요. 결과지에 없는 판단은 새로 만들지 않아요.</span></li>
+      <li><b>일반 정보는 믿을 만한 출처에서만</b><span>수치의 뜻 같은 설명은 정부나 의사 단체 자료를 근거로 해요.</span></li>
+      <li><b>병명, 위험도, 치료 권유는 하지 않아요</b><span>"지방간이에요", "걸릴 확률", "약을 드세요" 같은 말은 막아요. 국가검진 결과지에 이미 적힌 위험도(10년 안에 생길 확률, 심뇌혈관 나이)는 "건강보험공단이 계산한 값"이라고 밝히고 그대로 옮기기만 해요. 숫자를 바꾸거나, 좋다 나쁘다를 말하거나, 그 숫자로 조언하지 않아요.</span></li>
+      <li><b>이상이 있으면 의사에게 연결해요</b><span>판정이 '이상'이거나 사용자가 걱정하면 "검진 병원이나 다니는 의사와 상담하세요"라고 안내해요.</span></li>
+      <li><b>원문을 함께 보여 줘요</b><span>설명 옆에 원본 결과지를 같이 보여 줘서, AI 번역이 틀려도 확인할 수 있게 해요.</span></li>
+    </ol>
+    <div class="note" style="margin-top:12px"><b>안내 문구 예시</b>"이 설명은 결과지를 이해하도록 돕는 정보예요. 의사의 진단을 대신하지 않아요. 결과에 대해서는 검진 병원이나 담당 의사와 상담하세요."</div>
+
+    <h2 id="privacy">건강 정보 다루는 규칙</h2>
+    <p>건강 정보는 법이 특히 엄하게 다루는 개인정보(민감정보)예요. 그래서 이렇게 해요.</p>
+    <div class="cards">
+      <div class="card"><div class="t">동의는 따로, 미리</div>
+        <ul>
+          <li>건강 정보를 받는 동의는 다른 약관과 따로 받아요. "전체 동의" 하나로 묶지 않아요.</li>
+          <li>문진표 답을 병원에 보내기 전, 병원이 결과지를 우리에게 보내기 전에 각각 받아요.</li>
+          <li>결과지를 AI 학습에 쓰려면, 그것도 따로 동의를 받아요.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">해외 사용자</div>
+        <ul>
+          <li>사용자가 해외에서 자기 결과를 앱으로 보는 건 본인에게 보여 주는 거라, "나라 밖으로 보내는 일"이 아니에요.</li>
+          <li>AI나 서버가 해외 회사(예: 미국 AI 회사)에 있으면 "나라 밖으로 보내는 일"이에요. 어느 나라, 어느 회사로 무엇이 가는지 개인정보 처리방침에 적고 동의를 받아요.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">보관</div>
+        <ul>
+          <li>결과지 원본과 표준 데이터는 탈퇴하거나 지우기를 요청하면 지워요.</li>
+          <li>앱 안 "내 정보, 동의 관리"에서 동의를 보고 끌 수 있어요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="global">어느 나라 사람이 써도 지킬 것</h2>
+    <p>우리 앱은 나라를 막지 않아요. 캐나다, 미국, 일본, 태국, 인도네시아 누구든 쓸 수 있어요. 한국 회사여도 손님이 사는 나라의 개인정보 법을 지켜야 해요. 나라마다 법은 달라도, 건강 정보에 대해 요구하는 건 거의 같아요. 그래서 아래 6가지를 모든 나라에 똑같이 해요.</p>
+    <div class="tbl">
+    <table style="min-width:720px">
+      <thead><tr><th>할 일</th><th>쉽게 말하면</th><th>앱에서는</th></tr></thead>
+      <tbody>
+        <tr><th>1 동의 받기</th><td>건강 정보는 사용자가 직접 "동의합니다"에 체크해야 받을 수 있어요</td><td>건강 질문, 문진표, 결과지 전에 동의 체크 화면</td></tr>
+        <tr><th>2 미리 알리기</th><td>무엇을 왜 받는지, 어디(한국 서버, 해외 AI 회사)에 저장하는지 알려요</td><td>영어, 한국어 개인정보 안내문</td></tr>
+        <tr><th>3 담당자 두기</th><td>"개인정보는 이 사람에게 물어보세요" 하는 사람이 있어야 해요</td><td>회사에서 1명 정하고, 이메일을 안내문에 적기</td></tr>
+        <tr><th>4 내 정보 돌려주기</th><td>사용자가 보여 달라, 고쳐 달라, 지워 달라고 하면 해 줘요</td><td>"내 정보, 동의 관리" 화면에서 보기, 고치기, 지우기, 동의 끄기</td></tr>
+        <tr><th>5 사고 나면 알리기</th><td>해킹 등으로 정보가 새어 나가면 숨기지 않아요</td><td>3일(72시간) 안에 사용자와 그 나라 기관에 알리기</td></tr>
+        <tr><th>6 팔지 않기</th><td>건강 정보로 돈을 벌거나 광고에 쓰지 않아요</td><td>광고, 추적 도구에 건강 정보를 넘기지 않기</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>나라별로 하나 더 챙길 것</h3>
+    <div class="tbl">
+    <table style="min-width:620px">
+      <thead><tr><th>나라</th><th>더 할 일</th></tr></thead>
+      <tbody>
+        <tr><th>일본</th><td>정보를 해외(한국)로 보낸다는 것과 그 나라 이름을 알리고 동의를 받아요</td></tr>
+        <tr><th>미국 워싱턴주</th><td>정보를 받는 동의와 병원에 보내는 동의를 따로 받아요</td></tr>
+        <tr><th>유럽</th><td>유럽 사용자가 늘면 유럽 안에 연락 대리인을 둬요</td></tr>
+        <tr><th>캐나다, 태국, 인도네시아, 그 밖의 나라</th><td>위 6가지로 충분해요</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="word"><b>참고</b> 미국 HIPAA는 병원, 보험사가 지키는 법이라 우리 앱은 해당하지 않아요.</div>
+
+    <h2 id="sources">출처</h2>
+    <ul class="src">
+      <li><a href="https://pdpc.gov.sg/comparing-consent-rules-in-general-data-protection-laws-across-asia-pacific" target="_blank" rel="noopener">싱가포르 개인정보위원회, 아시아태평양 나라별 동의 규칙 비교</a></li>
+      <li><a href="https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/asia-pacific/japan/topics/legal-bases-for-processing-of-personal-data" target="_blank" rel="noopener">Baker McKenzie, 일본 개인정보 처리 근거</a></li>
+      <li><a href="https://www.osler.com/en/insights/reports/osler-privacy-jurisprudence-review-fifth-edition-spring-2026/application-of-privacy-legislation-to-foreign-corporations/" target="_blank" rel="noopener">Osler, 해외 회사에 대한 캐나다 개인정보법 적용 (2026)</a></li>
+      <li><a href="https://www.mccarthy.ca/en/insights/publications/privacy-laws-doing-business-in-canada-2026" target="_blank" rel="noopener">McCarthy Tétrault, 캐나다 개인정보법 안내 (2026)</a></li>
+      <li><a href="https://www.ftc.gov/business-guidance/blog/2024/04/updated-ftc-health-breach-notification-rule-puts-new-provisions-place-protect-users-health-apps" target="_blank" rel="noopener">FTC, 건강 앱 유출 알림 규칙 개정 안내 (2024.4)</a></li>
+      <li><a href="https://iapp.org/resources/article/washington-my-health-my-data-act-overview" target="_blank" rel="noopener">IAPP, 워싱턴주 My Health My Data Act 개요</a></li>
+      <li><a href="https://www.etoday.co.kr/news/view/2169006" target="_blank" rel="noopener">이투데이, 의사 진단·처방 있다면 보험사 등도 포괄적 건강관리 허용 (2022.9.1)</a></li>
+      <li><a href="http://www.docdocdoc.co.kr/news/articleView.html?idxno=2026735" target="_blank" rel="noopener">청년의사, '비의료 건강관리서비스' 원칙적 불가→제한적 허용 (2022.9.1)</a></li>
+      <li><a href="https://www.doctorsnews.co.kr/news/articleView.html?idxno=145993" target="_blank" rel="noopener">의협신문, 비의료기관 '건강관리서비스' 어디까지? (2022.9.1)</a></li>
+      <li><a href="https://mobile.newsis.com/view/NISX20260703_0003694737" target="_blank" rel="noopener">뉴시스, 건강검진 전 과정 AI 도입…의료계 "책임은 누가?" (2026.7.6)</a></li>
+      <li><a href="https://www.mt.co.kr/article/2026060409033490118" target="_blank" rel="noopener">머니투데이, 질병 예측부터 사후 관리까지…건강검진도 'AI 시대' 본격화 (2026.6.25)</a></li>
+      <li><a href="https://v.daum.net/v/20260415143300649" target="_blank" rel="noopener">국민일보, AI가 바꾸는 건강검진 (2026.4.15)</a></li>
+    </ul>
+  </main>
+</div>
+<script src="../common/doc.js"></script>
+</body>
+</html>
