@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검진 결과지, 문진표 리서치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../common/doc.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../common/decisions.html">Care Trip<small>외국인 건강검진 의료관광</small></a>
+  <nav>
+    <a href="../common/decisions.html">사업 결정</a>
+    <a href="../common/journey.html">환자 여정, MVP</a>
+    <a href="../common/features.html">기능 정의</a>
+    <a class="on" href="competitors.html">리서치</a>
+    <a href="interview-form.html">인터뷰 폼</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h4>결과지, 문진표</h4>
+    <a href="#summary" class="on">한 줄 결론</a>
+    <a href="#two">국가검진과 종합검진</a>
+    <a href="#sample">국가검진 결과지 생김새</a>
+    <a href="#resultflow">결과지 흐름</a>
+    <a href="#flow">문진표 흐름</a>
+    <a href="#hard">문진표에서 어려운 것</a>
+    <a href="#collect">병원에 물어볼 것</a>
+    <a href="#sources">출처</a>
+  </aside>
+
+  <main>
+    <nav class="subtabs" aria-label="리서치 문서">
+      <a href="competitors.html">비슷한 서비스</a>
+      <a class="on" aria-current="page" href="checkup-forms.html">결과지, 문진표</a>
+      <a href="ai-explain-law.html">AI 설명과 법</a>
+      <a href="ai-assistant-apps.html">AI 비서 앱</a>
+      <a href="airport-medical.html">공항 의료시설</a>
+    </nav>
+    <div class="crumb">기획 / 리서치</div>
+    <h1>검진 결과지, 문진표</h1>
+
+    <h2 id="summary">한 줄 결론</h2>
+    <div class="rec"><div class="k">결론</div><div class="v">나라 검진 서류는 모양이 다 같지만, 지수가 받을 병원 검진 서류는 병원마다 달라요. 표준 데이터로 바꿔서 같은 모양으로 설명해요</div></div>
+    <div class="stats two plain">
+      <div class="stat"><div class="n">모양이 같아요</div><div class="l">국가검진 (건강보험)<br>나라가 정한 양식</div></div>
+      <div class="stat hi"><div class="n">병원마다 달라요</div><div class="l">병원 종합검진 (지수가 받을 검진)<br>병원이 만든 양식</div></div>
+    </div>
+
+    <h2 id="two">국가검진과 종합검진</h2>
+    <div class="tbl">
+    <table style="min-width:760px">
+      <thead><tr><th>서류</th><th>국가검진 (건강보험)</th><th>병원 종합검진 (병원 자체 패키지)</th></tr></thead>
+      <tbody>
+        <tr>
+          <th>문진표</th>
+          <td>나라가 정한 양식 3가지가 있어요. 기본 문진표, 추가 문진표, 치과 문진표예요. 검진 받는 사람이 써서 내요</td>
+          <td>병원마다 자체 문진표를 써요. 일부 병원은 홈페이지에 PDF로 올려 둬요</td>
+        </tr>
+        <tr>
+          <th>결과지</th>
+          <td>결과 알림 양식이 정해져 있어요. 정상, 이상을 나누는 기준도 나라가 정했어요</td>
+          <td>병원마다 모양, 항목, 장수가 달라요. 큰 병원은 영어 결과지를 주기도 해요 (삼성서울병원은 한국어, 영어)</td>
+        </tr>
+        <tr>
+          <th>지수에게</th>
+          <td colspan="2">우리 앱에서 고르는 패키지는 대부분 병원 종합검진이에요. 양식이 병원마다 달라도 결과지는 표준 데이터로 바꿔서 설명해요.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="src" style="margin-top:8px">근거: 「건강검진 실시기준」(보건복지부 고시 제2026-6호). 문진표는 별지 제1~3호, 결과지는 제6호예요</p>
+
+    <h2 id="sample">국가검진 결과지는 이렇게 생겼어요</h2>
+    <p>실제 국가검진 결과통보서 한 부(4쪽)를 살펴봤어요. 개인정보와 검사 값은 넣지 않았어요.</p>
+    <div class="svc">
+      <div class="card"><div class="t">1쪽. 종합 소견</div>
+        <div class="one">한 줄 판정과 의사 소견</div>
+        <div class="chips"><span>판정 5칸 중 체크</span><span>정상A, 정상B(경계), 질환 의심 등</span><span>의심 질환, 생활 습관 안내 문장</span></div></div>
+      <div class="card"><div class="t">2쪽. 검사 항목 표</div>
+        <div class="one">수치, 참고 범위, 체크 판정</div>
+        <div class="chips"><span>키, 혈압, 피, 소변, 흉부 X-ray</span><span>AST, ALT, γGTP, e-GFR 약어</span><span>항목마다 정상, 의심 체크</span></div></div>
+      <div class="card"><div class="t">3쪽. 심뇌혈관질환 위험평가</div>
+        <div class="one">위험도와 건강 신호등</div>
+        <div class="chips"><span>10년 안에 생길 확률</span><span>심뇌혈관 나이</span><span>안전, 주의, 위험 신호등</span><span>지금 상태 → 목표</span></div></div>
+      <div class="card"><div class="t">4쪽. 암 검진 결과통보서</div>
+        <div class="one">암 검진은 양식이 따로 있어요</div>
+        <div class="chips"><span>결과, 판정, 권고 사항</span><span>긴 설명 문장</span></div></div>
+    </div>
+    <h2 id="resultflow">결과지는 이렇게 흘러가요</h2>
+    <p>병원마다 결과지 모양이 달라도, 표준 데이터로 바꾸면 AI는 늘 같은 모양으로 읽어요.</p>
+    <div class="flow">
+      <div class="step"><div class="q">병원</div><div class="t">결과지를 줘요</div><p>종이, PDF, 병원 데이터</p></div><span class="arrow"></span>
+      <div class="step hi"><div class="q">표준 데이터</div><div class="t">같은 모양으로 정리해요</div><p>이미 있는 기술. PDF 정리는 개발 중</p></div><span class="arrow"></span>
+      <div class="step"><div class="q">AI</div><div class="t">영어로 옮기고 쉽게 설명해요</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">지수</div><div class="t">읽고 궁금한 걸 물어봐요</div></div>
+    </div>
+    <div class="cards" style="margin-top:12px">
+      <div class="card"><div class="t">표준 데이터에 담을 것</div>
+        <ul>
+          <li>검사 이름과 수치 (AST, ALT, γGTP, e-GFR 같은 약어 포함)</li>
+          <li>병원이 적은 참고 범위 (병원마다 달라요)</li>
+          <li>체크 표시(V)로 된 판정</li>
+          <li>3쪽 위험평가 값 (10년 안에 생길 확률, 심뇌혈관 나이)</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">AI가 맡을 것</div>
+        <ul>
+          <li>정리된 데이터를 영어로 옮기고 쉬운 말로 풀기</li>
+          <li>의사가 문장으로 쓴 소견(초음파, 내시경 등) 옮기기</li>
+          <li>지수가 묻는 말에 답하기</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>법</b>위험평가 값은 결과지에 이미 적힌 거라도 "위험도"라서, AI가 그대로 말해도 되는지 <a href="ai-explain-law.html#lawyer">법무 검토 질문</a>에 넣었어요.</div>
+
+    <h2 id="flow">문진표는 이렇게 흘러가요</h2>
+    <div class="flow">
+      <div class="step"><div class="q">지수</div><div class="t">앱에서 영어로 답해요</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">AI</div><div class="t">한국어로 옮겨 병원 양식에 채워요</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">병원</div><div class="t">받아서 출력해요</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">검진 날</div><div class="t">지수는 확인만 해요</div></div>
+    </div>
+
+    <h2 id="hard">문진표에서 어려운 것</h2>
+    <div class="card">
+      <div class="t">문진표 (앱에서 미리 쓰기)</div>
+        <ul>
+          <li>병원마다 양식이 달라서, 병원별 문진표를 앱에 하나씩 넣어야 해요</li>
+          <li>지수가 영어로 쓴 병명, 약 이름을 한국어로 정확히 옮기기</li>
+          <li>병원이 받는 양식 그대로 출력되게 맞추기</li>
+          <li>병원이 따로 준 종이를 사진으로 올릴 때: 기울어짐, 그림자, 흐림</li>
+          <li>체크박스와 빈칸이 섞인 표</li>
+          <li>"과거에 진단받은 병", "복용 중인 약"처럼 의학 용어가 들어간 질문</li>
+          <li>병원마다 질문 순서와 표현이 달라요</li>
+        </ul>
+    </div>
+    <div class="note" style="margin-top:12px"><b>참고</b>무엇을 어디까지 설명해도 되는지는 <a href="ai-explain-law.html">AI 설명과 법</a>에 정리했어요.</div>
+
+    <h2 id="collect">병원에 물어볼 것</h2>
+    <p>함께하는 병원 3~5곳에 아래를 물어봐요.</p>
+    <ol class="todo">
+      <li><span><b>빈 문진표:</b> 종합검진용과 국가검진용 각각</span></li>
+      <li><span><b>영어 결과지:</b> 영어 결과지가 있는지, 있으면 샘플</span></li>
+      <li><span><b>전달 방식:</b> 결과지를 종이, PDF, 데이터 중 무엇으로 줄 수 있는지 (표준 데이터로 바꾸는 방법이 달라져요)</span></li>
+      <li><span><b>외국 거주자 예약:</b> 주민번호가 없는 사람은 예약, 접수 때 무엇이 필요한지 (여권 등)</span></li>
+      <li><span><b>걸리는 기간:</b> 검진 후 결과지가 나오기까지 며칠인지</span></li>
+      <li><span><b>문진표 시점:</b> 문진표를 검진 당일 주는지, 미리 보내 줄 수 있는지</span></li>
+      <li><span><b>미리 쓴 문진표:</b> 앱에서 쓴 문진표를 출력해서 받아 줄지, 본인 서명이 필요한지</span></li>
+    </ol>
+    <div class="warn"><b>주의</b>결과지는 건강 정보라 아주 조심해야 해요. 결과지를 AI 학습에 쓰려면, 써도 되는 범위를 먼저 확인해요.</div>
+
+    <h2 id="sources">출처</h2>
+    <ul class="src">
+      <li><a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=80" target="_blank" rel="noopener">국민건강보험공단, 「건강검진 실시기준」 (보건복지부 고시 제2026-6호)</a></li>
+      <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=160922919" target="_blank" rel="noopener">국가법령정보센터, 건강검진 실시기준 별지 서식 파일</a></li>
+      <li><a href="https://www.schmc.ac.kr/attach/DATA/bucheonHealth/2026_schmc_F40_h.pdf" target="_blank" rel="noopener">순천향대 부천병원 검진 문진표 PDF (예시)</a></li>
+      <li><a href="https://www.samsunghospital.com/en/health-promotion-center/screening-tips-and-info.do" target="_blank" rel="noopener">삼성서울병원 건강증진센터, 결과지 언어 안내</a></li>
+      <li><a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=262" target="_blank" rel="noopener">KMI 글로벌검진 FAQ, 다국어 결과지</a></li>
+    </ul>
+  </main>
+</div>
+<script src="../common/doc.js"></script>
+</body>
+</html>

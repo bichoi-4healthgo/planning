@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능 정의 (초안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="decisions.html">Care Trip<small>외국인 건강검진 의료관광</small></a>
+  <nav>
+    <a href="decisions.html">사업 결정</a>
+    <a href="journey.html">환자 여정, MVP</a>
+    <a class="on" href="features.html">기능 정의</a>
+    <a href="../research/competitors.html">리서치</a>
+    <a href="../research/interview-form.html">인터뷰 폼</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h4>기능 정의</h4>
+    <a href="#reuse" class="on">새 앱으로 만들어요</a>
+    <a href="#diff">외국인이라 달라지는 것</a>
+    <a href="#signup">가입할 때 받는 것</a>
+    <a href="#questions">AI가 묻는 건강 질문</a>
+    <a href="#recommend">AI 추천 기준</a>
+    <a href="#flow">앱 화면 흐름</a>
+    <h4>다음 할 일</h4>
+    <a href="#ask">사내에 물어볼 것</a>
+  </aside>
+
+  <main>
+    <div class="crumb">기획 / 공통</div>
+    <h1>기능 정의</h1>
+    <p class="lead"><a href="journey.html#mvp">환자 여정</a>에서 정한 초기 버전을, 디자인과 개발에 넘길 수 있게 한 단계 더 자세히 적었어요.</p>
+
+    <h2 id="reuse">새 앱으로 만들어요</h2>
+    <div class="rec"><div class="k">결정</div><div class="v">외국인 관광 프로젝트는 지금 앱과 따로 떼서 새 앱으로 만들어요. 화면은 사용자 앱, 병원 관리 화면, 직원 화면 모두 새로 만들어요</div></div>
+    <div class="cards">
+      <div class="card"><div class="t">회사에서 가져다 써요 <span class="tag done">있음</span></div>
+        <ul>
+          <li>결과지를 표준 데이터로 바꾸는 기술</li>
+          <li>300개 병원 네트워크</li>
+          <li>임직원 예약 흐름 (예약 요청 → 병원이 날짜 확정): 새 앱도 같은 흐름으로 만들어요</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">새로 만들어요 <span class="tag mvp">초기 버전</span></div>
+        <ul>
+          <li>외국인 가입 (주민번호 없이)</li>
+          <li>AI 대화, 건강 질문, AI 추천</li>
+          <li>문진표 미리 쓰기</li>
+          <li>병원 관리 화면: 예약 요청 보기, 날짜 확정, 문진표 출력, 결과지 보내기</li>
+          <li>직원 화면: 병원과 패키지 관리, 문진표 양식, 예약 목록, 문의 답하기</li>
+          <li>출국 전 안내, 해외 알림</li>
+          <li>결과 번역과 쉬운 설명 (표준 데이터에 이어서)</li>
+          <li>나라별 동의 화면</li>
+          <li>앱 이용료 결제 (요청할 때 카드 승인, 확정되면 결제)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 id="diff">외국인이라 달라지는 것</h3>
+    <div class="tbl">
+    <table style="min-width:820px">
+      <thead><tr><th>항목</th><th>외국인이라 다른 점</th><th>새로 만들 것</th></tr></thead>
+      <tbody>
+        <tr><th>가입, 본인 확인</th><td>주민번호가 없는 사람이 많아요</td><td>생년월일, 성별, 국적만 받아요. 여권 번호는 받지 않고, 검진 날 병원에서 여권 원본으로 확인해요 (<a href="#signup">아래</a>)</td></tr>
+        <tr><th>연락, 알림</th><td>해외 번호라 한국 문자가 안 가거나 비싸요. 시차도 있어요</td><td>앱 알림과 이메일을 기본으로 해요. 예약 시간은 한국 시간과 내 나라 시간을 같이 보여 줘요</td></tr>
+        <tr><th>언어</th><td>한국어 화면을 읽기 어려워요</td><td>화면 UI는 한국어, 영어. AI 대화는 사용자가 쓴 언어로 답해요</td></tr>
+        <tr><th>병원 고르기</th><td>어느 병원이 좋은지, 얼마인지 몰라요</td><td>건강 질문에 답하면 AI가 맞는 패키지 3개를 비교해 보여 줘요</td></tr>
+        <tr><th>날짜</th><td>한국에 있는 기간 안에만 받을 수 있어요</td><td>머무는 날짜를 먼저 받고, 그 안에서 희망 날짜를 골라요. 병원 답이 늦으면 직원에게 알림이 가요</td></tr>
+        <tr><th>검진비</th><td>본인이 병원에서 직접 내요</td><td>패키지 가격을 원과 달러로 보여 주고, "검진비는 병원에서 내요"라고 안내해요</td></tr>
+        <tr><th>앱 이용료</th><td>임직원은 회사가 내지만, 외국인은 본인이 내요</td><td>"예약해 줘"를 누를 때 카드 승인을 걸고, 병원이 확정하면 결제돼요. 거절되면 승인이 풀려요 (<a href="decisions.html#d5">사업 결정 5번</a>)</td></tr>
+        <tr><th>문진표</th><td>한국어 문진표를 읽기 어려워요</td><td>앱에서 미리 답하면 AI가 한국어 양식에 채워 병원에 보내고, 병원은 병원 관리 화면에서 출력해요</td></tr>
+        <tr><th>출국 전 준비</th><td>해외에서 와서 금식, 약, 서류, 가는 길을 몰라요</td><td>출국 전 안내, 전날 알림 ("여권 꼭 챙기세요"), 병원 가는 길 (지도 앱 연결)</td></tr>
+        <tr><th>결과</th><td>집에 돌아간 뒤 한국어로 받아요</td><td>표준 데이터를 번역하고 쉽게 설명해요. 원본 내려받기, 해외 의사에게 보여 줄 영어 결과도 줘요</td></tr>
+        <tr><th>동의</th><td>사는 나라마다 개인정보 법이 달라요</td><td>건강 정보 동의 화면, 동의 관리 화면 (<a href="../research/ai-explain-law.html#global">나라별 규칙</a>)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="signup">가입할 때 받는 것</h3>
+    <div class="rec"><div class="k">결정</div><div class="v">여권 번호는 받지 않아요. 생년월일, 성별, 국적만 받고, 검진 날 병원 접수에서 여권 원본으로 확인해요</div></div>
+    <div class="tbl">
+    <table style="min-width:720px">
+      <thead><tr><th>언제</th><th>받는 것</th><th>왜</th></tr></thead>
+      <tbody>
+        <tr><th>가입</th><td>이메일 (또는 구글, 애플 로그인), 영문 이름, 생년월일, 성별, 국적, 사는 나라</td><td>연락하고, 패키지를 고르는 데 필요해요. 이름은 "여권과 똑같이" 쓰게 안내해요</td></tr>
+        <tr><th>예약</th><td>희망 날짜, 연락처 (이메일 기본, 전화번호는 선택)</td><td>병원에 예약 요청을 보낼 때 이름, 생년월일, 성별과 같이 보내요</td></tr>
+        <tr><th>검진 날</th><td>여권 원본 (병원 접수에서 보여 줘요)</td><td>본인 확인은 병원이 직접 해요. 국가검진을 받는 사람은 외국인등록증도 가져가요</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>생년월일은 이렇게 받아요</h3>
+    <p>나라마다 날짜를 쓰는 순서가 달라요. 같은 "01/02/1990"도 미국 사람은 1월 2일, 영국이나 유럽 사람은 2월 1일로 읽어요.</p>
+    <div class="tbl">
+    <table style="min-width:520px">
+      <thead><tr><th>어디서</th><th>쓰는 순서</th><th>예 (1990년 1월 15일)</th></tr></thead>
+      <tbody>
+        <tr><th>미국</th><td>월/일/연도</td><td>01/15/1990</td></tr>
+        <tr><th>영국, 유럽 등</th><td>일/월/연도</td><td>15/01/1990</td></tr>
+        <tr><th>한국, 일본, 중국</th><td>연도/월/일</td><td>1990/01/15</td></tr>
+        <tr><th>국제 표준 (ISO 8601)</th><td>연도-월-일</td><td>1990-01-15</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li><b>화면:</b> 숫자를 직접 치지 않고 날짜를 골라요. 월은 글자로 보여 줘요 (Jan, Feb). 순서를 헷갈릴 일이 없어요.</li>
+      <li><b>저장:</b> 국제 표준인 연도-월-일(1990-01-15)로 저장해요. 주민번호 앞자리처럼 연도를 두 자리로 줄이지 않아요.</li>
+      <li><b>병원에 보낼 때:</b> 생년월일, 성별, 국적을 그대로 보내요. 병원 관리 화면도 새로 만들어서, 주민번호 형식으로 바꿀 필요가 없어요.</li>
+    </ul>
+
+    <div class="cards">
+      <div class="card"><div class="t">여권 번호를 안 받는 이유</div>
+        <ul>
+          <li>병원은 검진 날 여권 원본으로 본인을 확인해요. 미리 번호가 없어도 예약할 수 있어요.</li>
+          <li>여권 번호는 법에서 따로 다루는 정보(고유식별정보)예요. 받으려면 따로 동의를 받고, 암호화해서 보관해야 해요.</li>
+          <li>가입하자마자 여권 번호를 물으면 그만두는 사람이 많아져요.</li>
+          <li>나라별 개인정보 법도 "꼭 필요한 것만 받기"를 요구해요.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">병원이 꼭 미리 달라고 하면</div>
+        <ul>
+          <li>그 병원을 예약할 때만 따로 동의를 받고 받아요.</li>
+          <li>암호화해서 보관하고, 병원에 보낸 뒤 검진이 끝나면 지워요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="questions">AI가 묻는 건강 질문</h2>
+    <p>추천에 꼭 필요한 것만 대화로 하나씩 물어요. 묻기 전에 건강 정보 동의를 먼저 받아요.</p>
+    <div class="tbl">
+    <table style="min-width:720px">
+      <thead><tr><th>질문</th><th>왜 묻나요</th><th>꼭?</th></tr></thead>
+      <tbody>
+        <tr><th>태어난 해, 성별</th><td>나이, 성별에 맞는 패키지를 고르려고</td><td><span class="tag mvp">필수</span></td></tr>
+        <tr><th>검진 목적</th><td>결혼 전, 정기 검진, 걱정되는 곳이 있어서 등. 목적에 맞는 패키지를 고르려고</td><td><span class="tag mvp">필수</span></td></tr>
+        <tr><th>한국에 있는 날짜</th><td>그 안에 예약되는 병원만 보여 주려고</td><td><span class="tag mvp">필수</span></td></tr>
+        <tr><th>머무는 곳</th><td>가까운 병원을 보여 주려고 (예: 서울 강남)</td><td><span class="tag mvp">필수</span></td></tr>
+        <tr><th>예산</th><td>가격에 맞는 패키지만 보여 주려고 (달러로 물어요)</td><td><span class="tag mvp">필수</span></td></tr>
+        <tr><th>한국 건강보험이 있는지</th><td>국가검진을 받을 수 있는지 알려고</td><td><span class="tag mvp">필수</span></td></tr>
+        <tr><th>특히 보고 싶은 곳</th><td>위, 간, 심장, 여성 검진 등. 그 검사가 들어 있는 패키지를 앞에 보여 주려고</td><td><span class="tag later">선택</span></td></tr>
+        <tr><th>마지막 검진 시기</th><td>오래됐으면 기본 검사가 고루 든 패키지를 앞에 보여 주려고</td><td><span class="tag later">선택</span></td></tr>
+        <tr><th>수면 내시경을 원하는지</th><td>되는 병원만 보여 주려고</td><td><span class="tag later">선택</span></td></tr>
+        <tr><th>같이 받을 사람</th><td>예비 배우자 등. 같은 날, 같은 병원에 두 명 예약하려고</td><td><span class="tag later">선택</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="word"><b>나눠서 물어요</b>가족력, 먹는 약 같은 자세한 건강 정보는 여기서 묻지 않아요. 예약한 뒤 <a href="journey.html#journey">문진표 미리 쓰기</a>에서 병원 양식대로 물어요.</div>
+
+    <h2 id="recommend">AI 추천 기준</h2>
+    <div class="flow">
+      <div class="step"><div class="q">1 거르기</div><div class="t">갈 수 있는 곳만</div><p>외국인 환자를 받는 병원, 머무는 날짜에 예약 가능, 예산 안, 머무는 곳에서 갈 만한 거리</p></div><span class="arrow"></span>
+      <div class="step"><div class="q">2 맞추기</div><div class="t">맞는 패키지만</div><p>병원이 정한 대상(나이, 성별), 검진 목적, 보고 싶은 곳의 검사가 들어 있는지</p></div><span class="arrow"></span>
+      <div class="step"><div class="q">3 줄 세우기</div><div class="t">잘 맞는 순서</div><p>조건이 많이 맞는 것, 그다음 가격, 그다음 빠른 날짜</p></div><span class="arrow"></span>
+      <div class="step hi"><div class="q">4 보여 주기</div><div class="t">3개 비교</div><p>고르거나, AI에게 더 물어보거나</p></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="t">추천 카드에 보여 줄 것</div>
+        <ul>
+          <li>병원 이름, 위치</li>
+          <li>패키지 이름, 가격 (원, 달러)</li>
+          <li>들어 있는 검사 (쉬운 말로)</li>
+          <li>걸리는 시간, 금식 여부, 결과 나오는 기간</li>
+          <li>예약할 수 있는 날짜</li>
+          <li>외국어 응대 여부</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">직원이 넣어야 할 패키지 정보</div>
+        <ul>
+          <li>패키지 이름, 대상 (나이, 성별)</li>
+          <li>검사 항목, 가격</li>
+          <li>걸리는 시간, 금식 여부, 결과 나오는 기간</li>
+          <li>예약 가능한 요일</li>
+          <li>외국어 응대, 수면 내시경 여부</li>
+          <li>병원 주소, 외국인 환자 등록 여부</li>
+        </ul>
+        <p class="src" style="margin-top:6px">직원 화면 "병원, 패키지 관리"에서 넣어요.</p>
+      </div>
+    </div>
+    <div class="warn"><b>추천은 안내예요</b>AI는 "조건에 맞는 패키지"를 보여 줘요. "이 검사가 꼭 필요해요"라고 말하지 않아요. 검사 설명은 그 검사가 무엇을 보는지까지만 해요 (<a href="../research/ai-explain-law.html#apply">AI 원칙</a>).</div>
+
+    <h2 id="flow">앱 화면 흐름</h2>
+    <p>번호는 <a href="journey.html#screens">화면 목록</a>의 지수 앱 번호예요.</p>
+    <div class="flow phases">
+      <div class="phase"><div class="ph">처음</div>
+        <div class="row">
+          <div class="step"><div class="q">1</div><div class="t">시작, 가입</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">9</div><div class="t">건강 정보 동의</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">2</div><div class="t">건강 질문</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">3</div><div class="t">추천 결과</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">4</div><div class="t">AI 대화로 더 묻기</div></div>
+        </div>
+      </div>
+      <div class="phase"><div class="ph">예약</div>
+        <div class="row">
+          <div class="step hi"><div class="q">3, 4</div><div class="t">"예약해 줘", 카드 승인</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">5</div><div class="t">예약 상태 (요청 → 확정, 결제)</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">6</div><div class="t">문진표 미리 쓰기</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">7</div><div class="t">출국 전 안내, 가는 길</div></div>
+        </div>
+      </div>
+      <div class="phase"><div class="ph">검진 뒤</div>
+        <div class="row">
+          <div class="step hi"><div class="q">8</div><div class="t">검진 결과</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">4</div><div class="t">AI에게 결과 묻기</div></div>
+        </div>
+      </div>
+      <div class="phase"><div class="ph">언제든</div>
+        <div class="row">
+          <div class="step"><div class="q">9</div><div class="t">내 정보, 동의 관리</div></div>
+          <div class="step"><div class="q">10</div><div class="t">문의하기</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>아래 탭 4개 <span class="tag later">제안</span></h3>
+    <div class="svc">
+      <div class="card"><div class="t">탭 구성</div>
+        <div class="chips"><span>홈: 내 예약 상태</span><span>AI 대화</span><span>결과</span><span>내 정보</span></div>
+        <ul><li>문의하기는 내 정보 안에 둬요.</li></ul></div>
+    </div>
+
+    <h3>병원과 직원이 끼어드는 곳</h3>
+    <div class="tbl">
+    <table style="min-width:640px">
+      <thead><tr><th>앱 화면</th><th>그때 병원, 직원이 하는 일</th><th></th></tr></thead>
+      <tbody>
+        <tr><th>5 예약 상태</th><td>병원이 병원 관리 화면에서 날짜를 골라 확정해요</td><td><span class="tag mvp">새로</span></td></tr>
+        <tr><th>6 문진표 미리 쓰기</th><td>병원이 병원 관리 화면에서 받은 문진표를 출력해요</td><td><span class="tag mvp">새로</span></td></tr>
+        <tr><th>8 검진 결과</th><td>병원 결과지가 표준 데이터로 바뀌어 앱에 들어와요</td><td><span class="tag done">있는 기술</span></td></tr>
+        <tr><th>10 문의하기</th><td>직원이 답해요</td><td><span class="tag mvp">새로</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="ask">사내에 물어볼 것</h2>
+    <p>답을 받으면 <a href="decisions.html">사업 결정</a>과 이 문서를 바로 채울 수 있어요.</p>
+    <ol class="todo">
+      <li><span><b>병원 담당:</b> 300개 병원 중 외국인 환자를 받을 수 있게 등록된 곳은 어디예요? (사업 결정 4번)</span></li>
+      <li><span><b>개발:</b> 그중 결과지가 이미 표준 데이터로 바뀌는 곳은 어디예요? (사업 결정 4번)</span></li>
+      <li><span><b>병원 담당:</b> 후보 병원의 빈 문진표와 패키지 정보(검사 항목, 가격)를 받을 수 있어요?</span></li>
+      <li><span><b>개발:</b> 새 앱에서 해외 번호 문자, 이메일, 앱 알림을 어떻게 보낼까요?</span></li>
+      <li><span><b>개발:</b> 앱 이용료를 카드 가승인으로 받을 수 있어요? 승인을 걸어 둘 수 있는 기간과, 앱스토어 안 결제(수수료 15~30%)로 받아야 하는지 확인해 주세요. (사업 결정 5번)</span></li>
+    </ol>
+  </main>
+</div>
+<script src="doc.js"></script>
+</body>
+</html>

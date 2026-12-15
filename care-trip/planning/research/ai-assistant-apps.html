@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 비서 앱 리서치</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    /* hms-pub/css/reset/variables.css 의 컬러 변수 */
+    --primary-color-01:#7064e7; --primary-color-02:#af8eff;
+    --primary-01-50:#f1f0fd; --primary-01-100:#d3cff8; --primary-01-500:#7064e7; --primary-01-600:#665bd2; --primary-01-700:#5047a4;
+    --font-01:#25252c; --font-02:#50505c; --font-03:#76767c; --font-04:#95959c; --font-05:#adafb4; --font-06:#e5e5ec; --font-07:#f1f1f5; --font-08:#f7f7fb; --font-09:#fff;
+    --bg-01:#f7f7fb; --bg-02:#f1f1f5; --bg-03:#e5e5ec; --stroke:#e5e5ec;
+
+    /* 페이지에서 쓰는 이름 */
+    --blue:var(--primary-01-500); --blue-bg:var(--primary-01-50);
+    --g50:var(--bg-01); --g100:var(--bg-02); --g200:var(--stroke); --g300:var(--font-05);
+    --g500:var(--font-04); --g600:var(--font-03); --g700:var(--font-02); --g800:var(--font-01); --g900:var(--font-01);
+    --nav-h:60px; --side-w:260px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  body { margin:0; color:var(--g800); background:#fff; font:16px/1.7 "Toss Product Sans","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+
+  /* 상단 바 */
+  .top { position:sticky; top:0; z-index:10; height:var(--nav-h); display:flex; align-items:center; gap:32px; padding:0 28px; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--g200); }
+  .top .logo { font-weight:700; font-size:18px; color:var(--blue); letter-spacing:-.02em; }
+  .top .logo small { margin-left:10px; font-size:13px; font-weight:500; color:var(--g600); letter-spacing:0; }
+  .top nav { display:flex; gap:24px; font-size:15px; color:var(--g600); }
+  .top nav a:hover { color:var(--g900); }
+  .top nav a.on { color:var(--g900); font-weight:600; }
+
+  /* 레이아웃 */
+  .wrap { display:flex; max-width:1280px; margin:0 auto; }
+  aside { position:sticky; top:var(--nav-h); align-self:flex-start; width:var(--side-w); height:calc(100vh - var(--nav-h)); overflow:auto; padding:28px 16px 28px 28px; flex-shrink:0; }
+  aside h4 { margin:20px 0 6px; padding:0 12px; font-size:13px; font-weight:600; color:var(--g500); }
+  aside h4:first-child { margin-top:0; }
+  aside a { display:block; padding:7px 12px; border-radius:8px; font-size:15px; color:var(--g700); }
+  aside a:hover { background:var(--g100); }
+  aside a.on { background:var(--blue-bg); color:var(--blue); font-weight:600; }
+  main { flex:1; min-width:0; padding:40px 40px 120px; max-width:960px; }
+
+  .crumb { font-size:14px; color:var(--g500); margin-bottom:12px; }
+  h1 { margin:0 0 12px; font-size:34px; line-height:1.3; font-weight:700; color:var(--g900); letter-spacing:-.02em; }
+  .lead { margin:0 0 24px; color:var(--g600); }
+  .refs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
+  .refs a { padding:6px 12px; border-radius:100px; background:var(--g100); font-size:13px; color:var(--g700); }
+  .subtabs { display:flex; gap:2px; margin:0 0 28px; border-bottom:1px solid var(--g200); overflow-x:auto; scrollbar-width:none; }
+  .subtabs { position:sticky; top:var(--nav-h); z-index:9; background:#fff; }
+  html:has(.subtabs) { scroll-padding-top:130px; }
+  .subtabs::-webkit-scrollbar { display:none; }
+  .subtabs a { flex-shrink:0; padding:10px 14px; margin-bottom:-1px; border-bottom:2px solid transparent; font-size:15px; font-weight:500; color:var(--g500); white-space:nowrap; }
+  .subtabs a:hover { color:var(--g900); }
+  .subtabs a.on { color:var(--blue); border-bottom-color:var(--blue); font-weight:700; }
+  .refs a:hover { background:var(--g200); }
+
+  h2 { margin:64px 0 16px; font-size:24px; line-height:1.4; font-weight:700; color:var(--g900); letter-spacing:-.02em; }
+  h3 { margin:40px 0 10px; font-size:19px; font-weight:700; color:var(--g900); }
+  h3 small { margin-left:8px; font-size:14px; font-weight:500; color:var(--g500); }
+
+  /* 안내 박스 */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0 8px; }
+  .stat { padding:16px 18px; border-radius:14px; background:var(--g50); }
+  .stat.hi { background:var(--blue-bg); }
+  .stat .n { font-size:22px; font-weight:700; letter-spacing:-.02em; line-height:1.25; color:var(--blue); }
+  .stat .l { margin-top:6px; font-size:13.5px; color:var(--g600); line-height:1.5; }
+  @media (max-width:700px){ .stats { grid-template-columns:1fr; } }
+  .note { display:flex; gap:10px; padding:16px 20px; border-radius:12px; background:var(--blue-bg); color:var(--g800); font-size:15px; }
+  .note b { color:var(--blue); flex-shrink:0; }
+
+  /* 서비스 카드 */
+  .cards { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .card { display:block; padding:20px 22px; border-radius:16px; background:var(--g50); border:1px solid var(--g200); transition:background .15s, border-color .15s; }
+  .card:hover { background:#fff; border-color:var(--blue); }
+  .card .t { font-size:17px; font-weight:700; color:var(--g900); }
+  .card .t i { font-style:normal; font-weight:500; font-size:14px; color:var(--g500); margin-left:6px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.55; color:var(--g600); }
+
+  /* 표 */
+  .tbl { overflow-x:auto; margin-top:8px; }
+  table { width:100%; min-width:820px; border-collapse:collapse; font-size:14.5px; line-height:1.6; }
+  th, td { padding:14px 14px; text-align:left; vertical-align:top; border-bottom:1px solid var(--g200); }
+  thead th { font-weight:600; color:var(--g900); background:var(--g50); border-bottom:1px solid var(--g300); white-space:nowrap; }
+  tbody th { width:92px; font-weight:600; color:var(--g600); white-space:nowrap; }
+  td { color:var(--g800); }
+
+  /* 목록 */
+  ul { margin:8px 0; padding-left:20px; }
+  li { margin:6px 0; }
+  li::marker { color:var(--g300); }
+  .limit { margin-top:12px; padding:14px 18px; border-radius:12px; background:var(--g100); font-size:14.5px; color:var(--g700); }
+  .limit b { color:var(--g900); margin-right:6px; }
+
+  /* 고르는 기준 */
+  .pick { border-top:1px solid var(--g200); }
+  .pick div { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 4px; border-bottom:1px solid var(--g200); }
+  .pick span { color:var(--g700); }
+  .pick b { flex-shrink:0; padding:4px 12px; border-radius:100px; background:var(--blue-bg); color:var(--blue); font-size:14px; }
+
+  /* UI 화면 컨테이너 */
+  .shots { margin:20px 0 4px; padding:36px 28px 22px; border-radius:20px; background:var(--g100); }
+  .shots .row { display:flex; align-items:flex-start; justify-content:center; gap:14px; }
+  .shots figure { margin:0; flex:0 1 200px; min-width:0; text-align:center; }
+  .shots figure img { display:block; width:100%; height:auto; border-radius:18px; background:#fff; box-shadow:0 10px 28px rgba(37,37,44,.10), 0 0 0 1px rgba(37,37,44,.04); }
+  .shots.wide .row { align-items:flex-end; }
+  .shots.wide figure { flex-basis:360px; }
+  .shots.wide figure img { border-radius:12px; }
+  .shots figcaption { margin-top:14px; font-size:15px; font-weight:600; color:var(--g800); letter-spacing:-.01em; line-height:1.4; }
+  .shots figcaption small { display:block; margin-top:3px; font-size:13px; font-weight:500; color:var(--g500); }
+  .shots .arrow { flex:0 0 auto; align-self:center; margin-top:-40px; width:0; height:0; border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:14px solid var(--blue); opacity:.55; }
+  .shots figure img { cursor:zoom-in; transition:transform .15s; }
+  .shots figure img:hover { transform:translateY(-2px); }
+
+  /* 전체화면 보기 */
+  .lb { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:48px 72px 32px; background:rgba(20,20,26,.88); backdrop-filter:blur(6px); cursor:zoom-out; }
+  .lb.on { display:flex; }
+  .lb img { max-width:100%; max-height:calc(100vh - 140px); object-fit:contain; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.4); cursor:default; }
+  .lb .cap { color:#fff; font-size:15px; font-weight:600; text-align:center; line-height:1.4; }
+  .lb .cap small { display:block; margin-top:2px; font-size:13px; font-weight:500; color:rgba(255,255,255,.6); }
+  .lb button { position:absolute; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,.12); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
+  .lb button:hover { background:rgba(255,255,255,.24); }
+  .lb .x { top:16px; right:16px; }
+  .lb .prev { left:16px; top:50%; transform:translateY(-50%); }
+  .lb .next { right:16px; top:50%; transform:translateY(-50%); }
+  .lb .count { position:absolute; top:26px; left:0; right:0; text-align:center; font-size:13px; color:rgba(255,255,255,.6); pointer-events:none; }
+  .shots .src { margin-top:22px; text-align:right; font-size:12px; color:var(--g500); }
+  .shots .src a { text-decoration:underline; text-underline-offset:2px; }
+
+  @media (max-width:900px) {
+    .shots { padding:24px 16px 16px; }
+    .shots .row { overflow-x:auto; justify-content:flex-start; scroll-snap-type:x mandatory; padding-bottom:6px; }
+    .shots figure { flex:0 0 170px; scroll-snap-align:start; }
+    .shots.wide figure { flex-basis:280px; }
+    .shots .arrow { display:none; }
+    aside { display:none; }
+    main { padding:28px 20px 80px; }
+    .top { gap:16px; padding:0 16px; }
+    .top nav { gap:14px; font-size:14px; overflow-x:auto; white-space:nowrap; }
+    .cards { grid-template-columns:1fr; }
+    .pick div { flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../common/decisions.html">Care Trip<small>외국인 건강검진 의료관광</small></a>
+  <nav>
+    <a href="../common/decisions.html">사업 결정</a>
+    <a href="../common/journey.html">환자 여정, MVP</a>
+    <a href="../common/features.html">기능 정의</a>
+    <a class="on" href="competitors.html">리서치</a>
+    <a href="interview-form.html">인터뷰 폼</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h4>AI 비서 앱</h4>
+    <a href="#lessons" class="on">배울 점 3가지</a>
+    <a href="#overview">한눈에</a>
+    <h4>서비스</h4>
+    <a href="#aside">어사이드</a>
+    <a href="#pickle">피클</a>
+    <a href="#keyring">키링</a>
+    <a href="#vooy">부이</a>
+    <a href="#muse">뮤즈 (메타)</a>
+    <a href="#duet">클로드 듀엣</a>
+    <a href="#dots">챗GPT 닷츠</a>
+    <h4>정리</h4>
+    <a href="#choose">고르는 기준</a>
+  </aside>
+
+  <main>
+    <nav class="subtabs" aria-label="리서치 문서">
+      <a href="competitors.html">비슷한 서비스</a>
+      <a href="checkup-forms.html">결과지, 문진표</a>
+      <a href="ai-explain-law.html">AI 설명과 법</a>
+      <a class="on" aria-current="page" href="ai-assistant-apps.html">AI 비서 앱</a>
+      <a href="airport-medical.html">공항 의료시설</a>
+    </nav>
+    <div class="crumb">리서치 / AI 비서 앱</div>
+    <h1>AI 비서 앱 리서치</h1>
+    <p class="lead">전화, 예약, 결제를 대신해 주는 AI 비서 서비스 일곱 곳을 비교했어요. 우리 앱도 "예약해 줘" 한마디로 일하는 AI 비서라서, 이 앱들이 어떻게 하는지 봤어요.</p>
+    <div class="refs">
+      <a href="https://goddaehee.tistory.com/659" target="_blank" rel="noopener">참고 goddaehee.tistory.com/659</a>
+      <a href="https://heypop.kr/n/146550/" target="_blank" rel="noopener">참고 heypop.kr/n/146550</a>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="#aside"><div class="t">어사이드<i>Aside</i></div><p>AI가 대신 클릭해 주는 컴퓨터용 인터넷 창</p></a>
+      <a class="card" href="#pickle"><div class="t">피클<i>Pickle</i></div><p>내 맥락을 아는 개인 비서 앱</p></a>
+      <a class="card" href="#keyring"><div class="t">키링<i>Keyring</i></div><p>전화, 예약, 해지 심부름에 강한 비서 앱</p></a>
+      <a class="card" href="#vooy"><div class="t">부이<i>Vooy</i></div><p>캐치테이블 같은 한국 앱과 연결된 비서</p></a>
+      <a class="card" href="#muse"><div class="t">뮤즈<i>Muse, 메타</i></div><p>미국, 캐나다에서 쓰는 생활형 AI 비서. 병원 예약도 함</p></a>
+      <a class="card" href="#duet"><div class="t">클로드 듀엣<i>Claude Duet, 앤트로픽</i></div><p>먼저 말을 거는 일 비서. 업무, 일정 관리 중심</p></a>
+      <a class="card" href="#dots"><div class="t">챗GPT 닷츠<i>dots, 오픈AI</i></div><p>챗GPT 안에서 24시간 일하는 개인 비서</p></a>
+    </div>
+
+    <h2 id="lessons">우리가 배울 점 3가지</h2>
+    <div class="stats plain">
+      <div class="stat hi"><div class="n">허락 먼저</div><div class="l">예약, 결제처럼 중요한 일은<br>꼭 확인을 받고 해요<br>(피클, 뮤즈, 닷츠 모두)</div></div>
+      <div class="stat hi"><div class="n">먼저 알려 주기</div><div class="l">묻기 전에 "내일 검진이에요,<br>밤 9시부터 굶어요"처럼 챙겨요<br>(클로드 듀엣, 닷츠)</div></div>
+      <div class="stat hi"><div class="n">건강 정보는 조심</div><div class="l">사용자가 허락할 때만<br>밖으로 보내요<br>(클로드 듀엣)</div></div>
+    </div>
+
+    <h2 id="overview">한눈에</h2>
+    <p>표가 넓어서 옆으로 밀어서 봐요.</p>
+    <div class="tbl">
+    <table style="min-width:1240px">
+      <thead>
+        <tr><th></th><th>어사이드</th><th>피클</th><th>키링</th><th>부이</th><th>뮤즈</th><th>클로드 듀엣</th><th>챗GPT 닷츠</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>플랫폼</th><td>맥, 윈도우 브라우저 (모바일 앱 없음)</td><td>iOS, 안드로이드</td><td>iOS, 안드로이드</td><td>앱 (메신저에서도 대화)</td><td>앱. 미국, 캐나다에만 출시</td><td>iOS, 안드로이드, 맥, 웹. 150개 넘는 나라 (유럽, 영국, 스위스 제외)</td><td>챗GPT 안 기능 (데스크톱, 웹, 모바일). 슬랙, 팀즈에서도 대화</td></tr>
+        <tr><th>전화 대행</th><td>없음 (웹 조작 중심)</td><td>있음</td><td>있음 (AI 비서라고 먼저 밝힘)</td><td>아직 없음</td><td>있음. 사람 상담원이 대신 거는 기능은 테스트 중</td><td>없음 (전화, 문자로 남에게 연락 못 함)</td><td>나와 음성 통화는 됨. 남에게 대신 거는 기능은 안 나옴</td></tr>
+        <tr><th>예약</th><td>사람처럼 사이트에 들어가 예약 진행, 확정 전 승인</td><td>식당, 병원, 숙소, KTX, 전화로도</td><td>전화와 웹 양쪽으로 예약</td><td>캐치테이블 연동 예약, 원격 웨이팅, 여기어때</td><td>항공, 호텔, 치과, 병원. 2,000개 넘는 앱과 연결</td><td>회의 일정 조율 중심. 항공권 같은 개인 예약은 아직 약하다는 평</td><td>자체 클라우드 컴퓨터와 브라우저로 처리. 식당 예약 예시(알자지라). 4,000개 넘는 앱과 연결</td></tr>
+        <tr><th>결제</th><td>결제 버튼 앞에서 승인 대기</td><td>승인 후 결제</td><td>결제 전 확인, 금액 바뀌면 다시 확인</td><td>연동 앱 안에서 처리 (공개 자료만으로는 범위 확인 부족)</td><td>결제, 전송, 공유 전에 허락을 구함</td><td>결제, 삭제 전 승인. 주식 거래, 계좌 이체는 승인해도 막힘</td><td>계정에 영향 주는 일은 자동 검토 후 승인 요청. 비밀번호 변경은 사람이 직접</td></tr>
+        <tr><th>가입</th><td>다운로드 후 바로 (내 AI 구독 연결 가능)</td><td>초대, 대기열</td><td>초대 링크(4명) 또는 대기 명단</td><td>초대 코드(VY-…), 1인 3장</td><td>다운로드 후 바로. 한국은 정식 출시 전</td><td>Claude 유료 구독자. 2026.12.10 대기 명단 없앰</td><td>챗GPT Pro, Business Premium부터 순차 제공. 지원 지역 한정</td></tr>
+        <tr><th>요금</th><td>무료 500크레딧/월, 루틴 3개<br>Pro 월 20달러(연 200달러)<br>Max 월 200달러</td><td>무료, 하루 한도(매일 새벽 4시 초기화), 한도 초기화 티켓</td><td>무료, 한도 소진 시<br>젤리 1개 5,000원<br>12개 50,000원</td><td>무료, 사용량 제한이 없다는 평이 많음</td><td>무료. 제대로 쓰려면 유료 구독 필요(YTN). 광고 없음</td><td>추가 요금 없음. Claude 구독(Pro, Max, Ultra, Team) 사용량을 같이 씀</td><td>첫 dot은 요금제에 포함. 나중에 dot을 추가하거나 작업량을 늘릴 수 있음</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>각 서비스</h2>
+
+    <h3 id="aside">어사이드<small>Aside</small></h3>
+    <ul>
+      <li>크롬 같은 인터넷 창 안에 AI가 들어 있어요. 내가 로그인해 둔 사이트를 사람처럼 클릭하며 일해요. 사이트마다 따로 연결하지 않아도 되는 게 가장 큰 차이예요.</li>
+      <li>비밀번호는 따로 보관하고 AI는 보지 못해요. 결제, 글 올리기, 메시지 보내기 전에는 허락을 기다려요.</li>
+      <li>정해진 시간마다 같은 일을 반복하게 할 수 있어요. 무료는 3개까지예요.</li>
+    </ul>
+    <div class="shots wide">
+      <div class="row">
+        <figure>
+          <img src="https://img.daleseo.com/cdn-cgi/image/width=1200,format=auto,onerror=redirect/ef3AhdPT.webp" alt="Aside 새 탭의 Ask 입력창. 태스크 입력란 아래에 Project, Guard, 모델, Effort 컨트롤" loading="lazy">
+          <figcaption>새 탭에서 태스크 입력<small>@로 탭, 파일을 맥락으로 붙임</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://img.daleseo.com/cdn-cgi/image/width=1200,format=auto,onerror=redirect/81I8CNac.webp" alt="Aside 권한 메뉴. Read only, Guard, Full access와 Final confirm 스위치" loading="lazy">
+          <figcaption>권한 단계, 최종 확인<small>Read only, Guard, Full access + Final confirm</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://daleseo.com/aside/" target="_blank" rel="noopener">daleseo.com/aside</a> (CC BY 4.0)</div>
+    </div>
+    <div class="limit"><b>한계</b>컴퓨터에 깔아야 하고 휴대폰 앱이 없어요. 본인 인증과 "로봇이 아닙니다" 확인은 사람이 직접 해야 해요. 컴퓨터가 켜져 있어야 반복 작업이 돌아가요.</div>
+
+    <h3 id="pickle">피클<small>Pickle</small></h3>
+    <ul>
+      <li>전화, 예약, 주문, 결제까지 앱에서 끝내요. 내 피클이 친구 피클과 대화해서 약속 시간과 장소를 정해 주는 게 특별해요.</li>
+      <li>예약, 결제 같은 중요한 일은 하기 전에 확인 카드를 보여 줘요. 전화하는 내용은 바로 보이고, 끝나면 요약해 줘요.</li>
+      <li>친구 피클과 나눈 대화도 앱에서 볼 수 있어요.</li>
+    </ul>
+    <div class="shots">
+      <div class="row">
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/51/13/70/5113704a-d60d-45b4-f293-980a10080e2c/1.png/600x1300bb.jpg" alt="피클 채팅 화면. 전화를 대신 걸어 주는 대화" loading="lazy">
+          <figcaption>전화 대행<small>통화 진행, 요약을 채팅으로</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/af/16/e2/af16e215-ccdb-a426-a88f-e28f39d1db9e/2.png/600x1300bb.jpg" alt="피클 쇼핑, 주문, 결제 화면. 결제 전 승인 카드" loading="lazy">
+          <figcaption>결제 전 승인 카드<small>쇼핑, 주문, 결제</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ef/b9/ca/efb9ca73-b7a9-0d37-42f5-498e34ee9906/4.png/600x1300bb.jpg" alt="피클끼리 대화해 약속을 잡는 화면" loading="lazy">
+          <figcaption>친구 피클과 약속 조율<small>에이전트끼리 대화</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://apps.apple.com/kr/app/id6795790129" target="_blank" rel="noopener">App Store 피클</a></div>
+    </div>
+    <div class="limit"><b>한계</b>무료는 하루에 쓸 수 있는 양이 정해져 있어요. AI 접속을 막는 사이트(일부 예매 사이트)에서는 안 될 수 있어요.</div>
+
+    <h3 id="keyring">키링<small>Keyring</small></h3>
+    <ul>
+      <li>전화 예약, 고객센터 기다리기, 구독 해지처럼 한 번에 끝나는 심부름을 잘해요.</li>
+      <li>전화할 때 "AI 비서예요"라고 먼저 말하고, 끝나면 통화 기록을 남겨요. 내 연락처 전체가 아니라 그날 걸 번호만 가져가요.</li>
+    </ul>
+    <div class="shots">
+      <div class="row">
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d8/74/55/d87455f0-2086-39d6-0b4c-db721e7eeadd/keyring_appstore_02.png/600x1300bb.jpg" alt="키링이 대신 전화를 거는 화면" loading="lazy">
+          <figcaption>대신 전화<small>예약, 문의 통화</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e8/76/7d/e8767de5-fc3d-9362-e81f-c1f4b85107f7/keyring_appstore_03.png/600x1300bb.jpg" alt="키링 쇼핑부터 결제까지 처리하는 화면" loading="lazy">
+          <figcaption>쇼핑부터 결제까지<small>결제 전 확인</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/e8/eb/7be8eb55-5130-9cce-45e1-348111dca990/keyring_appstore_06.png/600x1300bb.jpg" alt="키링 카드도 볼 수 없게 개인 정보를 지키는 화면" loading="lazy">
+          <figcaption>개인 정보 보호<small>카드 정보를 AI가 보지 않음</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://apps.apple.com/kr/app/id6829167734" target="_blank" rel="noopener">App Store 키링</a></div>
+    </div>
+    <div class="limit"><b>한계</b>나온 지 얼마 안 돼서 채팅이 멈췄다는 후기가 있어요. 초대 없이 깔면 기다려야 했다는 후기도 있어요.</div>
+
+    <h3 id="vooy">부이<small>Vooy</small></h3>
+    <ul>
+      <li>캐치테이블, 여기어때, 요기요, 당근, 모두의주차장, 스윙 같은 한국 앱과 연결돼 있어요. 식당 예약과 줄 서기 대신 해 주기가 대표 기능이에요.</li>
+      <li>친구를 추가하면 서로의 부이가 대화방에서 약속을 정해 줘요.</li>
+      <li>답이 빠르고 많이 써도 부담이 적다는 평이 많아요.</li>
+    </ul>
+    <div class="shots">
+      <div class="row">
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/40/72/fa40729b-6cd8-3d90-7025-84afccefe688/02-ios-2.png/600x1300bb.jpg" alt="vooy 말만 하면 끝까지 알아서 하는 예약 화면" loading="lazy">
+          <figcaption>말로 예약 요청<small>캐치테이블, 여기어때 연동</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ba/99/be/ba99be86-a3fa-3542-8f4a-1edea2b404ec/03-ios-3.png/600x1300bb.jpg" alt="vooy 나를 더 잘 아는 추천 화면" loading="lazy">
+          <figcaption>쓸수록 맞춤 추천<small>취향, 맥락 학습</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/b5/f4/22b5f4f2-1bbe-f24d-2f73-ad08dc23b703/04-ios-4.png/600x1300bb.jpg" alt="vooy 진행 중 작업 목록 화면" loading="lazy">
+          <figcaption>진행 중 작업 확인<small>원격 웨이팅, 예약 상태</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://apps.apple.com/kr/app/id6800661620" target="_blank" rel="noopener">App Store vooy</a></div>
+    </div>
+    <div class="limit"><b>한계</b>전화는 아직 대신 못 걸고, 연결 안 된 앱은 못 써요. 초대 코드가 있어야 시작할 수 있어요.</div>
+
+    <h3 id="muse">뮤즈<small>Muse, 메타</small></h3>
+    <ul>
+      <li>메타가 2026년 9월 내놓은 AI 비서 앱이에요. 대답만 하는 챗봇이 아니라 사용자 대신 예약, 구매, 결제를 해요.</li>
+      <li>미국, 캐나다에만 나왔어요. 2주 만에 미국 앱스토어 무료 앱 1위가 됐고, 15일 만에 300만 다운로드를 넘었다고 해요.</li>
+      <li>2,000개 넘는 앱과 연결돼요. 월마트, 쇼피파이는 연결됐고, 아마존은 약관 위반이라며 막았어요.</li>
+      <li>은행, 카드 내역을 보고 잊은 구독을 찾아 해지를 돕고, 이메일에서 여행 일정을 읽어 첫날 일정을 짜 줘요.</li>
+      <li>건강 쪽으로는 치과, 병원 예약을 하고, 보험사에 병원비 이의 신청을 해 성공한 사례가 기사에 나와요. 메타 소개 영상에도 "건강관리"가 들어 있어요.</li>
+      <li>결제, 전송, 공유 같은 일은 하기 전에 허락을 구한다고 메타가 강조해요.</li>
+    </ul>
+    <div class="shots">
+      <div class="row">
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/50/08/6b/50086b51-7f60-c0ff-c9aa-39eafd26745f/en_us_01_app_store_screens__U00286.3__display_U0029.jpg/600x1300bb.jpg" alt="뮤즈 채팅 화면. 학교 서류를 대신 작성하고 다음 할 일을 묻는 대화" loading="lazy">
+          <figcaption>할 일을 대신 처리<small>서류 작성, 일정 챙기기</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bd/1b/3a/bd1b3a61-d020-540c-fc8a-639c24c45745/en_us_02_app_store_screens__U00286.3__display_U0029.jpg/600x1300bb.jpg" alt="뮤즈 결제 전 승인 화면. 주문 내용과 카드, 거절과 허용 버튼" loading="lazy">
+          <figcaption>결제 전 승인<small>보내거나 돈 쓰기 전 허락</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/86/23/6d/86236d60-5d70-5311-c3a4-d443d7f3575d/en_us_03_app_store_screens__U00286.3__display_U0029.jpg/600x1300bb.jpg" alt="뮤즈가 브라우저에서 좌석을 골라 예약하는 화면" loading="lazy">
+          <figcaption>가격 추적, 예약<small>브라우저로 좌석까지 선택</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://apps.apple.com/us/app/id6760173601" target="_blank" rel="noopener">App Store Muse from Meta (미국)</a></div>
+    </div>
+    <div class="limit"><b>한계</b>악성 링크를 열면 이메일 같은 개인 정보가 새어 나갈 수 있는 문제가 보도됐어요. 아마존처럼 외부 서비스가 막으면 일을 끝내지 못해요. 한국에서는 정식으로 쓸 수 없어요.</div>
+    <div class="note" style="margin-top:12px"><b>우리에게</b>캐나다에 사는 <a href="../common/journey.html#persona">지수</a>가 실제로 쓸 수 있는 앱이에요. 뮤즈로 병원 예약까지 하는 사람이라면, 우리 앱은 "한국 검진"에 맞춘 추천, 문진표 미리 쓰기, 한국어 결과지 설명으로 달라야 해요.</div>
+    <div class="src" style="margin-top:10px">출처 <a href="https://www.mt.co.kr/world/2026/09/29/2026092913365432721" target="_blank" rel="noopener">머니투데이 (2026.9.29)</a>, <a href="https://www.ytn.co.kr/_ln/0104_202609230827091587" target="_blank" rel="noopener">YTN (2026.9.23)</a>, <a href="https://www.mt.co.kr/article/2026092919095040742" target="_blank" rel="noopener">머니투데이 (2026.9.30)</a></div>
+
+    <h3 id="duet">클로드 듀엣<small>Claude Duet, 앤트로픽</small></h3>
+    <ul>
+      <li>Claude를 만든 앤트로픽이 2026년 10월 21일 대기 명단으로 공개하고, 12월 10일 대기 명단 없이 정식으로 열었어요.</li>
+      <li>시키기 전에 먼저 말을 거는 비서예요. 매일 아침 연결된 메일, 캘린더, 채팅에서 중요한 것만 골라 브리핑하고, 내가 신경 써야 할 일이 생길 때만 메시지를 보내요.</li>
+      <li>전문가와 작은 회사 대표가 대상이에요. 회의 일정 조율부터 대시보드, 매출 예측, 웹앱 시제품 만들기까지 맡길 수 있어요. 15,000개 넘는 앱과 연결된다고 해요.</li>
+      <li>대신 일을 하기 전에 확인을 받아요. 비밀번호나 로그인 정보는 AI가 직접 보지 않아요.</li>
+      <li>카드 번호, 신분증 번호는 공유를 거절하고, 건강이나 재무 정보는 사용자가 직접 보내라고 할 때만 밖으로 보내요.</li>
+    </ul>
+    <div class="shots">
+      <div class="row">
+        <figure>
+          <img src="https://claude.com/static/duet/r1a-hero-plate.png" alt="클로드 듀엣 아침 브리핑. 오늘 신경 써야 할 일 세 가지를 먼저 알려 주는 메시지" loading="lazy">
+          <figcaption>먼저 말을 거는 아침 브리핑<small>오늘 챙길 일 세 가지</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://claude.com/static/duet/phone-0.png" alt="클로드 듀엣 모바일 화면. 할 일 네 개 중 두 개는 내 확인이 필요하다고 표시" loading="lazy">
+          <figcaption>할 일과 확인 요청<small>두 개는 내 확인 필요</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">Claude Duet 제품 페이지</a></div>
+    </div>
+    <div class="limit"><b>한계</b>업무용이라 병원, 식당 같은 생활 예약은 약하다는 평이 있어요. 전화를 대신 걸지 못해요. Claude 사용량을 같이 써서 큰 작업은 한도가 빨리 줄어요.</div>
+    <div class="note" style="margin-top:12px"><b>우리에게</b>"먼저 말을 거는" 방식이 참고가 돼요. 지수가 묻기 전에 "검진 전날이에요. 밤 9시부터 굶어야 해요", "결과가 나왔어요"처럼 알려 주는 흐름이에요. 건강 정보는 사용자가 직접 허락할 때만 밖으로 보낸다는 원칙도 우리 결과지 처리에 쓸 만해요.</div>
+    <div class="src" style="margin-top:10px">출처 <a href="https://claude.com/ko/resources/articles/claude-duet" target="_blank" rel="noopener">앤트로픽 공식 소개 (2026.10.21)</a>, <a href="https://www.cnbc.com/2026/10/21/anthropic-preview-of-claude-duet-personal-ai-agent-take-on-muse-dots.html" target="_blank" rel="noopener">CNBC (2026.10.21)</a>, <a href="https://techcrunch.com/2026/10/22/claude-duet-app-is-anthropics-bet-on-agents/" target="_blank" rel="noopener">TechCrunch (2026.10.22)</a>, <a href="https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/" target="_blank" rel="noopener">The Decoder (2026.12.10)</a></div>
+
+    <h3 id="dots">챗GPT 닷츠<small>dots, 오픈AI</small></h3>
+    <ul>
+      <li>오픈AI가 2026년 9월 29일 개발자 행사에서 공개했어요. 따로 깔리는 앱이 아니라 챗GPT 안에 들어 있는 기능이에요.</li>
+      <li>"dot"이라는 캐릭터 비서를 만들고 이름을 붙여요. dot은 인터넷 속 자기 컴퓨터를 갖고 있어서, 내가 채팅을 안 해도 24시간 일해요.</li>
+      <li>부탁하기 전에 먼저 챙겨 줘요. 오픈AI 예시로는 테스터가 깜빡한 청구서를 알아채고, 써서 승인을 받은 뒤 보냈어요. 이렇게 먼저 찾아보는 동안에는 읽기만 하고, 메시지를 보내거나 브라우저를 조작하지 못해요.</li>
+      <li>챗GPT, 슬랙, 팀즈로 대화하고 음성 통화도 돼요. 문자 메시지는 곧 된다고 해요.</li>
+      <li>무엇을 혼자 하고 무엇을 물어볼지 규칙을 정할 수 있어요. 비밀번호 변경 같은 일은 항상 사용자가 직접 해요.</li>
+      <li>처음엔 Pro, Business Premium부터 열었고, 12월 2일 영국, 유럽에도 열었다고 보도됐어요(테크레이더). 기업용에는 병원(Healthcare) 요금제도 들어 있어요.</li>
+    </ul>
+    <div class="shots wide">
+      <div class="row">
+        <figure>
+          <img src="https://images.ctfassets.net/kftzwdyauwt9/3sMQM1f0yOmybdijOp1fCe/8bcd684e244230a291fd776052585cd4/260928_Dots_Vision_Film_Thumbnail.png?w=1200&q=80&fm=jpg" alt="오픈AI dots 소개 영상의 첫 화면" loading="lazy">
+          <figcaption>dots 소개 영상<small>캐릭터 비서 dot</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://images.ctfassets.net/kftzwdyauwt9/6FLrjxbFjTxYrhc6wKch43/85e34bf667a7837764568873e39a21b7/introducing-dots-carousel-proposal.png?w=1200&q=80&fm=jpg" alt="계약 단계 문서 옆에서 기업 고객 제안서를 논의하는 노란색 dot" loading="lazy">
+          <figcaption>맡긴 일을 이어서 처리<small>제안서 수정, 남은 걱정 알려 주기</small></figcaption>
+        </figure>
+        <span class="arrow" aria-hidden="true"></span>
+        <figure>
+          <img src="https://images.ctfassets.net/kftzwdyauwt9/1NZB4F7BL01EyZAiEQdj12/40b5d5cc58214ea082c25d136fb08ebf/introducing-dots-carousel-launch.png?w=1200&q=80&fm=jpg" alt="이메일과 소셜 미디어 시안 옆에서 출시 자료를 고치는 파란색 dot" loading="lazy">
+          <figcaption>여러 일을 동시에<small>출시 자료 수정</small></figcaption>
+        </figure>
+      </div>
+      <div class="src">이미지 출처 <a href="https://openai.com/ko-KR/index/introducing-dots/" target="_blank" rel="noopener">오픈AI, dots를 소개합니다</a></div>
+    </div>
+    <div class="limit"><b>한계</b>가장 비싼 요금제부터 열려서 아직 쓸 수 있는 사람이 적어요. 출시 시연에서 음성이 안 켜지고 dot이 답하지 않는 일이 있었어요(NBC). 오픈AI도 "dots도 실수할 수 있으니 중요한 일은 꼭 검토하라"고 해요.</div>
+    <div class="note" style="margin-top:12px"><b>우리에게</b>"먼저 찾아볼 때는 읽기만 하고, 실제로 무언가 하려면 승인을 받는다"는 구분이 참고가 돼요. 우리 AI도 추천과 안내는 먼저 하되, 병원에 예약 요청을 보내는 순간에는 지수에게 꼭 확인을 받는 식이에요.</div>
+    <div class="src" style="margin-top:10px">출처 <a href="https://openai.com/ko-KR/index/introducing-dots/" target="_blank" rel="noopener">오픈AI 공식 소개 (2026.9.29, 11.3 업데이트)</a>, <a href="https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/" target="_blank" rel="noopener">TechCrunch (2026.9.29)</a>, <a href="https://www.nbcnews.com/tech/tech-news/openai-launches-dots-ai-agents-safety-questions-rcna600338" target="_blank" rel="noopener">NBC News (2026.9.29)</a>, <a href="https://www.aljazeera.com/economy/2026/9/30/openai-launches-dots-personal-ai-assistant-built-to-handle-everything" target="_blank" rel="noopener">알자지라 (2026.9.30)</a>, <a href="https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpts-new-dots-feature-launches-in-the-uk-and-eu-today-giving-you-an-ai-personal-assistant-that-works-for-you-24-7-and-mine-has-already-spotted-something-id-completely-missed" target="_blank" rel="noopener">TechRadar</a></div>
+
+    <h2 id="choose">고르는 기준</h2>
+    <div class="pick">
+      <div><span>폰에서 전화, 예약, 결제까지 맡기고 싶다</span><b>피클, 키링</b></div>
+      <div><span>PC에서 로그인해 둔 사이트를 통째로 맡기고 싶다</span><b>어사이드</b></div>
+      <div><span>캐치테이블, 생활 앱 예약 위주로 가볍게</span><b>부이</b></div>
+      <div><span>미국, 캐나다에서 생활 전반을 맡기고 싶다</span><b>뮤즈</b></div>
+      <div><span>일, 일정, 메일을 먼저 챙겨 주는 비서가 필요하다</span><b>클로드 듀엣</b></div>
+      <div><span>챗GPT를 이미 쓰고, 큰 일을 계속 맡길 비서가 필요하다</span><b>챗GPT 닷츠</b></div>
+    </div>
+  </main>
+</div>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="이미지 전체화면">
+  <div class="count"></div>
+  <img alt="">
+  <div class="cap"></div>
+  <button class="x" type="button" aria-label="닫기">✕</button>
+  <button class="prev" type="button" aria-label="이전">‹</button>
+  <button class="next" type="button" aria-label="다음">›</button>
+</div>
+
+<script>
+  // 이미지 전체화면 보기 (같은 컨테이너 안에서 좌우 이동)
+  (() => {
+    const lb = document.querySelector('.lb'), big = lb.querySelector('img'), cap = lb.querySelector('.cap'), count = lb.querySelector('.count');
+    let list = [], idx = 0, opener = null;
+    // App Store 이미지는 더 큰 해상도로
+    const hi = src => src.replace(/\/\d+x\d+bb\.jpg$/, '/1290x2796bb.jpg');
+    const show = i => {
+      idx = (i + list.length) % list.length;
+      const img = list[idx];
+      big.src = hi(img.src); big.alt = img.alt;
+      cap.innerHTML = img.closest('figure').querySelector('figcaption')?.innerHTML || '';
+      count.textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+      lb.querySelectorAll('.prev,.next').forEach(b => b.hidden = list.length < 2);
+    };
+    const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; big.removeAttribute('src'); opener?.focus(); };
+    document.querySelectorAll('.shots figure img').forEach(img => {
+      img.tabIndex = 0;
+      const open = () => {
+        list = [...img.closest('.shots').querySelectorAll('figure img')];
+        opener = img; show(list.indexOf(img));
+        lb.classList.add('on'); document.body.style.overflow = 'hidden';
+        lb.querySelector('.x').focus();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) close(); });
+    lb.querySelector('.prev').addEventListener('click', () => show(idx - 1));
+    lb.querySelector('.next').addEventListener('click', () => show(idx + 1));
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  })();
+
+  // 사이드바 현재 위치 표시
+  const links = [...document.querySelectorAll('aside a[href^="#"]')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('on'));
+      map.get(e.target.id)?.classList.add('on');
+    }});
+  }, { rootMargin:'-80px 0px -70% 0px' });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
+</body>
+</html>

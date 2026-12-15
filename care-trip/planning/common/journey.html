@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>환자 여정과 MVP 범위 (초안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="decisions.html">Care Trip<small>외국인 건강검진 의료관광</small></a>
+  <nav>
+    <a href="decisions.html">사업 결정</a>
+    <a class="on" href="journey.html">환자 여정, MVP</a>
+    <a href="features.html">기능 정의</a>
+    <a href="../research/competitors.html">리서치</a>
+    <a href="../research/interview-form.html">인터뷰 폼</a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <aside>
+    <h4>환자 여정, MVP</h4>
+    <a href="#words" class="on">먼저, 두 단어</a>
+    <a href="#persona">지수는 누구예요</a>
+    <a href="#onepage">한 장으로 보기</a>
+    <a href="#story">지수의 검진 이야기</a>
+    <a href="#journey">단계별로 보기</a>
+    <h4>초기 버전</h4>
+    <a href="#mvp">만들 것</a>
+    <a href="#screens">화면 목록</a>
+    <a href="#exceptions">일이 꼬일 때</a>
+    <a href="#measure">잘됐는지 볼 것</a>
+    <a href="#excluded">일부러 뺀 것</a>
+  </aside>
+
+  <main>
+    <div class="crumb">기획 / 공통</div>
+    <h1>환자 여정과 MVP 범위</h1>
+    <p class="lead">캐나다에 사는 지수가 결혼 전 건강검진을 받기까지 따라가 봤어요. 단계마다 지수, 우리 AI, 병원이 각각 무엇을 하는지 정리했어요.</p>
+
+    <h2 id="words">먼저, 두 단어</h2>
+    <div class="cards">
+      <div class="card"><div class="t">환자 여정</div>
+        <ul><li>한 사람이 우리 서비스를 처음 알게 된 날부터 검진 결과를 받기까지 거치는 단계예요.</li></ul>
+      </div>
+      <div class="card"><div class="t">MVP = 초기 버전</div>
+        <ul><li>처음 내놓을 때 꼭 필요한 기능만 넣은 버전이에요. 써 보는 사람 반응을 보고 기능을 늘려요.</li></ul>
+      </div>
+    </div>
+
+    <h2 id="persona">지수는 누구예요</h2>
+    <div class="persona">
+      <div class="face" aria-hidden="true">지</div>
+      <div>
+        <div class="name">지수 <small>가명, 실제 지인 바탕</small></div>
+        <dl>
+          <dt>나이</dt><dd>30대 초반</dd>
+          <dt>사는 곳</dt><dd>캐나다</dd>
+          <dt>상황</dt><dd>결혼을 앞두고 건강검진을 받으려고 해요</dd>
+          <dt>한국과의 관계</dt><dd>한국계, 가족을 만나러 가끔 한국에 와요 <span class="guess">가정</span></dd>
+          <dt>왜 한국에서</dt><dd>캐나다는 종합검진을 내 돈으로 받아야 하고, 아파도 전문의를 보려면 몇 달씩 기다려야 해서 자꾸 미루게 돼요.</dd>
+          <dt>걱정</dt><dd>어느 병원이 좋은지, 가격이 얼마인지 비교가 안 돼요. 한국어로 대화는 되지만, 결과지에 나오는 의학 용어까지 이해하기는 어려워요 <span class="guess">가정</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <h2 id="onepage">한 장으로 보기</h2>
+    <div class="flow phases">
+      <div class="phase"><div class="ph">캐나다에서, 한국 오기 전</div>
+        <div class="row">
+          <div class="step"><div class="q">1</div><div class="t">앱 설치</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">2</div><div class="t">건강 질문</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">3</div><div class="t">AI 추천</div></div><span class="arrow"></span>
+          <div class="step hi"><div class="q">4</div><div class="t">"예약해 줘"</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">5</div><div class="t">문진표 미리 쓰기</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">6</div><div class="t">출국 전 안내</div></div>
+        </div>
+      </div>
+      <div class="phase"><div class="ph">한국에서</div>
+        <div class="row">
+          <div class="step"><div class="q">7</div><div class="t">병원 찾아가기</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">8</div><div class="t">검진, 병원에 결제</div></div>
+        </div>
+      </div>
+      <div class="phase"><div class="ph">캐나다에 돌아와서</div>
+        <div class="row">
+          <div class="step hi"><div class="q">9</div><div class="t">결과 쉬운 설명</div></div><span class="arrow"></span>
+          <div class="step later"><div class="q">10, v2</div><div class="t">상담, 치료 연결</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="src">보라색은 우리 서비스의 핵심이에요. 10번은 나중 버전(v2)이에요.</p>
+
+    <h2 id="story">지수의 검진 이야기</h2>
+    <p>지수는 앱에서 묻고 답하고 고르기만 해요. 찾고, 비교하고, 예약하는 건 AI가 해요. AI 비서 앱 <a href="../research/ai-assistant-apps.html#pickle">피클</a>처럼요.</p>
+    <p><span class="who ji">지수</span>지수가 하는 일 <span class="who ai">AI</span>우리 AI가 하는 일 <span class="who hp">병원</span>병원이 하는 일</p>
+    <ol class="steps story">
+      <li><b>앱을 깔아요</b><span class="line"><span class="who ji">지수</span>"한국 결혼 전 건강검진"을 찾다가, 또는 지인 추천으로 우리 앱을 알게 돼서 설치해요.</span></li>
+      <li><b>건강 질문에 답해요</b><span class="line"><span class="who ai">AI</span>몇 가지를 물어봐요. 나이, 지금 건강 상태, 검진 목적(결혼 전), 한국에 머무는 날짜, 한국 건강보험이 있는지(국가검진을 받을 수 있는지) 같은 것이에요.</span><span class="line"><span class="who ji">지수</span>앱에서 답해요.</span></li>
+      <li><b>AI가 비교하고 추천해요</b><span class="line"><span class="who ai">AI</span>문진을 바탕으로 결혼 전 검진에 맞는 패키지를 골라요. 검사 항목, 가격, 병원을 비교해서 보여 주고, 한국에 있는 날짜 중 검진 날짜도 추천해요.</span><span class="line"><span class="who ji">지수</span>추천을 보고 고르거나, 궁금한 걸 AI에게 물어봐요.</span></li>
+      <li><b>"예약해 줘"</b><span class="line"><span class="who ji">지수</span>마음에 드는 걸 고르고 "예약해 줘"라고 해요.</span><span class="line"><span class="who ai">AI</span>희망 날짜를 병원에 보내요.</span><span class="line"><span class="who hp">병원</span>담당자가 날짜를 골라 확정 버튼을 눌러요.</span><span class="line"><span class="who ai">AI</span>지수에게 확정 알림을 보내요.</span></li>
+      <li><b>문진표를 미리 써요</b><span class="line"><span class="who ai">AI</span>예약한 병원의 문진표 질문을 영어로 하나씩 물어봐요.</span><span class="line"><span class="who ji">지수</span>캐나다 집에서 앱으로 답해요.</span><span class="line"><span class="who ai">AI</span>답을 한국어로 옮겨 병원 문진표 양식에 채우고, 병원에 보내요.</span><span class="line"><span class="who hp">병원</span>받은 문진표를 출력해서 검진 날 준비해 둬요.</span></li>
+      <li><b>출국 전에 준비해요</b><span class="line"><span class="who ai">AI</span>전날 몇 시부터 굶어야 하는지, 먹던 약은 어떻게 하는지, 챙길 서류는 뭔지 알려 주고, 전날 한 번 더 알려 줘요.</span></li>
+      <li><b>한국에서 병원에 가요</b><span class="line"><span class="who ai">AI</span>병원 위치, 가는 방법, 외국인 창구가 어디인지 알려 줘요.</span><span class="line"><span class="who ji">지수</span>안내를 보고 찾아가요.</span></li>
+      <li><b>검진을 받아요</b><span class="line"><span class="who hp">병원</span>미리 출력해 둔 문진표를 줘요.</span><span class="line"><span class="who ji">지수</span>내용을 확인만 하면 돼요. 손으로 다시 쓰지 않아요.</span><span class="line"><span class="who ai">AI</span>병원이 다른 종이를 더 주면, 사진을 찍어 올리게 하고 질문을 번역해 줘요.</span><span class="line"><span class="who hp">병원</span>검진을 하고, 외국인 응대도 병원 창구가 해요.</span><span class="line"><span class="who ji">지수</span>검진비는 병원 창구에서 직접 내요.</span><span class="line"><span class="who ai">AI</span>당일 일정과 다음 순서를 알려 줘요.</span></li>
+      <li><b>캐나다에 돌아와 결과를 받아요</b><span class="line"><span class="who ai">AI</span>병원 결과지를 표준 데이터로 정리하고, 영어로 옮겨 항목마다 쉬운 말로 설명해요. 원본 결과지도 내려받을 수 있어요.</span><span class="line"><span class="who ji">지수</span>모르는 건 AI에게 물어봐요.</span></li>
+      <li><b>이상이 있으면 이어 줘요</b><span class="line"><span class="who ai">AI</span>결과에 "재검"이나 "이상"이 적혀 있으면 상담, 재검, 치료 병원을 연결하고, 다시 방문할 때 예약을 도와요.</span><span class="tag later">v2</span></li>
+    </ol>
+
+    <h2 id="journey">단계별로 보기</h2>
+    <p>위 이야기를 지수, AI, 병원이 각각 하는 일로 나눈 표예요.</p>
+    <div class="tbl">
+    <table style="min-width:820px">
+      <thead><tr><th>단계</th><th>지수</th><th>우리 AI</th><th>병원</th><th>언제</th></tr></thead>
+      <tbody>
+        <tr><th>1. 앱 설치</th><td>앱을 깔아요</td><td></td><td></td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>2. 건강 질문</th><td>질문에 답해요</td><td>질문해요</td><td></td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>3. 추천</th><td>고르거나 질문해요</td><td>패키지, 가격, 병원 비교. 날짜 추천</td><td>패키지 구성, 가격 알려 줌</td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>4. 예약</th><td>"예약해 줘"</td><td>희망 날짜를 병원에 보내고, 확정되면 알림</td><td>날짜 골라 확정 버튼</td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>5. 문진표 미리 쓰기</th><td>앱에서 답해요</td><td>병원 문진표 질문을 영어로 묻고, 답을 한국어 양식에 채워 병원에 보내요</td><td>받은 문진표 출력</td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>6. 출국 전 준비</th><td>안내 확인</td><td>금식, 약, 서류 안내와 전날 알림</td><td></td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>7. 병원 가기</th><td>찾아가요</td><td>위치, 가는 방법, 외국인 창구 안내</td><td></td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>8. 검진 당일</th><td>출력된 문진표 확인, 검진 받고 병원에 직접 결제</td><td>당일 일정 안내. 추가 종이는 사진 번역</td><td>출력한 문진표 주기, 검진, 외국인 응대, 검진비 받기</td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>9. 결과</th><td>읽고 질문해요</td><td>표준 데이터로 정리, 번역, 쉬운 설명, 질문에 답하기</td><td>결과지 발급</td><td><span class="tag mvp">초기 버전</span></td></tr>
+        <tr><th>10. 상담, 치료</th><td>이상 있으면 상담, 재검, 치료</td><td>상담, 재검, 치료 병원 연결과 재방문 예약</td><td></td><td><span class="tag later">v2</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="mvp">초기 버전에 만들 것</h2>
+    <p>외국인 관광 프로젝트는 지금 앱과 따로 떼서 새 앱으로 만들어요. 예약 흐름(요청 → 병원이 날짜 확정)은 임직원 예약과 같게 해요.</p>
+    <div class="cards">
+      <div class="card"><div class="t">지수가 쓰는 앱</div>
+        <ul>
+          <li>AI와 대화하는 화면
+            <ul><li>화면 UI: 한국어, 영어</li><li>AI 대화: 다국어 지원 (사용자가 입력한 언어로 응답)</li></ul></li>
+          <li>건강 질문 (AI가 추천에 쓸 정보를 물어봐요)</li>
+          <li>AI 추천: 패키지, 가격, 병원 비교와 날짜 추천</li>
+          <li>"예약해 줘" 한마디로 예약</li>
+          <li>내 예약 진행 상황: 예약 요청 → 확정 → 검진 완료 → 결과 도착</li>
+          <li>출국 전 안내와 전날 알림</li>
+          <li>문진표 미리 쓰기: 병원 문진표 질문에 영어로 답하면 한국어 양식으로 채워 병원에 보내기</li>
+          <li>문진표 사진 번역: 병원이 따로 준 종이를 찍어 올리면 질문을 번역 (예비)</li>
+          <li>문의하기: 앱 사용 문의는 우리 직원이 답해요</li>
+          <li>검진 결과: AI 번역, 쉬운 설명, 질문하기, 원본 내려받기 (설명 범위는 <a href="../research/ai-explain-law.html#apply">AI 설명과 법</a>)</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">병원 관리 화면</div>
+        <ul>
+          <li>예약 요청 보기, 날짜 골라 확정하기</li>
+          <li>미리 써 온 문진표 출력하기</li>
+          <li>결과지 보내기</li>
+        </ul>
+        <div class="t" style="margin-top:18px">우리 직원이 쓰는 화면</div>
+        <ul>
+          <li>패키지, 병원 정보 관리 (AI가 추천할 때 쓰는 자료)</li>
+          <li>병원별 문진표 양식 넣기 (AI가 이 질문으로 물어봐요)</li>
+          <li>병원에서 받은 결과지 올리기 (표준 데이터로 정리돼요)</li>
+          <li>예약 목록 보기 (병원 답이 늦은 예약 표시)</li>
+          <li>문의 답하기</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="screens">화면 목록</h2>
+    <p>디자인과 개발에 넘길 화면 단위예요. 이름은 임시예요. 화면 흐름, AI 질문, 추천 기준은 <a href="features.html">기능 정의</a>에 있어요.</p>
+    <div class="svc">
+      <div class="card"><div class="t">지수가 쓰는 앱</div>
+        <div class="chips"><span>1 시작, 가입</span><span>2 건강 질문</span><span>3 추천 결과</span><span>4 AI 대화</span><span>5 예약 상태</span><span>6 문진표 미리 쓰기</span><span>7 출국 전 안내, 병원 가는 길</span><span>8 검진 결과</span><span>9 내 정보, 동의 관리</span><span>10 문의하기</span></div></div>
+      <div class="card"><div class="t">병원 관리 화면</div>
+        <div class="chips"><span>1 예약 요청 목록</span><span>2 날짜 확정</span><span>3 문진표 출력</span><span>4 결과지 보내기</span></div></div>
+      <div class="card"><div class="t">우리 직원이 쓰는 화면</div>
+        <div class="chips"><span>1 병원, 패키지 관리</span><span>2 병원별 문진표 양식</span><span>3 결과지 올리기</span><span>4 예약 목록</span><span>5 문의 답하기</span></div></div>
+    </div>
+
+    <h2 id="exceptions">일이 꼬일 때</h2>
+    <p>위 이야기는 모든 게 잘될 때예요. 꼬일 때는 이렇게 하자고 제안해요.</p>
+    <div class="tbl">
+    <table style="min-width:760px">
+      <thead><tr><th>상황</th><th>어떻게 해요 (제안)</th><th>누가</th></tr></thead>
+      <tbody>
+        <tr><th>병원이 희망 날짜를 다 거절해요</th><td>걸어 둔 결제 승인이 풀려요. AI가 다른 날짜나 비슷한 병원을 다시 추천해요</td><td><span class="who ai">AI</span></td></tr>
+        <tr><th>병원이 답을 안 해요</th><td>정해진 시간이 지나면 우리 직원에게 알림이 가고, 직원이 병원에 확인해요</td><td><span class="who ai">AI</span> 직원</td></tr>
+        <tr><th>지수가 날짜를 바꾸거나 취소해요</th><td>앱에서 요청하면 AI가 병원에 전하고, 병원이 확인하면 알림을 보내요</td><td><span class="who ji">지수</span> <span class="who ai">AI</span> <span class="who hp">병원</span></td></tr>
+        <tr><th>지수가 검진 날 안 와요</th><td>병원과 정할 규칙이에요 (<a href="decisions.html#checklist">사업 결정 체크리스트</a>)</td><td>직원</td></tr>
+        <tr><th>병원 문진표 양식이 아직 앱에 없어요</th><td>검진 날 종이를 사진 찍어 올리면 AI가 질문을 번역해요</td><td><span class="who ai">AI</span></td></tr>
+        <tr><th>결과가 늦어져요</th><td>AI가 "병원에서 결과를 준비 중이에요"라고 알려 주고, 오래 걸리면 직원이 병원에 확인해요</td><td><span class="who ai">AI</span> 직원</td></tr>
+        <tr><th>AI가 답하지 못해요</th><td>건강 질문은 검진 병원이나 의사와 상담하라고 안내해요. 앱 사용 문의는 문의하기로 우리 직원이 답해요</td><td><span class="who ai">AI</span> 직원</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="measure">잘됐는지 볼 것</h2>
+    <p>초기 버전을 내놓고 볼 숫자예요. 목표 숫자는 팀이 정해요.</p>
+    <div class="flow wrap">
+      <div class="step"><div class="q">설치</div><div class="t">건강 질문까지 끝낸 비율</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">추천</div><div class="t">"예약해 줘"까지 간 비율</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">예약</div><div class="t">병원이 확정한 비율, 걸린 시간</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">문진표</div><div class="t">미리 쓰기를 끝낸 비율</div></div><span class="arrow"></span>
+      <div class="step hi"><div class="q">결과</div><div class="t">결과 설명을 연 비율, AI에게 한 질문 수</div></div><span class="arrow"></span>
+      <div class="step"><div class="q">다음</div><div class="t">추천 점수, 다시 쓰겠다는 비율</div></div>
+    </div>
+
+    <h2 id="excluded">일부러 뺀 것</h2>
+    <div class="tbl">
+    <table>
+      <thead><tr><th>뺀 것</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><th>비행기표, 숙소 판매</th><td>여행사 일이에요. 안내만 해요.</td></tr>
+        <tr><th>검진 뒤 치료 연결</th><td>결과는 보통 집에 돌아간 뒤에 나와서, 치료는 한국에 다시 와야 해요. 진료과와 의사를 골라야 하고 비용도 미리 알 수 없어서, 검진 예약과 방식이 달라요. v2에서 해요. (<a href="decisions.html#d2">사업 결정 2번</a>)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+  </main>
+</div>
+<script src="doc.js"></script>
+</body>
+</html>

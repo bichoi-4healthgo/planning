@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포헬스 기획</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --primary:#7064e7; --primary-bg:#f1f0fd;
+    --font-01:#25252c; --font-02:#50505c; --font-03:#76767c;
+    --bg:#f7f7fb; --stroke:#e5e5ec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--font-01); font:16px/1.7 "Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:880px; margin:0 auto; padding:80px 24px; }
+  h1 { margin:0; font-size:32px; letter-spacing:-.02em; }
+  .lead { margin:8px 0 40px; color:var(--font-03); font-size:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .card { display:flex; flex-direction:column; padding:28px; border:1px solid var(--stroke); border-radius:16px; background:#fff; transition:border-color .15s, box-shadow .15s; }
+  .card:hover { border-color:var(--primary); box-shadow:0 8px 24px rgba(112,100,231,.12); }
+  .tag { align-self:flex-start; padding:2px 10px; border-radius:100px; background:var(--primary-bg); color:var(--primary); font-size:13px; font-weight:600; }
+  .card h2 { margin:14px 0 6px; font-size:22px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--font-02); font-size:15px; }
+  .go { margin-top:auto; padding-top:24px; color:var(--primary); font-size:15px; font-weight:600; }
+  .sub { margin-top:14px; padding-top:14px; border-top:1px solid var(--stroke); display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px; color:var(--font-03); }
+  .sub a:hover { color:var(--primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>포헬스 기획</h1>
+  <p class="lead">보고 싶은 프로젝트를 선택하세요.</p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">HMS</span>
+      <h2>HMS 화면설계서</h2>
+      <p>메뉴별 화면설계서와 버전 관리, 리포트 화면 기획이 있어요.</p>
+      <a class="go" href="hms/planning/index.html">열기 →</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">Care Trip</span>
+      <h2>Care Trip 기획</h2>
+      <p>외국인 건강검진 의료관광 서비스의 사업 결정, 환자 여정, 리서치, 인터뷰 폼이 있어요.</p>
+      <a class="go" href="care-trip/planning/common/decisions.html">열기 →</a>
+      <div class="sub">
+        <a href="care-trip/planning/common/decisions.html">사업 결정</a>
+        <a href="care-trip/planning/common/journey.html">환자 여정, MVP</a>
+        <a href="care-trip/planning/research/ai-assistant-apps.html">리서치</a>
+        <a href="care-trip/planning/research/airport-medical.html">공항 의료시설</a>
+        <a href="care-trip/planning/research/interview-form.html">인터뷰 폼</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
