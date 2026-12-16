@@ -88,4 +88,10 @@ window.PLANNING_MENUS = [
       { version: 'V0.1', date: '2026-10-26', desc: '최초 작성 (HMS-FH-01, HMS-FH-02, HMS-FH-03)', author: '박나연', reviewer: '', file: 'menu/company-report/v0.1.html' },
     ],
   },
+  {
+    group: '포헬스', name: '계약서 조회', slug: 'contract', screens: ['HMS-FH-04', 'HMS-FH-05', 'HMS-FH-06'],
+    versions: [
+      { version: 'V0.1', date: '2026-12-16', desc: '최초 작성 (HMS-FH-04, HMS-FH-05, HMS-FH-06)', author: '박나연', reviewer: '', file: 'menu/contract/v0.1.html' },
+    ],
+  },
 ];
