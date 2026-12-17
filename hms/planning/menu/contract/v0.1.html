@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>계약서 조회 V0.1 | 쏙케어 HMS 화면계획서</title>
+    <link rel="stylesheet" href="../../css/reset/variables.css">
+    <link rel="stylesheet" href="../../css/reset/reset.css">
+    <link rel="stylesheet" href="../../css/planning.css">
+</head>
+<body>
+<div class="pl" data-menu-slug="contract" data-version="V0.1">
+
+    <!-- ===== 목차 : 메뉴 정보 + 이 버전의 화면 (js/planning.js) ===== -->
+    <aside class="pl-toc">
+        <a class="pl-toc-back" href="../../index.html#contract">← 계약서 조회 버전 목록</a>
+        <p class="pl-toc-sub">포헬스</p>
+        <p class="pl-toc-tit">계약서 조회</p>
+        <p class="pl-ver-badge" data-doc="version-badge"></p>
+        <nav id="pl-toc-list"></nav>
+    </aside>
+
+    <main class="pl-main">
+        <!-- ===================================================================
+             HMS-FH-04 계약서 조회
+             =================================================================== -->
+        <section class="pl-screen" id="hms-fh-04"  data-name="계약서 조회" data-code="HMS-FH-04">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">계약서 조회</td><th>Screen ID</th><td>HMS-FH-04</td><th>Date</th><td>2026-12-16</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 포헬스 > 계약서 조회</td><th>Related ID</th><td>HMS-FH-05, HMS-FH-06</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-app" data-menu="계약서 조회">
+                        <div class="wf-main">
+                            <div class="wf-body">
+                                <div class="wf-row">
+                                    <span class="wf-mk">1</span>
+                                    <span class="wf-sel">기업 선택</span><span class="wf-sel">2026</span><span class="wf-input">📅 시작일 ~ 종료일</span><span class="wf-sel">문서 종류 전체</span><span class="wf-sel">선택</span>
+                                    <span class="wf-input is-search">검색어 입력</span><span class="wf-btn is-primary">검색</span><span class="wf-sel">10</span>
+                                </div>
+                                <div class="wf-box">
+                                    <div class="wf-row"><span class="wf-mk">2</span><span class="wf-t is-strong">전체 10건</span></div>
+                                    <div class="wf-table" data-rows="4" style="margin-top:8px">
+                                        <span class="wf-mk">3</span>
+                                        <span class="wf-th">기업코드</span><span class="wf-th">기업명</span><span class="wf-th">문서 종류</span><span class="wf-th">계약일</span><span class="wf-th">메모</span><span class="wf-th">파일</span>
+                                        <span>56</span><span>(주)현대프라퍼티</span><span>계약서</span><span>2026-05-19</span><span style="position:relative;overflow:visible"><span class="wf-mk">4</span>원본 서류 2부 보관</span><span style="position:relative;overflow:visible"><span class="wf-mk">5</span><span class="wf-btn">⤓ 다운로드</span></span>
+                                        <span>630</span><span>축산물품질평가원</span><span>계약서</span><span>2026-05-01</span><span style="color:var(--font-05)">메모 작성</span><span><span class="wf-btn">⤓ 다운로드</span></span>
+                                    </div>
+                                    <div class="wf-row" style="justify-content:center;margin-top:8px"><span class="wf-mk">6</span><span class="wf-ico">‹</span><span class="wf-ico">1</span><span class="wf-ico">2</span><span class="wf-ico">›</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>필터 줄</b> 기업 선택(단일, 기업명 검색), 연도, 계약일 기간(시작일 ~ 종료일, 기본값 오늘), 문서 종류, 검색 조건(기업명, 기업코드) + 검색어, 페이지 수(10/30/50/100)</p></li>
+                        <li><span class="sd-no">2</span><p><b>건수</b> 조회된 전체 계약서 건수</p></li>
+                        <li><span class="sd-no">3</span><p><b>계약서 표</b> 기업코드, 기업명, 문서 종류, 계약일, 메모, 파일. 기업코드, 기업명, 문서 종류, 계약일은 파일명에서 가져옴(계약날짜 YYMMDD). 기본 정렬은 계약일 최신순 → 같은 날은 기업명 가나다순("(주)" 제외) → 같은 기업은 문서 종류 순서(계약서, 개인정보 처리 위탁 계약서, 개인정보 처리 위탁 협약서, 개인(신용)정보 처리 부속약정서(위탁), 인권존중실천계약 서약서). 행 클릭 시 파일 미리보기(HMS-FH-05). 결과 없을 때 느낌표 아이콘 + "조회된 계약서가 없어요"</p></li>
+                        <li><span class="sd-no">4</span><p><b>메모 칸</b> 메모 없으면 "메모 작성" 표시. 칸 클릭 시 메모 작성 팝업(HMS-FH-06)</p></li>
+                        <li><span class="sd-no">5</span><p><b>다운로드</b> 계약서 파일 다운로드. 전달받은 파일명 그대로 저장(<code class="pl-code">{기업코드}_{기업명}_{문서종류}_{계약날짜}</code>)</p></li>
+                        <li><span class="sd-no">6</span><p><b>페이지네이션</b> 이전/다음 + 페이지 번호</p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>기업별 계약서, 위탁 계약서, 협약서 등 계약 문서를 조회하고 메모로 보관 상태를 기록</p>
+                        <p>포헬스 관리자만 보이는 메뉴(포헬스 > 기업보고서 아래). 메뉴 자체가 포헬스 관리자 전용이라 메모 수정 권한은 따로 나누지 않음</p>
+                        <p>퍼블 파일 : <code class="pl-code">/company/contract.html</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             HMS-FH-05 파일 미리보기 팝업
+             =================================================================== -->
+        <section class="pl-screen" id="hms-fh-05"  data-name="파일 미리보기 팝업" data-code="HMS-FH-05">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">파일 미리보기 팝업</td><th>Screen ID</th><td>HMS-FH-05</td><th>Date</th><td>2026-12-16</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 포헬스 > 계약서 조회 > 파일 미리보기</td><th>Related ID</th><td>HMS-FH-04</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-dim">
+                        <div class="wf-modal" style="max-width:640px;margin:0 auto">
+                            <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">1</span><span class="wf-h">파일 미리보기</span></span><span class="wf-ico">✕</span></div>
+                            <div class="wf-col"><span class="wf-mk">2</span><b class="wf-t is-strong">현대엘리베이터</b><span class="wf-t">계약서 • 2026-01-28</span></div>
+                            <div class="wf-box" style="background:var(--bg-02)"><span class="wf-mk">3</span><div class="wf-chart wf-grow" style="min-height:220px">계약서 PDF (iframe)</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>헤더</b> 제목 "파일 미리보기", 닫기(X, 바깥 영역 클릭, ESC)</p></li>
+                        <li><span class="sd-no">2</span><p><b>대상 문서</b> 기업명, 문서 종류, 계약일</p></li>
+                        <li><span class="sd-no">3</span><p><b>미리보기</b> 계약서 PDF를 iframe으로 표시</p></li>
+                        <li><span class="sd-no">4</span><p></p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>표의 행을 눌러 계약서 PDF를 화면 안에서 바로 확인</p>
+                        <p>브라우저 PDF 뷰어는 저장, 인쇄 버튼이 있어 조회 전용으로 막을지 확인 필요</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================================
+             HMS-FH-06 메모 작성 팝업
+             =================================================================== -->
+        <section class="pl-screen" id="hms-fh-06"  data-name="메모 작성 팝업" data-code="HMS-FH-06">
+            <div class="sd">
+                <table class="sd-head">
+                    <tr><th>Page Title</th><td class="is-title">메모 작성 팝업</td><th>Screen ID</th><td>HMS-FH-06</td><th>Date</th><td>2026-12-16</td></tr>
+                    <tr><th>Screen Path</th><td>HOME > 포헬스 > 계약서 조회 > 메모 작성</td><th>Related ID</th><td>HMS-FH-04</td><th>Author</th><td>박나연</td></tr>
+                </table>
+                <div class="sd-side-tit">Description</div>
+                <div class="sd-wf">
+                    <div class="wf-dim">
+                        <div class="wf-modal" style="max-width:420px;margin:0 auto">
+                            <div class="wf-row is-between"><span class="wf-row"><span class="wf-mk">1</span><span class="wf-h">메모</span></span><span class="wf-ico">✕</span></div>
+                            <div class="wf-col"><span class="wf-mk">2</span><b class="wf-t is-strong">현대엘리베이터</b><span class="wf-t">계약서 • 2026-01-28</span></div>
+                            <div class="wf-col"><span class="wf-mk">3</span><span class="wf-t">메모 내용</span><span class="wf-input" style="height:56px">메모를 입력해 주세요</span><span class="wf-t" style="align-self:flex-end">0/100</span></div>
+                            <div class="wf-row is-end"><span class="wf-mk">4</span><span class="wf-btn is-primary">저장</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sd-side">
+                    <ol class="sd-desc">
+                        <li><span class="sd-no">1</span><p><b>헤더</b> 제목 "메모", 닫기(X, 바깥 영역 클릭, ESC). 닫으면 누른 메모 칸으로 포커스 복귀</p></li>
+                        <li><span class="sd-no">2</span><p><b>대상 문서</b> 파일 미리보기와 같음. 기업명, 문서 종류, 계약일</p></li>
+                        <li><span class="sd-no">3</span><p><b>메모 입력</b> 라벨 "메모 내용", 입력창(최대 100자), 글자 수. 기존 메모가 있으면 채워서 열림</p></li>
+                        <li><span class="sd-no">4</span><p><b>저장</b> 누른 칸에 메모 반영 후 닫기. 비우고 저장하면 "메모 작성"으로 돌아감</p></li>
+                        <li><span class="sd-no">5</span><p></p></li>
+                        <li><span class="sd-no">6</span><p></p></li>
+                        <li><span class="sd-no">7</span><p></p></li>
+                        <li><span class="sd-no">8</span><p></p></li>
+                        <li><span class="sd-no">9</span><p></p></li>
+                    </ol>
+                    <div class="sd-cp-tit">Check Point</div>
+                    <div class="sd-cp">
+                        <p>계약서별 보관 상태, 갱신 예정 등을 짧게 기록</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../../js/versions.js"></script>
+<script src="../../js/planning.js"></script>
+</body>
+</html>
