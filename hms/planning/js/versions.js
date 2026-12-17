@@ -7,10 +7,11 @@
 window.PLANNING_MENUS = [
   {
     // 공통 정책 : 여러 메뉴에 같이 적용되는 규칙 (common: true → 와이어프레임 왼쪽 메뉴에는 안 나옴)
-    group: '공통', name: '공통 정책', slug: 'common', common: true, screens: ['HMS-CM-01', 'HMS-CM-02', 'HMS-CM-03', 'HMS-CM-04', 'HMS-CM-05', 'HMS-CM-06', 'HMS-CM-07'],
+    group: '공통', name: '공통 정책', slug: 'common', common: true, screens: ['HMS-CM-01', 'HMS-CM-08', 'HMS-CM-02', 'HMS-CM-03', 'HMS-CM-04', 'HMS-CM-05', 'HMS-CM-06', 'HMS-CM-07'],
     versions: [
       { version: 'V0.1', date: '2026-10-29', desc: '최초 작성 (엑셀 다운로드, 알림/팝업, 빈 상태/오류, 개인정보 표시, 검색)', author: '박나연', reviewer: '', file: 'menu/common/v0.1.html' },
       { version: 'V0.2', date: '2026-12-10', desc: '리포트 정책 추가 (HMS-CM-06 리포트 제공 기준, 이전 연도 미리보기 얼럿, HMS-CM-07 리포트 미리보기 팝업)', author: '박나연', reviewer: '', file: 'menu/common/v0.2.html' },
+      { version: 'V0.3', date: '2026-12-16', desc: '엑셀 파일 암호 추가 (HMS-CM-08 다운로드 후 암호 표시, 복사)', author: '박나연', reviewer: '', file: 'menu/common/v0.3.html' },
     ],
   },
   {
