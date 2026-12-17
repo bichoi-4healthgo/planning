@@ -61,3 +61,5 @@ desktop.ini
 # 매뉴얼 (이번 프로젝트 범위 아님, 추후 프로젝트로 검토)
 hms/planning/manual/
 hms/planning/planning/manual/
+
+**/tmp/
