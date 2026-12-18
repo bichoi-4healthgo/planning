@@ -6,6 +6,10 @@
 <title>비슷한 서비스 리서치</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../common/doc.css">
+<style>
+  .review-links { display:flex; flex-wrap:wrap; gap:6px; }
+  .review-links .btn { padding:5px 10px; border-radius:7px; font-size:13px; }
+</style>
 </head>
 <body>
 <header class="top">
@@ -26,6 +30,7 @@
     <a href="#list">서비스 비교</a>
     <a href="#hospitals">병원이 직접 하는 것</a>
     <a href="#vs">우리와 비교</a>
+    <a href="#reviews">공개 이용 후기</a>
     <a href="#todo">더 확인할 것</a>
     <a href="#sources">출처</a>
   </aside>
@@ -92,7 +97,7 @@
           <th>트립닥<br><small>TripDoc</small></th>
           <td>병원(입점), 외국인 의료관광객</td>
           <td>병원이 상품을 올리는 플랫폼. 구글 검색, 지도에서 바로 예약. 병원은 입점비, 수수료 0원</td>
-          <td>앱 설치 없이 다국어 예약 페이지로 예약</td>
+          <td>앱 설치 없이 다국어 웹에서 예약 가능. iOS·Android 앱도 제공</td>
           <td class="blank">안 나옴</td>
           <td>상담을 AI가 실시간 통역, 번역</td>
         </tr>
@@ -107,6 +112,14 @@
     <table>
       <thead><tr><th></th><th>크리에이트립</th><th>스캔포스트<small>메디체크</small></th><th>K메디칼투어</th><th>MTK</th><th>트립닥</th><th class="us">우리<small>쏙케어</small></th></tr></thead>
       <tbody>
+        <tr><th scope="row">이용 형태</th>
+          <td><a href="https://creatrip.com/en/spot/14721" target="_blank" rel="noopener noreferrer">웹</a> + 앱<br><a href="https://apps.apple.com/us/app/creatrip-korea-travel-app/id1221245620" target="_blank" rel="noopener noreferrer">iOS</a> · <a href="https://play.google.com/store/apps/details?id=com.creatrip" target="_blank" rel="noopener noreferrer">Android</a></td>
+          <td><a href="https://scanpost.kr/" target="_blank" rel="noopener noreferrer">웹</a><br><small>전용 앱 미확인</small></td>
+          <td><a href="https://www.kmedicaltours.com/contact/" target="_blank" rel="noopener noreferrer">웹</a><br><small>전용 앱 미확인</small></td>
+          <td><a href="https://medicaltravelkorea.com/en" target="_blank" rel="noopener noreferrer">웹</a> + 앱<br><a href="https://apps.apple.com/kr/app/medical-travel-korea/id6743517676" target="_blank" rel="noopener noreferrer">iOS</a> · <a href="https://play.google.com/store/apps/details?id=com.medical.redtable" target="_blank" rel="noopener noreferrer">Android</a></td>
+          <td><a href="https://tripdoc.kr/ko/organizations" target="_blank" rel="noopener noreferrer">웹</a> + 앱<br><a href="https://apps.apple.com/kr/app/id6751489348" target="_blank" rel="noopener noreferrer">iOS</a> · <a href="https://play.google.com/store/apps/details?id=com.tripdoc.app" target="_blank" rel="noopener noreferrer">Android</a></td>
+          <td class="us">앱 (기획)</td>
+        </tr>
         <tr><th>상담하는 쪽</th><td>사람 (왓츠앱)</td><td>사람 (카카오톡)</td><td>사람 (원격 상담)</td><td>사람 (통역 상담)</td><td>AI 통역</td><td class="us">AI</td></tr>
         <tr><th>병원, 패키지 비교</th><td><span class="mk y">함</span></td><td><span class="mk p">패키지 3종</span></td><td><span class="mk p">병원 20여 곳</span></td><td><span class="mk y">함</span></td><td><span class="mk p">병원별 상품</span></td><td class="us"><span class="mk y">함</span></td></tr>
         <tr><th>AI가 골라 추천</th><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td><span class="mk n">안 나옴</span></td><td class="us"><span class="mk y">함</span></td></tr>
@@ -122,7 +135,7 @@
     <h3 id="services">서비스별로 보기</h3>
     <div class="svc">
       <div class="card"><div class="t">크리에이트립</div><div class="who">한국에 오는 외국인 여행객</div>
-        <div class="one">여행 앱 안에서 검진 패키지를 파는 곳</div>
+        <div class="one">여행 웹과 앱을 운영하고 웹에서 검진 패키지도 예약할 수 있어요</div>
         <div class="chips"><span>KMI, IMC, 광동병원 파트너</span><span>예약금 2만 원</span><span>확정 1~2 영업일</span><span>영어 결과지 1~3주</span></div></div>
       <div class="card"><div class="t">메디체크 스캔포스트</div><div class="who">재외동포, 한국에 오는 외국인</div>
         <div class="one">한국건강관리협회와 손잡은 검진 패키지</div>
@@ -136,6 +149,21 @@
       <div class="card"><div class="t">트립닥</div><div class="who">병원(입점), 외국인 의료관광객</div>
         <div class="one">병원이 상품을 올리고 외국인이 바로 예약</div>
         <div class="chips"><span>구글 지도에서 예약</span><span>병원 수수료 0원</span><span>AI 실시간 통역</span></div></div>
+    </div>
+
+    <h2 id="reviews">공개 이용 후기</h2>
+    <p>2026년 12월 18일 확인. 블로그·영상·커뮤니티에서 이용 경험이 확인되는 글을 찾아봤어요. 업체가 자체 게시한 사례와 제휴 링크가 있는 글에는 출처 성격을 표시했어요.</p>
+    <div class="tbl">
+    <table style="min-width:760px">
+      <thead><tr><th>서비스</th><th>후기 내용</th><th>후기 유형과 출처</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">크리에이트립</th><td>Reddit 이용자는 크리에이트립을 통해 광동병원에서 검진을 받았고 전담 영어 통역이 있었다고 했어요. 여행 일정이 짧아 대장내시경을 뺐고, 검진에는 항목에 따라 3~4시간이 걸렸다고 했어요. Winnie Wong도 크리에이트립을 통한 광동병원 검진을 여행 브이로그에 담았어요. Travel Stained는 KMI 서울 검진 현장과 비용을 직접 경험한 블로그 글로, 크리에이트립 제휴 링크를 포함해요. 글쓴이 본인의 예약 경로는 확인되지 않았어요. 2026년 12월 15일 다른 Reddit 이용자는 크리에이트립을 통해 KMI 검진을 예약했고 검진에 약 4시간이 걸렸다고 적었어요. 원글이 삭제된 스레드에 남은 댓글이에요.</td><td><div class="review-links"><a class="btn" href="https://www.reddit.com/r/KoreaTravelBeauty/comments/1xt9zf5/i_want_my_hand_held_through_a_full_medicalbeauty/" target="_blank" rel="noopener noreferrer">Reddit 광동병원 후기</a> <a class="btn" href="https://www.youtube.com/watch?v=EmI4vJmtsYs" target="_blank" rel="noopener noreferrer">유튜브 브이로그 후기</a> <a class="btn" href="https://travel-stained.com/medical-check-up-in-korea-for-foreigners-kmi-seoul/" target="_blank" rel="noopener noreferrer">블로그 KMI 후기</a> <a class="btn" href="https://www.reddit.com/r/koreatravel/comments/1yln6pq/removed/" target="_blank" rel="noopener noreferrer">Reddit KMI 후기</a></div></td></tr>
+        <tr><th scope="row">메디체크 스캔포스트</th><td>스캔포스트로 예약하고 검진받은 과정을 적은 공개 후기는 확인하지 못했어요. 공식 웹의 별점은 검진센터별로 표시되며, 예약 서비스에 대한 평가인지는 확인되지 않아요.</td><td><div class="review-links"><a class="btn" href="https://scanpost.kr/" target="_blank" rel="noopener noreferrer">공식 검진센터 목록</a></div></td></tr>
+        <tr><th scope="row">K메디칼투어</th><td>한 이용자는 한국 방문 일정에 맞춰 연세대 검진을 준비하는 데 상담이 도움이 됐다고 했어요. 다른 이용자는 검진 뒤 필요한 안내와 상담이 도움이 됐다고 했어요.</td><td>업체가 자체 게시한 검진 사례 두 건. 독립 후기는 확인하지 못했어요.<div class="review-links"><a class="btn" href="https://www.kmedicaltours.com/" target="_blank" rel="noopener noreferrer">공식 사이트 이용 후기</a></div></td></tr>
+        <tr><th scope="row">MTK</th><td>블로그·SNS·커뮤니티에서 MTK를 통한 예약이나 검진 경험을 직접 적은 공개 후기는 확인하지 못했어요. 검색에서 찾은 미국톡 게시물은 서비스 홍보 글이에요.</td><td><div class="review-links"><a class="btn" href="https://www.usatalk.net/advertise/?mod=document&amp;uid=3128" target="_blank" rel="noopener noreferrer">미국톡 홍보 글</a></div></td></tr>
+        <tr><th scope="row">트립닥</th><td>외부 검진 후기는 확인되지 않았어요. 한국 App Store에는 병원과 숙박 정보를 함께 보기 편하고, 번역과 병원 찾기를 한 앱에서 할 수 있어 편했다는 후기가 있어요.</td><td>앱 이용 후기.<div class="review-links"><a class="btn" href="https://apps.apple.com/kr/app/id6751489348" target="_blank" rel="noopener noreferrer">App Store 이용 후기</a></div></td></tr>
+      </tbody>
+    </table>
     </div>
 
     <h2 id="hospitals">병원이 직접 하는 것</h2>
@@ -209,16 +237,16 @@
 
     <h2 id="sources">출처</h2>
     <ul class="src">
-      <li><a href="https://creatrip.com/en/blog/15083" target="_blank" rel="noopener">크리에이트립, Health Checkup in Korea for Foreigners</a></li>
-      <li><a href="https://creatrip.com/en/spot/15335" target="_blank" rel="noopener">크리에이트립, KMI Gangnam Health Checkup</a></li>
-      <li><a href="https://creatrip.com/en/blog/15021" target="_blank" rel="noopener">크리에이트립, Kwangdong Hospital Checkup Review</a></li>
-      <li><a href="https://travel-stained.com/medical-check-up-in-korea-for-foreigners-kmi-seoul/" target="_blank" rel="noopener">Travel Stained, KMI Seoul 이용 후기</a> (제휴 링크가 있는 글)</li>
-      <li><a href="https://haninpost.com/archives/132892" target="_blank" rel="noopener">한인포스트, 메디체크 스캔포스트 소개 (2026.11.14, 보도자료)</a></li>
-      <li><a href="https://www.kmedicaltours.com/" target="_blank" rel="noopener">K메디칼투어 홈페이지</a></li>
-      <li><a href="https://www.usatalk.net/advertise/?mod=document&amp;uid=3128" target="_blank" rel="noopener">미국톡, MTK 홍보 글 (2026.5.6)</a></li>
-      <li><a href="https://tripdoc.kr/ko" target="_blank" rel="noopener">트립닥 홈페이지</a></li>
-      <li><a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=242" target="_blank" rel="noopener">KMI 글로벌검진 FAQ</a>, <a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=262" target="_blank" rel="noopener">결과지 언어 FAQ</a></li>
-      <li><a href="https://www.samsunghospital.com/en/health-promotion-center/screening-tips-and-info.do" target="_blank" rel="noopener">삼성서울병원 건강증진센터, Screening Tips &amp; Information</a></li>
+      <li><a href="https://creatrip.com/en/blog/15083" target="_blank" rel="noopener noreferrer">크리에이트립, Health Checkup in Korea for Foreigners</a></li>
+      <li><a href="https://creatrip.com/en/spot/15335" target="_blank" rel="noopener noreferrer">크리에이트립, KMI Gangnam Health Checkup</a></li>
+      <li><a href="https://creatrip.com/en/blog/15021" target="_blank" rel="noopener noreferrer">크리에이트립, Kwangdong Hospital Checkup Review</a></li>
+      <li><a href="https://travel-stained.com/medical-check-up-in-korea-for-foreigners-kmi-seoul/" target="_blank" rel="noopener noreferrer">Travel Stained, KMI Seoul 이용 후기</a> (제휴 링크가 있는 글)</li>
+      <li><a href="https://haninpost.com/archives/132892" target="_blank" rel="noopener noreferrer">한인포스트, 메디체크 스캔포스트 소개 (2026.11.14, 보도자료)</a></li>
+      <li><a href="https://www.kmedicaltours.com/" target="_blank" rel="noopener noreferrer">K메디칼투어 홈페이지</a></li>
+      <li><a href="https://www.usatalk.net/advertise/?mod=document&amp;uid=3128" target="_blank" rel="noopener noreferrer">미국톡, MTK 홍보 글 (2026.5.6)</a></li>
+      <li><a href="https://tripdoc.kr/ko" target="_blank" rel="noopener noreferrer">트립닥 홈페이지</a></li>
+      <li><a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=242" target="_blank" rel="noopener noreferrer">KMI 글로벌검진 FAQ</a>, <a href="https://global.kmi.or.kr/introduce/KmiNewFAQ_detail?IDX=262" target="_blank" rel="noopener noreferrer">결과지 언어 FAQ</a></li>
+      <li><a href="https://www.samsunghospital.com/en/health-promotion-center/screening-tips-and-info.do" target="_blank" rel="noopener noreferrer">삼성서울병원 건강증진센터, Screening Tips &amp; Information</a></li>
     </ul>
   </main>
 </div>
