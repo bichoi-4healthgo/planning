@@ -15,6 +15,7 @@
     <a href="journey.html">환자 여정, MVP</a>
     <a class="on" href="features.html">기능 정의</a>
     <a href="../research/competitors.html">리서치</a>
+    <a href="summary.html">한 장 정리</a>
     <a href="../research/interview-form.html">인터뷰 폼</a>
   </nav>
 </header>
@@ -24,7 +25,7 @@
     <h4>기능 정의</h4>
     <a href="#reuse" class="on">새 앱으로 만들어요</a>
     <a href="#diff">외국인이라 달라지는 것</a>
-    <a href="#signup">가입할 때 받는 것</a>
+    <a href="#signup">가입은 SNS 로그인</a>
     <a href="#questions">AI가 묻는 건강 질문</a>
     <a href="#recommend">AI 추천 기준</a>
     <a href="#flow">앱 화면 흐름</a>
@@ -49,9 +50,10 @@
       </div>
       <div class="card"><div class="t">새로 만들어요 <span class="tag mvp">초기 버전</span></div>
         <ul>
-          <li>외국인 가입 (주민번호 없이)</li>
+          <li>SNS 로그인 가입 (구글, 애플 등)</li>
           <li>AI 대화, 건강 질문, AI 추천</li>
           <li>문진표 미리 쓰기</li>
+          <li>AI 실시간 통역 (검진 날 병원 접수, 상담)</li>
           <li>병원 관리 화면: 예약 요청 보기, 날짜 확정, 문진표 출력, 결과지 보내기</li>
           <li>직원 화면: 병원과 패키지 관리, 문진표 양식, 예약 목록, 문의 답하기</li>
           <li>출국 전 안내, 해외 알림</li>
@@ -67,8 +69,8 @@
     <table style="min-width:820px">
       <thead><tr><th>항목</th><th>외국인이라 다른 점</th><th>새로 만들 것</th></tr></thead>
       <tbody>
-        <tr><th>가입, 본인 확인</th><td>주민번호가 없는 사람이 많아요</td><td>생년월일, 성별, 국적만 받아요. 여권 번호는 받지 않고, 검진 날 병원에서 여권 원본으로 확인해요 (<a href="#signup">아래</a>)</td></tr>
-        <tr><th>연락, 알림</th><td>해외 번호라 한국 문자가 안 가거나 비싸요. 시차도 있어요</td><td>앱 알림과 이메일을 기본으로 해요. 검진 예약 날짜와 시간은 한국 시간(KST)으로 표시해요</td></tr>
+        <tr><th>가입, 본인 확인</th><td>주민번호가 없는 사람이 많아요</td><td>SNS 로그인(구글, 애플 등)으로 가입해요. 생년월일, 성별은 예약할 때 받고, 여권 번호는 받지 않아요. 검진 날 병원에서 여권 원본으로 확인해요 (<a href="#signup">아래</a>)</td></tr>
+        <tr><th>연락, 알림</th><td>해외 번호라 한국 문자가 안 가거나 비싸요. 시차도 있어요</td><td>앱 알림과 이메일을 기본으로 해요. 알림은 로그인할 때 확인한 현지 시간에 맞춰 보내요. 검진 예약 날짜와 시간은 한국 시간(KST)으로 표시해요</td></tr>
         <tr><th>언어</th><td>한국어 화면을 읽기 어려워요</td><td>화면 UI는 한국어, 영어. AI 대화는 사용자가 쓴 언어로 답해요</td></tr>
         <tr><th>병원 고르기</th><td>어느 병원이 좋은지, 얼마인지 몰라요</td><td>건강 질문에 답하면 AI가 맞는 패키지 3개를 비교해 보여 줘요</td></tr>
         <tr><th>날짜</th><td>한국에 있는 기간 안에만 받을 수 있어요</td><td>머무는 날짜를 먼저 받고, 그 안에서 희망 날짜를 골라요. 병원 답이 늦으면 직원에게 알림이 가요</td></tr>
@@ -76,25 +78,46 @@
         <tr><th>앱 이용료</th><td>임직원은 회사가 내지만, 외국인은 본인이 내요</td><td>"예약해 줘"를 누를 때 카드 승인을 걸고, 병원이 확정하면 결제돼요. 거절되면 승인이 풀려요 (<a href="decisions.html#d5">사업 결정 5번</a>)</td></tr>
         <tr><th>문진표</th><td>한국어 문진표를 읽기 어려워요</td><td>앱에서 미리 답하면 AI가 한국어 양식에 채워 병원에 보내고, 병원은 병원 관리 화면에서 출력해요</td></tr>
         <tr><th>출국 전 준비</th><td>해외에서 와서 금식, 약, 서류, 가는 길을 몰라요</td><td>출국 전 안내, 전날 알림 ("여권 꼭 챙기세요"), 병원 가는 길 (지도 앱 연결)</td></tr>
+        <tr><th>병원에서 말하기</th><td>병원 직원과 말이 안 통해요 (접수, 상담, 검사 안내)</td><td>앱 안 AI 실시간 통역. 사용자가 말하면 한국어로, 병원 직원이 말하면 사용자 언어로 바로 옮겨 줘요. 통역 직원은 두지 않아요</td></tr>
         <tr><th>결과</th><td>집에 돌아간 뒤 한국어로 받아요</td><td>표준 데이터를 번역하고 쉽게 설명해요. 원본 내려받기, 해외 의사에게 보여 줄 영어 결과도 줘요</td></tr>
         <tr><th>동의</th><td>사는 나라마다 개인정보 법이 달라요</td><td>건강 정보 동의 화면, 동의 관리 화면 (<a href="../research/ai-explain-law.html#global">나라별 규칙</a>)</td></tr>
       </tbody>
     </table>
     </div>
 
-    <h3 id="signup">가입할 때 받는 것</h3>
-    <div class="rec"><div class="k">결정</div><div class="v">여권 번호는 받지 않아요. 생년월일, 성별, 국적만 받고, 검진 날 병원 접수에서 여권 원본으로 확인해요</div></div>
+    <h3 id="signup">가입은 SNS 로그인으로 해요</h3>
+    <div class="rec"><div class="k">결정</div><div class="v">가입은 SNS 로그인(구글, 애플 등)으로 해요. 로그인할 때 접속한 나라와 현지 시간대를 함께 확인해서, 알림을 현지 시간에 맞춰 보내요</div></div>
     <div class="tbl">
     <table style="min-width:720px">
       <thead><tr><th>언제</th><th>받는 것</th><th>왜</th></tr></thead>
       <tbody>
-        <tr><th>가입</th><td>이메일 (또는 구글, 애플 로그인), 영문 이름, 생년월일, 성별, 국적, 사는 나라</td><td>연락하고, 패키지를 고르는 데 필요해요. 이름은 "여권과 똑같이" 쓰게 안내해요</td></tr>
-        <tr><th>예약</th><td>희망 날짜, 연락처 (이메일 기본, 전화번호는 선택)</td><td>병원에 예약 요청을 보낼 때 이름, 생년월일, 성별과 같이 보내요</td></tr>
+        <tr><th>가입 (SNS 로그인)</th><td>구글이나 애플 계정의 이름, 이메일</td><td>따로 적을 게 없어서 바로 시작해요. 이메일은 연락에 써요</td></tr>
+        <tr><th>로그인할 때 (자동)</th><td>접속한 나라, 현지 시간대</td><td>알림을 현지 시간에 맞춰 보내요. 사는 나라에 맞는 동의 화면을 고를 때도 써요</td></tr>
+        <tr><th>예약 ("예약해 줘")</th><td>영문 이름, 생년월일, 성별, 희망 날짜, 전화번호 (선택)</td><td>병원에 예약 요청을 보낼 때 필요해요. 이름은 "여권과 똑같이" 쓰게 안내해요</td></tr>
         <tr><th>검진 날</th><td>여권 원본 (병원 접수에서 보여 줘요)</td><td>본인 확인은 병원이 직접 해요. 국가검진을 받는 사람은 외국인등록증도 가져가요</td></tr>
       </tbody>
     </table>
     </div>
-    <h3>생년월일은 이렇게 받아요</h3>
+    <ul>
+      <li><b>나라와 시간대 확인:</b> 휴대폰에 설정된 나라와 시간대를 읽어요. 위치(GPS) 권한은 묻지 않아요.</li>
+      <li><b>로그인할 때마다:</b> 다시 확인해요. 한국에 와서 앱을 열면 한국 시간으로 알림이 가요.</li>
+    </ul>
+    <div class="cards">
+      <div class="card"><div class="t">SNS 로그인으로 하는 이유</div>
+        <ul>
+          <li>비밀번호를 만들거나 이메일을 확인할 필요 없이 바로 시작해요.</li>
+          <li>가입할 때 묻는 게 없어서, 둘러보다 그만두는 사람이 줄어요.</li>
+          <li>생년월일, 성별처럼 병원에 필요한 정보는 실제로 예약할 때만 받아요.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="t">애플 로그인도 넣어요</div>
+        <ul>
+          <li>아이폰 앱에 구글 같은 다른 회사 로그인을 넣으면, 앱스토어 규칙상 애플 로그인 같은 방식도 같이 넣어야 해요.</li>
+          <li>애플 로그인은 이메일을 가려서 줄 수 있어요. 연락은 앱 알림을 기본으로 해요.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>생년월일은 이렇게 받아요 (예약할 때)</h3>
     <p>나라마다 날짜를 쓰는 순서가 달라요. 같은 "01/02/1990"도 미국 사람은 1월 2일, 영국이나 유럽 사람은 2월 1일로 읽어요.</p>
     <div class="tbl">
     <table style="min-width:520px">
@@ -110,7 +133,7 @@
     <ul>
       <li><b>화면:</b> 숫자를 직접 치지 않고 날짜를 골라요. 월은 글자로 보여 줘요 (Jan, Feb). 순서를 헷갈릴 일이 없어요.</li>
       <li><b>저장:</b> 국제 표준인 연도-월-일(1990-01-15)로 저장해요. 주민번호 앞자리처럼 연도를 두 자리로 줄이지 않아요.</li>
-      <li><b>병원에 보낼 때:</b> 생년월일, 성별, 국적을 그대로 보내요. 병원 관리 화면도 새로 만들어서, 주민번호 형식으로 바꿀 필요가 없어요.</li>
+      <li><b>병원에 보낼 때:</b> 생년월일, 성별을 그대로 보내요. 병원 관리 화면도 새로 만들어서, 주민번호 형식으로 바꿀 필요가 없어요.</li>
     </ul>
 
     <div class="cards">
@@ -188,7 +211,7 @@
     <div class="flow phases">
       <div class="phase"><div class="ph">처음</div>
         <div class="row">
-          <div class="step"><div class="q">1</div><div class="t">시작, 가입</div></div><span class="arrow"></span>
+          <div class="step"><div class="q">1</div><div class="t">시작, SNS 로그인</div></div><span class="arrow"></span>
           <div class="step"><div class="q">9</div><div class="t">건강 정보 동의</div></div><span class="arrow"></span>
           <div class="step"><div class="q">2</div><div class="t">건강 질문</div></div><span class="arrow"></span>
           <div class="step"><div class="q">3</div><div class="t">추천 결과</div></div><span class="arrow"></span>
@@ -201,6 +224,11 @@
           <div class="step"><div class="q">5</div><div class="t">예약 상태 (요청 → 확정, 결제)</div></div><span class="arrow"></span>
           <div class="step"><div class="q">6</div><div class="t">문진표 미리 쓰기</div></div><span class="arrow"></span>
           <div class="step"><div class="q">7</div><div class="t">출국 전 안내, 가는 길</div></div>
+        </div>
+      </div>
+      <div class="phase"><div class="ph">검진 날</div>
+        <div class="row">
+          <div class="step"><div class="q">11</div><div class="t">AI 실시간 통역 (접수, 상담)</div></div>
         </div>
       </div>
       <div class="phase"><div class="ph">검진 뒤</div>
@@ -231,6 +259,7 @@
       <tbody>
         <tr><th>5 예약 상태</th><td>병원이 병원 관리 화면에서 날짜를 골라 확정해요</td><td><span class="tag mvp">새로</span></td></tr>
         <tr><th>6 문진표 미리 쓰기</th><td>병원이 병원 관리 화면에서 받은 문진표를 출력해요</td><td><span class="tag mvp">새로</span></td></tr>
+        <tr><th>11 AI 실시간 통역</th><td>병원 직원이 앱에 대고 한국어로 말하면, 사용자 언어로 바로 옮겨 줘요</td><td><span class="tag mvp">새로</span></td></tr>
         <tr><th>8 검진 결과</th><td>병원 결과지가 표준 데이터로 바뀌어 앱에 들어와요</td><td><span class="tag done">있는 기술</span></td></tr>
         <tr><th>10 문의하기</th><td>직원이 답해요</td><td><span class="tag mvp">새로</span></td></tr>
       </tbody>
@@ -243,7 +272,8 @@
       <li><span><b>병원 담당:</b> 300개 병원 중 외국인 환자를 받을 수 있게 등록된 곳은 어디예요? (사업 결정 4번)</span></li>
       <li><span><b>개발:</b> 그중 결과지가 이미 표준 데이터로 바뀌는 곳은 어디예요? (사업 결정 4번)</span></li>
       <li><span><b>병원 담당:</b> 후보 병원의 빈 문진표와 패키지 정보(검사 항목, 가격)를 받을 수 있어요?</span></li>
-      <li><span><b>개발:</b> 새 앱에서 해외 번호 문자, 이메일, 앱 알림을 어떻게 보낼까요?</span></li>
+      <li><span><b>개발:</b> 새 앱에서 해외 번호 문자, 이메일, 앱 알림을 어떻게 보낼까요? 로그인할 때 읽은 현지 시간대에 맞춰 보낼 수 있어요?</span></li>
+      <li><span><b>개발:</b> 앱 안 AI 실시간 통역(사용자 말 → 한국어, 병원 직원 말 → 사용자 언어)을 초기 버전에 어떻게 만들까요? 검진에서 쓰는 의료 용어도 잘 옮기는지 봐 주세요.</span></li>
       <li><span><b>개발:</b> 앱 이용료를 카드 가승인으로 받을 수 있어요? 승인을 걸어 둘 수 있는 기간과, 앱스토어 안 결제(수수료 15~30%)로 받아야 하는지 확인해 주세요. (사업 결정 5번)</span></li>
     </ol>
   </main>
