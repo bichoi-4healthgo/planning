@@ -15,6 +15,7 @@
     <a href="journey.html">환자 여정, MVP</a>
     <a href="features.html">기능 정의</a>
     <a href="../research/competitors.html">리서치</a>
+    <a href="summary.html">한 장 정리</a>
     <a href="../research/interview-form.html">인터뷰 폼</a>
   </nav>
 </header>
@@ -60,7 +61,7 @@
     <div class="rec"><div class="k">추천</div><div class="v">캐나다와 미국에서 먼저 열어요. 화면 UI는 한국어와 영어, AI 대화는 다국어</div></div>
     <ul>
       <li>첫 출시 대상은 캐나다와 미국이에요.</li>
-      <li>통역, 픽업처럼 사람을 두는 서비스가 아니라서, 나라가 늘어도 사람을 더 둘 필요가 없어요. 나라마다 다른 건 개인정보 규칙인데, 어느 나라에도 맞는 규칙을 <a href="../research/ai-explain-law.html#global">AI 설명과 법</a>에 정해 뒀어요.</li>
+      <li>통역 직원, 픽업 기사처럼 사람을 두는 서비스가 아니라서(통역은 앱 안 AI가 해요), 나라가 늘어도 사람을 더 둘 필요가 없어요. 나라마다 다른 건 개인정보 규칙인데, 어느 나라에도 맞는 규칙을 <a href="../research/ai-explain-law.html#global">AI 설명과 법</a>에 정해 뒀어요.</li>
       <li>2025년 한국을 찾은 외국인 환자는 201만 명(실환자 기준)이에요. 미국 국적 환자는 17.3만 명(8.6%)으로 중국, 일본, 대만에 이어 4위예요. 2024년 미국 환자가 많이 이용한 진료과 중 <b>검진센터</b>는 3위였어요.
         <span class="src" style="display:block;margin-top:4px">출처: <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156757630" target="_blank" rel="noopener">보건복지부, 2025년 외국인 환자 유치실적 (2026.4.24)</a></span></li>
       <li class="chart-li" style="list-style:none;margin-left:-20px">
@@ -110,7 +111,7 @@
     <h2 id="d2"><span class="no">2</span>서비스 범위</h2>
     <div class="rec"><div class="k">추천</div><div class="v">초기 버전은 건강검진 패키지 예약과 AI 결과 설명까지만</div></div>
     <div class="cards">
-      <div class="card"><div class="t">포함</div><ul><li>검진 패키지 비교, 예약 (검진비는 병원에서 직접 결제)</li><li>출국 전 안내, 병원 가는 길과 외국인 창구 안내</li><li>문진표 앱에서 미리 쓰기, 병원은 받아서 출력</li><li>결과지 표준 데이터 정리, AI 번역, 설명</li></ul></div>
+      <div class="card"><div class="t">포함</div><ul><li>검진 패키지 비교, 예약 (검진비는 병원에서 직접 결제)</li><li>출국 전 안내, 병원 가는 길과 외국인 창구 안내</li><li>문진표 앱에서 미리 쓰기, 병원은 받아서 출력</li><li>검진 날 AI 실시간 통역 (앱 안, 통역 직원 없이)</li><li>결과지 표준 데이터 정리, AI 번역, 설명</li></ul></div>
       <div class="card"><div class="t">제외</div><ul><li>검진 뒤 치료 병원 연결: 초기 버전에는 넣지 않고 v2에서 해요<sup class="fn"><a href="#fn1" id="fnref1">[1]</a></sup><ul><li><b>결과가 나올 때 이미 집에 있어요.</b> 결과는 보통 집에 돌아간 뒤에 나와서, 치료를 받으려면 한국에 다시 와야 해요</li><li><b>예약이 완전히 달라요.</b> 검진은 패키지와 가격이 정해져 있어서, 임직원 예약과 같은 흐름(요청 → 병원 확정)으로 만들면 돼요. 치료는 진료과와 의사를 골라야 하고, 비용도 미리 알 수 없어요. 300개 병원도 검진으로 함께하는 곳이라, 치료까지 받아 주는지는 따로 확인해야 해요</li><li><b>초기 버전은 확인하는 버전이에요.</b> "외국인이 앱으로 검진을 예약하고 결과 설명을 원하나"를 먼저 확인해요</li><li><b>책임과 AI 말이 조심스러워요.</b> 치료는 검진보다 책임이 크고<sup class="fn"><a href="#fn2" id="fnref2">[2]</a></sup>, AI가 "이 치료 받으세요"처럼 말하면 문제가 돼요<sup class="fn"><a href="#fn3" id="fnref3">[3]</a></sup></li></ul></li><li>비행기표, 숙소 판매: 팔려면 여행업 등록이 따로 필요해서, 알려 주기만 해요<sup class="fn"><a href="#fn4" id="fnref4">[4]</a></sup></li></ul></div>
     </div>
     <div class="note" style="margin-top:12px"><b>비슷한 서비스</b>예약을 도와주는 곳은 많아요. 하지만 AI가 추천부터 결과 설명까지 다 하는 곳은 없었어요. 큰 병원은 영어 결과지를 주기도 해서, 우리 강점은 번역보다 <b>쉬운 설명</b>이에요. 결과지를 표준 데이터로 바꾸는 기술이 있어서, 병원이 달라도 같은 모양으로 설명할 수 있어요. (<a href="../research/competitors.html">비슷한 서비스</a>)</div>
@@ -277,7 +278,7 @@
       <li><input type="checkbox">비자 안내 문구 쓰기 (의료관광 비자 C-3-3. 비자 없이 들어오는 나라 사람은 필요 없어요)</li>
       <li><input type="checkbox">앱 이용료 환불 규칙 정하기: 확정된 뒤 취소하면 언제까지 돌려줄지 (검진비는 병원에 내서 우리가 환불하지 않아요)</li>
       <li><input type="checkbox">예약하고 안 오는 경우(노쇼), 병원과 어떻게 할지 정하기</li>
-      <li><input type="checkbox">외국인은 여권 번호 없이 생년월일, 성별, 국적으로 예약하고, 검진 날 여권 원본으로 확인하는 방식을 병원과 맞추기 (<a href="features.html#signup">기능 정의</a>)</li>
+      <li><input type="checkbox">외국인은 여권 번호 없이 영문 이름, 생년월일, 성별로 예약하고, 검진 날 여권 원본으로 확인하는 방식을 병원과 맞추기 (<a href="features.html#signup">기능 정의</a>)</li>
       <li><input type="checkbox">의료 사고나 다툼이 생기면 우리와 병원 중 누가 책임지는지 정하기</li>
       <li><input type="checkbox">AI 결과 설명이 의사의 진단처럼 보이지 않게, 어디까지 설명할지와 안내 문구 정하기 (<a href="../research/ai-explain-law.html#apply">원칙 제안</a>)</li>
       <li><input type="checkbox">네트워크 병원에서 빈 문진표 받기 (<a href="../research/checkup-forms.html#collect">물어볼 것</a>)</li>
