@@ -93,6 +93,7 @@ window.PLANNING_MENUS = [
     group: '포헬스', name: '계약서 조회', slug: 'contract', screens: ['HMS-FH-04', 'HMS-FH-05', 'HMS-FH-06'],
     versions: [
       { version: 'V0.1', date: '2026-12-16', desc: '최초 작성 (HMS-FH-04, HMS-FH-05, HMS-FH-06)', author: '박나연', reviewer: '', file: 'menu/contract/v0.1.html' },
+      { version: 'V0.2', date: '2026-12-28', desc: '유형 체크박스, 유형별 기업 수 추가, 문서 종류 3개로 통합 (HMS-FH-04)', author: '박나연', reviewer: '', file: 'menu/contract/v0.2.html' },
     ],
   },
 ];
