@@ -6,7 +6,7 @@
 <title>한 장 정리 (보고용)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="doc.css">
-<link rel="stylesheet" href="summary.css?v=20261221-11">
+<link rel="stylesheet" href="summary.css?v=20261229-2">
 </head>
 <body class="summary-page">
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -110,7 +110,7 @@
             <td><ul class="rmk"><li>로그인할 때 접속한 나라와 알림에 사용할 현지 시간대를 확인</li><li>알림은 현지 시간에 맞춰 발송</li></ul></td></tr>
         <tr><td class="item"><span class="no">6</span><b>AI 비서, 번역</b></td>
             <td class="plan">"예약해 줘" 한마디로 추천부터 예약 요청까지 AI가 처리</td>
-            <td><ul class="rmk"><li>화면은 한국어, 영어</li><li>AI 대화는 사용자 언어로 응답</li><li>예약, 결제는 사용자 확인 후 진행</li></ul></td></tr>
+            <td><ul class="rmk"><li>화면은 한국어, 영어</li><li>AI 대화는 사용자 언어로 응답</li><li>예약, 결제는 사용자 확인 후 진행</li><li>참고 서비스: 네이버 버드, 피클, 뮤즈, 클로드 듀엣, 챗GPT 닷츠</li></ul></td></tr>
         <tr><td class="item"><span class="no">7</span><b>AI 실시간 통역</b></td>
             <td class="plan">앱 안에 AI 실시간 통역 기능 개발 (경쟁사 트립닥과 같은 수준)</td>
             <td><ul class="rmk"><li>검진 당일 병원 접수, 상담에서 앱으로 바로 통역</li><li>초기 버전은 통역 인력 없이 진행</li></ul></td></tr>
@@ -228,6 +228,56 @@
               <article><div class="jr-top"><span class="jr-no">04</span><span class="ic i3"><img src="img/ic-talk.webp" alt=""></span></div><h3>AI 실시간 통역</h3><p>앱 안에 AI 실시간 통역 기능 개발 (경쟁사 트립닥과 같은 수준)</p><p class="jr-k"><svg><use href="#i-check"/></svg>검진 당일 병원 접수, 상담에서 앱으로 바로 통역</p></article>
               <article><div class="jr-top"><span class="jr-no">05</span><span class="ic i3"><img src="img/ic-report.webp" alt=""></span></div><h3>결과지</h3><p>결과지 → 표준 데이터 (보유 기술) → AI 영어 번역, 쉬운 설명</p><p class="jr-k"><svg><use href="#i-check"/></svg>병원마다 다른 양식을 같은 형태로 설명. 진단, 치료 권유는 하지 않음</p></article>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="deck-slide" data-tab="서비스" aria-labelledby="dk-ai" hidden>
+        <div class="s-in">
+          <h2 id="dk-ai" class="s-title">AI 서비스 방향은<br><em>먼저 챙겨 주는 AI 비서</em>입니다</h2>
+          <div class="s-body aid">
+            <div class="aid-ref">
+              <p class="aid-k">참고 서비스</p>
+              <ul>
+                <li><b>네이버 버드</b><span>예약할 때가 되면<br>먼저 제안</span></li>
+                <li><b>피클</b><span>전화, 예약, 결제까지<br>앱에서 대신 처리</span></li>
+                <li><b>뮤즈 (메타)</b><span>예약, 구매, 결제를<br>사용자 대신 처리</span></li>
+                <li><b>클로드 듀엣</b><span>매일 아침 챙길 일을<br>먼저 브리핑</span></li>
+                <li><b>챗GPT 닷츠</b><span>채팅하지 않아도<br>맡긴 일을 계속 처리</span></li>
+              </ul>
+            </div>
+            <div class="aid-us">
+              <p class="aid-k">우리 AI 비서</p>
+              <div class="aid-cols">
+                <article><img src="img/ic-talk.webp" alt=""><div><h3>말 한마디로 처리</h3><p>"예약해 줘" 한마디로<br>추천부터 예약 요청까지</p></div></article>
+                <article><img src="img/ic-calendar.webp" alt=""><div><h3>먼저 챙겨 알림</h3><p>검진 전날 금식, 서류 안내,<br>결과 도착 알림</p></div></article>
+                <article><img src="img/ic-shield.webp" alt=""><div><h3>실행 전 확인</h3><p>예약, 결제는 사용자가<br>확인한 뒤 진행</p></div></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="deck-slide" data-tab="서비스" aria-labelledby="dk-ui" hidden>
+        <div class="s-in">
+          <h2 id="dk-ui" class="s-title">UI도 AI 비서처럼 <em>대화 중심</em>으로 만듭니다</h2>
+          <div class="s-body uim">
+            <span class="uim-ex">화면 예시</span>
+            <article><h3>대화로 시작</h3><p>메뉴를 찾지 않고 말로 요청</p>
+              <div class="uim-ph"><div class="uim-bar"><i></i>AI 비서</div>
+                <div class="uim-chat"><span class="me">서울에서 종합검진 받고 싶어요</span><span class="ai">조건에 맞는 패키지예요</span>
+                  <div class="uim-card"><div class="uim-row"><b>기본 종합검진</b><em>서울</em></div><div class="uim-row"><b>내시경 포함 검진</b><em>서울</em></div></div></div>
+                <div class="uim-in">무엇이든 말해 보세요</div></div></article>
+            <article><h3>카드로 확인</h3><p>예약, 결제 전에는 꼭 사용자 승인</p>
+              <div class="uim-ph"><div class="uim-bar"><i></i>AI 비서</div>
+                <div class="uim-chat"><span class="me">첫 번째로 예약해 줘</span>
+                  <div class="uim-card"><b class="uim-t">이대로 요청할까요?</b><div class="uim-row"><span>검진</span><b>기본 종합검진</b></div><div class="uim-row"><span>희망 날짜</span><b>3월 12일 오전</b></div><div class="uim-btn"><span>취소</span><span class="go">예약 요청</span></div></div></div>
+                <div class="uim-in">무엇이든 말해 보세요</div></div></article>
+            <article><h3>먼저 말 걸기</h3><p>묻기 전에 AI가 챙길 일 안내</p>
+              <div class="uim-ph"><div class="uim-bar"><i></i>AI 비서</div>
+                <div class="uim-chat"><span class="ai">내일이 검진이에요.<br>3가지만 챙겨 주세요</span>
+                  <div class="uim-card uim-todo"><div class="uim-row"><b>금식 시작 시간</b></div><div class="uim-row"><b>먹던 약 확인</b></div><div class="uim-row"><b>여권 챙기기</b></div></div></div>
+                <div class="uim-in">무엇이든 말해 보세요</div></div></article>
           </div>
         </div>
       </section>
